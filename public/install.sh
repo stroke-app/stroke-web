@@ -4,8 +4,9 @@
 #
 # macOS: Homebrew if present, otherwise the .dmg. Linux: the AUR on Arch
 # (yay or paru: stroke-bin, or stroke-nightly-bin), the .deb on Debian and
-# Ubuntu, the .rpm on Fedora and openSUSE, and the AppImage everywhere else,
-# into ~/.local. Windows (Git Bash, MSYS2, Cygwin): Scoop if present,
+# Ubuntu, the .rpm on Fedora and openSUSE, the Nix flake on NixOS, and the
+# AppImage everywhere else (Fedora Atomic and other read-only systems
+# included), into ~/.local. Windows (Git Bash, MSYS2, Cygwin): Scoop if present,
 # otherwise the installer. In PowerShell use:
 #   irm https://stroke.click/install.ps1 | iex
 set -eu
@@ -101,27 +102,65 @@ ID=""; ID_LIKE=""
 [ -r /etc/os-release ] && . /etc/os-release
 FAMILY="$ID $ID_LIKE"
 
+# NixOS has no /lib64 loader and no /usr/lib, so neither the AppImage nor the
+# packages can start there. The flake in the repo wraps the .deb with Nix's
+# own WebKitGTK; it follows stable releases.
+if [ "$ID" = "nixos" ] || [ -e /etc/NIXOS ]; then
+  need nix || fail "nix isn't on PATH"
+  [ "$CHANNEL" = "nightly" ] && say "The Nix package follows stable releases, so this installs stable."
+  say "Installing Stroke with Nix (github:$REPO)"
+  if nix --extra-experimental-features 'nix-command flakes' profile install "github:$REPO"; then
+    say "Installed. Open Stroke from your applications menu, or run 'stroke'."
+    exit 0
+  fi
+  fail "nix profile install failed. To add Stroke to your NixOS configuration instead, see https://github.com/$REPO#nixos"
+fi
+
+# The builds link against glibc 2.35 (Ubuntu 22.04). Say so up front instead
+# of leaving an installer error or an AppImage that exits on launch.
+GLIBC="$(getconf GNU_LIBC_VERSION 2>/dev/null | sed -n 's/^glibc //p')"
+[ -n "$GLIBC" ] || fail "Stroke needs glibc; musl systems such as Alpine aren't supported"
+case "$GLIBC" in
+  2.[0-9]|2.[0-9].*|2.[0-2][0-9]|2.[0-2][0-9].*|2.3[0-4]|2.3[0-4].*)
+    fail "Stroke needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36, RHEL 10 or later); this system has $GLIBC" ;;
+esac
+
+# Fedora Atomic (Silverblue, Kinoite, Bazzite) and openSUSE Aeon or MicroOS
+# keep the system read-only, so dnf and zypper can't install a package there.
+IMMUTABLE=""
+if [ -e /run/ostree-booted ] || grep -qE '^[^ ]+ / [^ ]+ ro[, ]' /proc/mounts 2>/dev/null; then IMMUTABLE=1; fi
+
 install_appimage() {
   say "Downloading the AppImage ($TAG)"
   mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/256x256/apps"
   fetch "$HOME/.local/bin/stroke" "$BASE/$APPIMAGE"
   chmod +x "$HOME/.local/bin/stroke"
+  # The AppImage mounts itself with fusermount. Without it, it can still
+  # unpack to /tmp and run from there.
+  FUSE=""; if need fusermount || need fusermount3; then FUSE=1; fi
+  EXEC="$HOME/.local/bin/stroke"
+  [ -n "$FUSE" ] || EXEC="env APPIMAGE_EXTRACT_AND_RUN=1 $EXEC"
   curl -fsSL -o "$HOME/.local/share/icons/hicolor/256x256/apps/stroke.png" "https://stroke.click/icon.png" || true
   cat > "$HOME/.local/share/applications/stroke.desktop" <<DESKTOP
 [Desktop Entry]
 Name=Stroke
 Comment=Database client
-Exec=$HOME/.local/bin/stroke
+Exec=$EXEC
 Icon=stroke
 Terminal=false
 Type=Application
 Categories=Development;Database;
-StartupWMClass=app
+StartupWMClass=stroke
 DESKTOP
-  need fusermount || need fusermount3 || say "Note: AppImages need FUSE (libfuse2). Install it if Stroke doesn't start."
+  [ -n "$FUSE" ] || say "No fusermount found, so the menu entry unpacks Stroke on each launch. Install fuse3 for faster starts."
   say "Installed ~/.local/bin/stroke"
   case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) say "Add ~/.local/bin to your PATH to run 'stroke' from a terminal." ;; esac
 }
+
+if [ -n "$IMMUTABLE" ]; then
+  install_appimage
+  exit 0
+fi
 
 case "$FAMILY" in
   *arch*|*manjaro*|*endeavouros*)
