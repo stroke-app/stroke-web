@@ -52,7 +52,8 @@ export const env = createEnv({
     // Dodo Payments
     DODO_PAYMENTS_API_KEY: z.string().min(1),
     DODO_WEBHOOK_KEY: z.string().min(1),
-    DODO_PRODUCT_ID: z.string().min(1),
+    /** The old license product. Unused now that Stroke is free; kept optional for old webhooks. */
+    DODO_PRODUCT_ID: z.string().optional(),
     // Team/Enterprise product (covers a whole email domain). Optional.
     // the Team plan is only offered when this is set.
     DODO_TEAM_PRODUCT_ID: z.string().optional(),

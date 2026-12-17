@@ -18,9 +18,17 @@ Deploy this before the open-source app release, so older installs unlock first.
 
 ## 2. Stop charging
 
-In the Dodo dashboard, cancel every active subscription and archive the
-"Stroke License" product so nobody can buy it. Keep the "Sponsor Stroke"
-product. (The site no longer links to checkout.)
+Dodo should sell one thing only: **Sponsor Stroke**.
+
+- Cancel every active subscription.
+- Archive the "Stroke License" and "Stroke Team" products.
+- Keep "Sponsor Stroke", and set `DODO_SPONSOR_PRODUCT_ID` to it.
+- `DODO_PRODUCT_ID` and `DODO_TEAM_PRODUCT_ID` can be deleted from the
+  Worker's secrets; nothing needs them now.
+
+The server already refuses license checkout (the plugin offers no products
+and its checkout endpoints answer 410), so even an old page can't charge
+anyone. Webhooks stay on for sponsor payments and for refunds of old orders.
 
 ## 3. Invite past buyers
 

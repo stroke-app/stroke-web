@@ -11,7 +11,7 @@ function getOrCreateDodoProvider(): BillingProvider {
     providers.dodo = createDodoProvider({
       apiKey: env.DODO_PAYMENTS_API_KEY,
       webhookKey: env.DODO_WEBHOOK_KEY,
-      productId: env.DODO_PRODUCT_ID,
+      productId: env.DODO_PRODUCT_ID ?? "",
       environment: env.DODO_ENVIRONMENT,
     });
   }

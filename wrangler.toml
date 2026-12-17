@@ -48,8 +48,9 @@ new_sqlite_classes = ["StudioRelay"]
 VITE_BASE_URL = "https://stroke.click"
 DODO_ENVIRONMENT = "live_mode"
 # Secrets: set via wrangler secret put <NAME>
-# DODO_PAYMENTS_API_KEY, DODO_WEBHOOK_KEY, DODO_PRODUCT_ID, LICENSE_PRIVATE_KEY_HEX
-# DODO_TEAM_PRODUCT_ID (optional) — enables the $99 Team plan covering an email domain
+# DODO_PAYMENTS_API_KEY, DODO_WEBHOOK_KEY, LICENSE_PRIVATE_KEY_HEX
+# DODO_SPONSOR_PRODUCT_ID: the only Dodo product (Sponsor Stroke). Stroke is free,
+# so the old license and Team products (DODO_PRODUCT_ID, DODO_TEAM_PRODUCT_ID) are unused.
 # GROQ_API_KEY, CEREBRAS_API_KEY, OPENROUTER_POOL_KEY (all optional) — the free-tier
 #   overflow chain, tried in that order when Workers AI fails or its daily cap trips.
 #   Unset ones are skipped; with none set, the free tier 429s instead of falling back.
