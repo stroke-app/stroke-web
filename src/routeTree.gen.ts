@@ -55,6 +55,7 @@ import { Route as GuestLoginRouteImport } from './routes/_guest/login'
 import { Route as AuthAppRouteRouteImport } from './routes/_auth/app/route'
 import { Route as ApiSharesIndexRouteImport } from './routes/api/shares/index'
 import { Route as AuthAppIndexRouteImport } from './routes/_auth/app/index'
+import { Route as SponsorsFoundingTokenRouteImport } from './routes/sponsors_.founding.$token'
 import { Route as ApiWebhooksProviderRouteImport } from './routes/api/webhooks/$provider'
 import { Route as ApiSyncPushRouteImport } from './routes/api/sync/push'
 import { Route as ApiSyncKeyRouteImport } from './routes/api/sync/key'
@@ -81,6 +82,7 @@ import { Route as AuthAppReviewsRouteImport } from './routes/_auth/app/reviews'
 import { Route as AuthAppDownloadsRouteImport } from './routes/_auth/app/downloads'
 import { Route as AuthAppBillingRouteImport } from './routes/_auth/app/billing'
 import { Route as AuthAppBackupsRouteImport } from './routes/_auth/app/backups'
+import { Route as ApiAdminFoundingIndexRouteImport } from './routes/api/admin/founding/index'
 import { Route as ApiSharesIdContentRouteImport } from './routes/api/shares/$id.content'
 import { Route as ApiBackupsRunsIdRouteImport } from './routes/api/backups/runs.$id'
 import { Route as ApiBackupsJobsIdRouteImport } from './routes/api/backups/jobs.$id'
@@ -323,6 +325,11 @@ const AuthAppIndexRoute = AuthAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthAppRouteRoute,
 } as any)
+const SponsorsFoundingTokenRoute = SponsorsFoundingTokenRouteImport.update({
+  id: '/sponsors_/founding/$token',
+  path: '/sponsors/founding/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWebhooksProviderRoute = ApiWebhooksProviderRouteImport.update({
   id: '/api/webhooks/$provider',
   path: '/api/webhooks/$provider',
@@ -452,6 +459,11 @@ const AuthAppBackupsRoute = AuthAppBackupsRouteImport.update({
   id: '/backups',
   path: '/backups',
   getParentRoute: () => AuthAppRouteRoute,
+} as any)
+const ApiAdminFoundingIndexRoute = ApiAdminFoundingIndexRouteImport.update({
+  id: '/api/admin/founding/',
+  path: '/api/admin/founding/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSharesIdContentRoute = ApiSharesIdContentRouteImport.update({
   id: '/content',
@@ -590,6 +602,7 @@ export interface FileRoutesByFullPath {
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/sponsors/founding/$token': typeof SponsorsFoundingTokenRoute
   '/app/': typeof AuthAppIndexRoute
   '/api/shares/': typeof ApiSharesIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
@@ -603,6 +616,7 @@ export interface FileRoutesByFullPath {
   '/api/backups/jobs/$id': typeof ApiBackupsJobsIdRoute
   '/api/backups/runs/$id': typeof ApiBackupsRunsIdRouteWithChildren
   '/api/shares/$id/content': typeof ApiSharesIdContentRoute
+  '/api/admin/founding/': typeof ApiAdminFoundingIndexRoute
   '/api/backups/runs/$id/download': typeof ApiBackupsRunsIdDownloadRoute
   '/api/backups/runs/$id/parts/$n': typeof ApiBackupsRunsIdPartsNRoute
 }
@@ -674,6 +688,7 @@ export interface FileRoutesByTo {
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/sponsors/founding/$token': typeof SponsorsFoundingTokenRoute
   '/app': typeof AuthAppIndexRoute
   '/api/shares': typeof ApiSharesIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
@@ -687,6 +702,7 @@ export interface FileRoutesByTo {
   '/api/backups/jobs/$id': typeof ApiBackupsJobsIdRoute
   '/api/backups/runs/$id': typeof ApiBackupsRunsIdRouteWithChildren
   '/api/shares/$id/content': typeof ApiSharesIdContentRoute
+  '/api/admin/founding': typeof ApiAdminFoundingIndexRoute
   '/api/backups/runs/$id/download': typeof ApiBackupsRunsIdDownloadRoute
   '/api/backups/runs/$id/parts/$n': typeof ApiBackupsRunsIdPartsNRoute
 }
@@ -762,6 +778,7 @@ export interface FileRoutesById {
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/sponsors_/founding/$token': typeof SponsorsFoundingTokenRoute
   '/_auth/app/': typeof AuthAppIndexRoute
   '/api/shares/': typeof ApiSharesIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
@@ -775,6 +792,7 @@ export interface FileRoutesById {
   '/api/backups/jobs/$id': typeof ApiBackupsJobsIdRoute
   '/api/backups/runs/$id': typeof ApiBackupsRunsIdRouteWithChildren
   '/api/shares/$id/content': typeof ApiSharesIdContentRoute
+  '/api/admin/founding/': typeof ApiAdminFoundingIndexRoute
   '/api/backups/runs/$id/download': typeof ApiBackupsRunsIdDownloadRoute
   '/api/backups/runs/$id/parts/$n': typeof ApiBackupsRunsIdPartsNRoute
 }
@@ -849,6 +867,7 @@ export interface FileRouteTypes {
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/sponsors/founding/$token'
     | '/app/'
     | '/api/shares/'
     | '/api/admin/license/devices'
@@ -862,6 +881,7 @@ export interface FileRouteTypes {
     | '/api/backups/jobs/$id'
     | '/api/backups/runs/$id'
     | '/api/shares/$id/content'
+    | '/api/admin/founding/'
     | '/api/backups/runs/$id/download'
     | '/api/backups/runs/$id/parts/$n'
   fileRoutesByTo: FileRoutesByTo
@@ -933,6 +953,7 @@ export interface FileRouteTypes {
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/sponsors/founding/$token'
     | '/app'
     | '/api/shares'
     | '/api/admin/license/devices'
@@ -946,6 +967,7 @@ export interface FileRouteTypes {
     | '/api/backups/jobs/$id'
     | '/api/backups/runs/$id'
     | '/api/shares/$id/content'
+    | '/api/admin/founding'
     | '/api/backups/runs/$id/download'
     | '/api/backups/runs/$id/parts/$n'
   id:
@@ -1020,6 +1042,7 @@ export interface FileRouteTypes {
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/sponsors_/founding/$token'
     | '/_auth/app/'
     | '/api/shares/'
     | '/api/admin/license/devices'
@@ -1033,6 +1056,7 @@ export interface FileRouteTypes {
     | '/api/backups/jobs/$id'
     | '/api/backups/runs/$id'
     | '/api/shares/$id/content'
+    | '/api/admin/founding/'
     | '/api/backups/runs/$id/download'
     | '/api/backups/runs/$id/parts/$n'
   fileRoutesById: FileRoutesById
@@ -1100,6 +1124,7 @@ export interface RootRouteChildren {
   ApiSyncKeyRoute: typeof ApiSyncKeyRoute
   ApiSyncPushRoute: typeof ApiSyncPushRoute
   ApiWebhooksProviderRoute: typeof ApiWebhooksProviderRoute
+  SponsorsFoundingTokenRoute: typeof SponsorsFoundingTokenRoute
   ApiSharesIndexRoute: typeof ApiSharesIndexRoute
   ApiAdminLicenseDevicesRoute: typeof ApiAdminLicenseDevicesRoute
   ApiAdminLicenseInfoRoute: typeof ApiAdminLicenseInfoRoute
@@ -1109,6 +1134,7 @@ export interface RootRouteChildren {
   ApiAdminReviewsModerateRoute: typeof ApiAdminReviewsModerateRoute
   ApiAdminTelemetrySummaryRoute: typeof ApiAdminTelemetrySummaryRoute
   ApiAiChatCompletionsRoute: typeof ApiAiChatCompletionsRoute
+  ApiAdminFoundingIndexRoute: typeof ApiAdminFoundingIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1435,6 +1461,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAppIndexRouteImport
       parentRoute: typeof AuthAppRouteRoute
     }
+    '/sponsors_/founding/$token': {
+      id: '/sponsors_/founding/$token'
+      path: '/sponsors/founding/$token'
+      fullPath: '/sponsors/founding/$token'
+      preLoaderRoute: typeof SponsorsFoundingTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/$provider': {
       id: '/api/webhooks/$provider'
       path: '/api/webhooks/$provider'
@@ -1616,6 +1649,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/backups'
       preLoaderRoute: typeof AuthAppBackupsRouteImport
       parentRoute: typeof AuthAppRouteRoute
+    }
+    '/api/admin/founding/': {
+      id: '/api/admin/founding/'
+      path: '/api/admin/founding'
+      fullPath: '/api/admin/founding/'
+      preLoaderRoute: typeof ApiAdminFoundingIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/shares/$id/content': {
       id: '/api/shares/$id/content'
@@ -1871,6 +1911,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSyncKeyRoute: ApiSyncKeyRoute,
   ApiSyncPushRoute: ApiSyncPushRoute,
   ApiWebhooksProviderRoute: ApiWebhooksProviderRoute,
+  SponsorsFoundingTokenRoute: SponsorsFoundingTokenRoute,
   ApiSharesIndexRoute: ApiSharesIndexRoute,
   ApiAdminLicenseDevicesRoute: ApiAdminLicenseDevicesRoute,
   ApiAdminLicenseInfoRoute: ApiAdminLicenseInfoRoute,
@@ -1880,6 +1921,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminReviewsModerateRoute: ApiAdminReviewsModerateRoute,
   ApiAdminTelemetrySummaryRoute: ApiAdminTelemetrySummaryRoute,
   ApiAiChatCompletionsRoute: ApiAiChatCompletionsRoute,
+  ApiAdminFoundingIndexRoute: ApiAdminFoundingIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

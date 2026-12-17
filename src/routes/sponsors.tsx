@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as z from "zod";
 
@@ -15,13 +16,16 @@ import {
   type SponsorTier,
   type SponsorTierId,
 } from "#/lib/sponsors";
-import { sponsorStatusQueryOptions } from "#/lib/sponsors/functions";
+import { foundingSponsorsQueryOptions, sponsorStatusQueryOptions } from "#/lib/sponsors/functions";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/sponsors")({
   validateSearch: z.object({ thanks: z.string().optional() }),
   loader: ({ context }) =>
-    context.queryClient.ensureQueryData(sponsorStatusQueryOptions()).catch(() => null),
+    Promise.all([
+      context.queryClient.ensureQueryData(sponsorStatusQueryOptions()),
+      context.queryClient.ensureQueryData(foundingSponsorsQueryOptions()),
+    ]).catch(() => null),
   head: () =>
     seo({
       title: "Sponsor Stroke · Help sign it for macOS and Windows",
@@ -118,6 +122,51 @@ function TierSection({ tier }: { tier: SponsorTier }) {
   );
 }
 
+/** Everyone who bought Stroke before it went free and chose to be listed. */
+function FoundingSection() {
+  const { data: founding = [] } = useQuery(foundingSponsorsQueryOptions());
+  return (
+    <section id="founding" aria-labelledby="founding-title" className="scroll-mt-24">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border pb-5">
+        <h2 id="founding-title" className="text-[1.75rem] md:text-[2rem]">
+          Founding Sponsors
+        </h2>
+        {founding.length > 0 && (
+          <span className="text-sm text-muted-foreground tabular-nums">{founding.length}</span>
+        )}
+        <span className="w-full text-sm text-pretty text-muted-foreground sm:ml-auto sm:w-auto">
+          They bought Stroke before it was free, and kept it going until it could be.
+        </span>
+      </div>
+      {founding.length > 0 ? (
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
+          {founding.map((f, i) => (
+            <li key={`${f.name}-${i}`}>
+              {f.url ? (
+                <a
+                  href={f.url}
+                  target="_blank"
+                  rel="noopener nofollow"
+                  className="text-foreground underline decoration-ink/25 underline-offset-4 hover:decoration-ink/60"
+                >
+                  {f.name}
+                </a>
+              ) : (
+                <span className="text-soft">{f.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-6 text-[15px] text-pretty text-muted-foreground">
+          Everyone who bought a license is being invited by email. Names appear here as people say
+          yes.
+        </p>
+      )}
+    </section>
+  );
+}
+
 function SponsorsPage() {
   const { thanks } = Route.useSearch();
   return (
@@ -204,6 +253,7 @@ function SponsorsPage() {
           {SPONSOR_TIERS.map((tier) => (
             <TierSection key={tier.id} tier={tier} />
           ))}
+          <FoundingSection />
         </div>
         <p className="mt-14 max-w-2xl text-[15px] leading-relaxed text-pretty text-muted-foreground">
           Need an invoice or a different arrangement?{" "}
