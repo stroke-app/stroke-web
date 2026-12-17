@@ -17,7 +17,7 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "I bought a license before Stroke went free. What happens now?",
-    a: "Thank you: you kept Stroke going. Your license stays on your account and nothing changes in the app. You're invited to be listed as a Founding Sponsor, and if you'd rather have a refund, email support@stroke.click.",
+    a: "Thank you: you kept Stroke going. Your license stays on your account and nothing changes in the app. You're invited to be listed as a Founding Sponsor.",
   },
   {
     q: "Does Stroke collect telemetry?",

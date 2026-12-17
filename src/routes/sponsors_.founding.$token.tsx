@@ -171,11 +171,7 @@ function FoundingPage() {
 
           <p className="mt-12 text-[14px] leading-relaxed text-pretty text-muted-foreground">
             Your license stays on your account, and older versions of Stroke keep treating it as
-            valid. Would you rather have a refund? Email{" "}
-            <a href="mailto:support@stroke.click?subject=Refund" className={LINK}>
-              support@stroke.click
-            </a>{" "}
-            within 30 days of our email. See the{" "}
+            valid. See the{" "}
             <Link to="/terms" className={LINK}>
               terms
             </Link>

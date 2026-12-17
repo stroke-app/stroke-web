@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CodeIcon, HeartIcon, ShieldCheckIcon, UserIcon } from "lucide-react";
 
-import { LegalList, LegalPage, LegalSection, SUPPORT_EMAIL } from "#/components/legal";
+import { LegalList, LegalPage, LegalSection } from "#/components/legal";
 import { REPO_URL } from "#/components/site-chrome";
 import { seo } from "#/lib/seo";
 
@@ -125,11 +125,8 @@ function TermsPage() {
         <p>
           Stroke was sold as a paid license before it became free. Any license you bought stays on
           your account and older app versions keep treating it as valid. Subscriptions have been
-          cancelled and will not renew. If you bought a license and would like your money back,
-          email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> within 30 days of the
-          announcement email and we'll refund it through Dodo Payments, our payment provider and
-          merchant of record. People who bought a license are invited, if they want, to be listed as
-          Founding Sponsors.
+          cancelled and will not renew. People who bought a license are invited, if they want, to be
+          listed as Founding Sponsors.
         </p>
       </LegalSection>
 

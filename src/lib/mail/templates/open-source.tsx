@@ -16,8 +16,8 @@ import { body, btnDark, display, faint, ink, line, sans, SITE } from "./kit";
 /**
  * Stroke is free and open source: the note to everyone who bought a license.
  * It thanks them, says their subscription is cancelled, and invites them to
- * be listed as a Founding Sponsor (opt-in, on /sponsors/founding/$token). A
- * refund is there if they ask. `reminder` is the shorter follow-up for people
+ * be listed as a Founding Sponsor (opt-in, on /sponsors/founding/$token).
+ * `reminder` is the shorter follow-up for people
  * who haven't answered after two weeks. Sent by POST /api/admin/founding.
  */
 
@@ -25,8 +25,6 @@ export interface OpenSourceEmailProps {
   name?: string | null;
   /** The opt-in link, with the buyer's token. */
   optInUrl: string;
-  /** "January 16, 2027": the last day to ask for a refund. */
-  refundBy: string;
   reminder?: boolean;
 }
 
@@ -40,7 +38,7 @@ const p: CSSProperties = {
 const strong: CSSProperties = { color: ink, fontWeight: 600 };
 const small: CSSProperties = { ...p, fontSize: "14px", lineHeight: "22px", color: faint };
 
-export function OpenSourceEmail({ name, optInUrl, refundBy, reminder }: OpenSourceEmailProps) {
+export function OpenSourceEmail({ name, optInUrl, reminder }: OpenSourceEmailProps) {
   const first = name?.trim().split(/\s+/)[0];
   const hi = first ? `Hi ${first},` : "Hi,";
   return (
@@ -125,14 +123,6 @@ export function OpenSourceEmail({ name, optInUrl, refundBy, reminder }: OpenSour
               List me as a Founding Sponsor
             </Link>
           </Section>
-
-          <Text style={small}>
-            Would you rather have your money back? Reply to this email or write to{" "}
-            <Link href="mailto:support@stroke.click?subject=Refund" style={{ color: body }}>
-              support@stroke.click
-            </Link>{" "}
-            by {refundBy} and I'll refund it in full.
-          </Text>
 
           <Text style={{ ...p, margin: "28px 0 0" }}>
             Thank you,

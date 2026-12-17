@@ -44,8 +44,7 @@ curl -s $API -H "$AUTH"
 ```
 
 Each person gets the invite once: `invited_at` is set as it is sent, and a
-failed send is retried by the next call. The email offers a refund within 30
-days of when it was sent; refund those through Dodo by hand.
+failed send is retried by the next call.
 
 Send yourself one first: insert a row for your own email into
 `founding_sponsors` (any 43-character base64url token), then run the batch

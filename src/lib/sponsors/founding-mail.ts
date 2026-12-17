@@ -20,8 +20,6 @@ import { listedFoundingSponsors } from "./founding";
  */
 
 const DAY_MS = 86_400_000;
-/** How long after the first email people may still ask for a refund. */
-export const REFUND_WINDOW_DAYS = 30;
 /** Wait this long before reminding someone who hasn't answered. */
 export const REMIND_AFTER_DAYS = 14;
 /** Emails per request: stays well inside a Worker's subrequest limit. */
@@ -63,14 +61,6 @@ export async function seedFoundingInvites(): Promise<{ added: number; total: num
   const [{ n }] = await db.select({ n: sql<number>`count(*)` }).from(foundingSponsors);
   return { added, total: n ?? 0 };
 }
-
-const refundDate = (from: Date) =>
-  new Date(from.getTime() + REFUND_WINDOW_DAYS * DAY_MS).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
 
 /** Who the next batch goes to: first invites, or reminders after two weeks. */
 function pending(kind: "invite" | "remind") {
@@ -121,7 +111,6 @@ export async function sendFoundingBatch(opts: {
       OpenSourceEmail({
         name: r.name,
         optInUrl: `${env.VITE_BASE_URL}/sponsors/founding/${r.token}`,
-        refundBy: refundDate(invitedAt),
         reminder: opts.kind === "remind",
       }),
     );

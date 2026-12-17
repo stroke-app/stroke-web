@@ -233,11 +233,7 @@ function BillingPage() {
             <>
               Your purchase kept Stroke going until it could be free for everyone. Your license
               stays on your account below, and you're invited to be listed as a Founding Sponsor:
-              look for our email, or reply to it any time. Want a refund instead? Email{" "}
-              <a href="mailto:support@stroke.click?subject=Refund" className={TEXT_LINK}>
-                support@stroke.click
-              </a>
-              .
+              look for our email, or reply to it any time.
             </>
           ) : (
             <>
