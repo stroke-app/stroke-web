@@ -52,7 +52,6 @@ import {
 } from "#/components/page";
 import { clip, shot as tileShot, TileGrid, type Media, type Tile } from "#/components/showcase";
 import { SHIPPED_ENGINES } from "#/lib/engines";
-import { PRO_PRICE, TRIAL_DAYS } from "#/lib/pricing";
 import { seo } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
@@ -879,9 +878,9 @@ function FeaturesPage() {
         <dl className="mx-auto mt-14 grid max-w-[64rem] grid-cols-2 gap-y-8 md:grid-cols-4">
           {[
             [String(SHIPPED_ENGINES.length), "databases, SQL and NoSQL"],
-            [String(TOTAL), "features, every one in the trial"],
+            [String(TOTAL), "features, every one free"],
             ["3", "systems: macOS, Windows, Linux"],
-            [PRO_PRICE, `once, after ${TRIAL_DAYS} days free`],
+            ["$0", "open source, no account needed"],
           ].map(([n, label]) => (
             <div key={label} className="flex flex-col items-center gap-1 text-center">
               <dt className="order-2 text-[13.5px] text-muted-foreground">{label}</dt>

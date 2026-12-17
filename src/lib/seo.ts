@@ -2,7 +2,7 @@ export const SITE_URL = "https://stroke.click";
 export const SITE_NAME = "Stroke";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og.png`;
 const DEFAULT_OG_IMAGE_ALT =
-  "Stroke, the database client for agents and humans: Postgres, MySQL, SQLite, ClickHouse, DuckDB and more. $9.99, own it forever.";
+  "Stroke, the database client for agents and humans: Postgres, MySQL, SQLite, ClickHouse, DuckDB and more. Free and open source.";
 export const REPO_URL = "https://github.com/stroke-app/stroke";
 
 /** Every engine Stroke connects to today, for copy and structured data. */
@@ -86,11 +86,10 @@ export function softwareApplication({
     publisher: { "@id": `${SITE_URL}/#organization` },
     offers: {
       "@type": "Offer",
-      price: "9.99",
+      price: "0",
       priceCurrency: "USD",
       url: `${SITE_URL}/pricing`,
-      description:
-        "Free to try for 30 days with every feature unlocked. $9.99 once for up to 3 computers and every future update.",
+      description: "Free and open source under Apache-2.0. Every feature, no account needed.",
     },
   };
 }

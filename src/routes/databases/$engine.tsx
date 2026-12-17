@@ -31,7 +31,7 @@ export const Route = createFileRoute("/databases/$engine")({
           applicationCategory: "DeveloperApplication",
           operatingSystem: "macOS, Windows, Linux",
           description: e.summary,
-          offers: { "@type": "Offer", price: "9.99", priceCurrency: "USD" },
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         },
       ],
     });

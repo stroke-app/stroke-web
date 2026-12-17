@@ -466,12 +466,12 @@ const WHAT_YOU_GET = [
     body: "A schema-aware AI chat inside the app, and a built-in MCP server so Claude, Cursor, or any agent can query the databases you open.",
   },
   {
-    title: "Everything while you try",
-    body: "Sign in with Google or GitHub and every feature is yours for 30 days. No card needed.",
+    title: "Free, every feature",
+    body: "Open source under Apache-2.0. No trial, no license key, no account needed, no telemetry.",
   },
   {
-    title: "Yours for $9.99",
-    body: "Pay once and keep it, on up to 3 computers, with every future update. No subscription.",
+    title: "Sync when you want it",
+    body: "A free account adds end-to-end encrypted sync, scheduled cloud backups and shared links.",
   },
 ];
 

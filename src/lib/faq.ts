@@ -1,5 +1,5 @@
 import { SHIPPED_ENGINES } from "#/lib/engines";
-import { PRO_PRICE, TRIAL_DAYS } from "#/lib/pricing";
+import { LICENSE_NAME } from "#/lib/pricing";
 
 /**
  * The questions on the homepage and /pricing. The same list goes out as
@@ -9,15 +9,19 @@ import { PRO_PRICE, TRIAL_DAYS } from "#/lib/pricing";
 export const FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: "How much does Stroke cost?",
-    a: `${PRO_PRICE}, one time. No subscription, no yearly renewal and no paid upgrade later. Every feature is free for ${TRIAL_DAYS} days first.`,
+    a: `Nothing. Stroke is free and open source under ${LICENSE_NAME}: every feature, no trial, no license key and no paid tier. If you want to help, you can sponsor it.`,
   },
   {
     q: "Do I need an account?",
-    a: "Yes. Sign in with Google or GitHub when you first open the app. Your trial and your purchase belong to that account, so they follow you to up to 3 computers you sign in on.",
+    a: "No. The app works fully without one. A free account (Google or GitHub) adds end-to-end encrypted sync between computers, scheduled backups to Stroke Cloud and shared links.",
   },
   {
-    q: "I bought a license key for an older version. Does it still work?",
-    a: "Yes. Sign in with the email you bought it with and Pro is already on your account. There is no key to enter any more.",
+    q: "I bought a license before Stroke went free. What happens now?",
+    a: "Thank you: you kept Stroke going. Your license stays on your account and nothing changes in the app. You're invited to be listed as a Founding Sponsor, and if you'd rather have a refund, email support@stroke.click.",
+  },
+  {
+    q: "Does Stroke collect telemetry?",
+    a: "No. The app sends no usage analytics. It only contacts our servers for the account features and the free AI tier when you use them.",
   },
   {
     q: "Which databases does Stroke support?",
@@ -29,6 +33,6 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Can I read the source?",
-    a: "Yes. The whole app, Pro features included, is on GitHub. Read it, audit it and build it yourself; reselling it isn't allowed.",
+    a: `Yes. The whole app is on GitHub under ${LICENSE_NAME}. Read it, audit it, build it, fork it.`,
   },
 ];

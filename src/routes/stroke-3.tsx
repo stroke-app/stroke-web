@@ -10,7 +10,6 @@ import {
   SectionIntro,
   siteButton,
 } from "#/components/page";
-import { PRO_PRICE, TRIAL_DAYS } from "#/lib/pricing";
 import { seo } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
@@ -219,7 +218,7 @@ function Stroke3Page() {
           <HeroDownload />
         </div>
         <p className="mt-4 text-[13px] text-faint">
-          Free for {TRIAL_DAYS} days with every feature. Then {PRO_PRICE} once, no subscription.
+          Free and open source, with every feature. No account needed.
         </p>
       </PageHeader>
 

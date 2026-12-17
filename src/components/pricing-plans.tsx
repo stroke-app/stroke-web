@@ -3,9 +3,8 @@ import { CheckIcon, MinusIcon } from "lucide-react";
 
 import { SmartDownloadButton } from "#/components/download-button";
 import { Cell, CellGrid, Eyebrow, GUTTER, SectionIntro, siteButton } from "#/components/page";
-import { useAuth } from "#/lib/auth/hooks";
 import { SHIPPED_ENGINES } from "#/lib/engines";
-import { PRO_PRICE, TRIAL_DAYS } from "#/lib/pricing";
+import { LICENSE_NAME } from "#/lib/pricing";
 import { cn } from "#/lib/utils";
 
 type Plan = {
@@ -25,7 +24,7 @@ function PlanCell({ plan }: { plan: Plan }) {
       <div className="flex h-6 items-center justify-between">
         <h3 className="text-[15px] font-medium tracking-normal">{plan.name}</h3>
         {plan.featured && (
-          <span className="text-[12px] font-medium text-muted-foreground">Pay once, keep it</span>
+          <span className="text-[12px] font-medium text-muted-foreground">Most people</span>
         )}
       </div>
       <p className="mt-7 flex items-baseline gap-2">
@@ -51,20 +50,18 @@ function PlanCell({ plan }: { plan: Plan }) {
 
 const COMPARE: {
   label: string;
-  trial: boolean | string;
-  pro: boolean | string;
-  team: boolean | string;
+  app: boolean | string;
+  account: boolean | string;
 }[] = [
-  { label: `All ${SHIPPED_ENGINES.length} databases`, trial: true, pro: true, team: true },
-  { label: "SQL editor, grid editing and charts", trial: true, pro: true, team: true },
-  { label: "AI chat and the MCP server", trial: true, pro: true, team: true },
-  { label: "Backup, restore and Postgres admin", trial: true, pro: true, team: true },
-  { label: "End-to-end encrypted sync", trial: false, pro: true, team: true },
-  { label: "Scheduled backups to your S3 or Stroke Cloud", trial: false, pro: true, team: true },
-  { label: "How long", trial: `${TRIAL_DAYS} days`, pro: "Forever", team: "Forever" },
-  { label: "Computers", trial: "Up to 3", pro: "Up to 3", team: "Everyone at the company" },
-  { label: "Future updates", trial: true, pro: true, team: true },
-  { label: "Priority support", trial: false, pro: true, team: true },
+  { label: `All ${SHIPPED_ENGINES.length} databases`, app: true, account: true },
+  { label: "SQL editor, grid editing and charts", app: true, account: true },
+  { label: "AI chat and the MCP server", app: true, account: true },
+  { label: "Backup, restore and Postgres admin", app: true, account: true },
+  { label: "Scheduled backups to your own S3", app: true, account: true },
+  { label: "End-to-end encrypted sync", app: false, account: true },
+  { label: "Scheduled backups to Stroke Cloud", app: false, account: "1 GB" },
+  { label: "Shared links and embeds", app: false, account: true },
+  { label: "Price", app: "$0", account: "$0" },
 ];
 
 function Mark({ value }: { value: boolean | string }) {
@@ -78,62 +75,56 @@ function Mark({ value }: { value: boolean | string }) {
 
 /** Plans, the comparison table and the guarantees: the /pricing page body. */
 export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
-  const { user } = useAuth();
-  const buyTo = user ? "/app/billing" : "/signup";
-
   const plans: Plan[] = [
     {
-      name: "Free trial",
+      name: "Stroke",
       price: "$0",
-      suffix: `for ${TRIAL_DAYS} days`,
-      pitch: "Try the whole app before you pay.",
-      cta: (
-        <SmartDownloadButton size="lg" variant="outline" alternates={false} className="w-full" />
-      ),
-      note: "Sign in with Google or GitHub in the app. No card.",
+      suffix: "forever",
+      pitch: "The whole app. No account, no trial, no key.",
+      cta: <SmartDownloadButton size="lg" alternates={false} className="w-full" />,
+      note: `Open source under ${LICENSE_NAME}. No telemetry.`,
       perks: [
         "Every database and editor feature",
-        "On up to 3 computers",
-        "No card, nothing to cancel",
-      ],
-    },
-    {
-      name: "Pro",
-      price: PRO_PRICE,
-      suffix: "once",
-      pitch: "One payment. Yours for good.",
-      cta: (
-        <Link to={buyTo} className={cn(siteButton({ size: "lg" }), "w-full")}>
-          Buy Stroke Pro
-        </Link>
-      ),
-      note: "One-time payment. No renewal, ever.",
-      perks: [
-        "Everything in the trial, kept",
-        "Sync and scheduled backups",
+        "On as many computers as you like",
         "Every future update",
-        "Priority answers to support email",
       ],
       featured: true,
     },
     {
-      name: "Team",
-      price: "Custom",
-      suffix: "",
-      pitch: "One license for the whole company.",
+      name: "Free account",
+      price: "$0",
+      suffix: "optional",
+      pitch: "Sign in only for the things that need a server.",
       cta: (
-        <a
-          href="mailto:support@stroke.click?subject=Stroke%20Team"
+        <Link
+          to="/signup"
           className={cn(siteButton({ variant: "secondary", size: "lg" }), "w-full")}
         >
-          Contact us
-        </a>
+          Create an account
+        </Link>
       ),
-      note: "Covers everyone signing in with your company's email domain.",
+      note: "Sign in with Google or GitHub, in the app or here. No card.",
       perks: [
-        "Pro for every teammate",
-        "No seats to count or assign",
-        "One invoice for the company",
+        "End-to-end encrypted sync",
+        "Scheduled backups to Stroke Cloud",
+        "Shared links and embeds",
+      ],
+    },
+    {
+      name: "Sponsor",
+      price: "Any",
+      suffix: "amount",
+      pitch: "Keep Stroke free and the servers running.",
+      cta: (
+        <Link to="/sponsors" className={cn(siteButton({ variant: "ghost", size: "lg" }), "w-full")}>
+          Sponsor Stroke
+        </Link>
+      ),
+      note: "Optional. Sponsors get the same app as everyone else.",
+      perks: [
+        "Your name on the sponsors page, if you like",
+        "Pays for sync, backups and the free AI tier",
+        "Funds new engines and features",
       ],
     },
   ];
@@ -146,11 +137,10 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
           as === "h1" ? "pt-16 pb-14 md:pt-24 md:pb-16" : "pt-20 pb-12 md:pt-28",
         )}
       >
-        <SectionIntro eyebrow="Pricing" title="Pay once. Keep it forever." as={as} align="center">
+        <SectionIntro eyebrow="Pricing" title="Free. Every feature." as={as} align="center">
           <p>
-            Most database clients cost $100 or more every year. Stroke is{" "}
-            <strong>{PRO_PRICE}, once</strong>, with every update included. Try all of it for{" "}
-            {TRIAL_DAYS} days first.
+            Stroke is <strong>free and open source</strong> under {LICENSE_NAME}. No trial, no
+            license key, no paid tier and no telemetry. An account is optional and free too.
           </p>
         </SectionIntro>
       </div>
@@ -162,7 +152,7 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
       </CellGrid>
 
       <div className={cn(GUTTER, "py-16 md:py-20")}>
-        <Eyebrow>Compare plans</Eyebrow>
+        <Eyebrow>With and without an account</Eyebrow>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
             <thead>
@@ -170,14 +160,11 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                 <th scope="col" className="py-3 pr-4 font-medium">
                   <span className="sr-only">Feature</span>
                 </th>
-                <th scope="col" className="w-[22%] py-3 font-medium">
-                  Free trial
+                <th scope="col" className="w-[28%] py-3 font-medium text-foreground">
+                  No account
                 </th>
-                <th scope="col" className="w-[22%] py-3 font-medium text-foreground">
-                  Pro
-                </th>
-                <th scope="col" className="w-[22%] py-3 font-medium">
-                  Team
+                <th scope="col" className="w-[28%] py-3 font-medium">
+                  Free account
                 </th>
               </tr>
             </thead>
@@ -188,13 +175,10 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                     {row.label}
                   </th>
                   <td className="py-3.5">
-                    <Mark value={row.trial} />
+                    <Mark value={row.app} />
                   </td>
                   <td className="py-3.5">
-                    <Mark value={row.pro} />
-                  </td>
-                  <td className="py-3.5">
-                    <Mark value={row.team} />
+                    <Mark value={row.account} />
                   </td>
                 </tr>
               ))}
@@ -205,10 +189,10 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
 
       <CellGrid cols={4} className="border-b-0">
         {[
-          { t: "No renewals.", b: "Pay once and keep it. Nothing comes due next year." },
-          { t: "No upsells.", b: "No locked tier, no paid upgrade to version 4." },
-          { t: "Already bought a key?", b: "Sign in with that email and Pro is on your account." },
-          { t: "Open source.", b: "Read every line of what you're paying for on GitHub." },
+          { t: "No paywall.", b: "Nothing locked, no trial clock, no paid upgrade later." },
+          { t: "No telemetry.", b: "The app sends no usage analytics. Check the source." },
+          { t: "Bought a license?", b: "Thank you. You're invited to be a Founding Sponsor." },
+          { t: "Open source.", b: `${LICENSE_NAME}. Fork it, audit it, build it yourself.` },
         ].map((g) => (
           <Cell key={g.t}>
             <p className="text-[15px] leading-[1.55] text-pretty text-muted-foreground">

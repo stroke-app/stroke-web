@@ -6,7 +6,6 @@ import * as z from "zod";
 import { SITE } from "#/components/page";
 import { SignInSocialButton } from "#/components/sign-in-social-button";
 import { StrokeIcon } from "#/components/stroke-icon";
-import { PRO_PRICE, TRIAL_DAYS } from "#/lib/pricing";
 import { cn } from "#/lib/utils";
 
 // Better Auth sends a failed OAuth sign-in back here as ?error=<code>.
@@ -25,10 +24,10 @@ const LEGAL_LINK =
   "text-soft underline decoration-ink/20 underline-offset-[3px] transition-colors hover:text-foreground hover:decoration-ink/50";
 
 const PERKS = [
-  `${TRIAL_DAYS} days of every feature, free`,
-  `Then ${PRO_PRICE} once, no subscription`,
-  "Your plan follows you to up to 3 computers",
-  "Bought a key before? Sign in with that email",
+  "Free, like the app. No card",
+  "End-to-end encrypted sync across computers",
+  "Scheduled backups to Stroke Cloud",
+  "Shared links for query results",
 ];
 
 function AuthPage() {

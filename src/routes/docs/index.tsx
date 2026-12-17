@@ -19,7 +19,7 @@ export const Route = createFileRoute("/docs/")({
     seo({
       title: "Stroke Documentation · Getting started",
       description:
-        "Download and install the Stroke database client, connect your first database, get Stroke Pro, and let your AI agents query it through the built-in MCP server.",
+        "Download and install the Stroke database client, connect your first database, sign in for sync if you want it, and let your AI agents query it through the built-in MCP server.",
       path: "/docs",
       breadcrumbs: [{ name: "Docs", path: "/docs" }],
       schema: [
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/docs/")({
           "@type": "HowTo",
           name: "Get started with Stroke",
           description:
-            "Install the Stroke database client, connect a database, keep it with Stroke Pro, and let AI agents query it over MCP.",
+            "Install the Stroke database client, connect a database, turn on sync, and let AI agents query it over MCP.",
           totalTime: "PT2M",
           step: [
             {
@@ -39,8 +39,8 @@ export const Route = createFileRoute("/docs/")({
               text: "Choose New connection, pick an engine, and paste a connection string or fill in the host, port and credentials. Stroke connects straight from your computer.",
             },
             {
-              name: "Keep it with Stroke Pro",
-              text: "Buy Pro for $9.99 once. It lands on your account and unlocks Stroke on up to 3 computers you sign in on.",
+              name: "Sign in for sync and backups (optional)",
+              text: "Stroke is free and works without an account. Sign in with Google or GitHub to sync connections between computers, schedule backups to Stroke Cloud and share results.",
             },
             {
               name: "Let your agents in",
@@ -65,7 +65,7 @@ const STEPS: Step[] = [
       <>
         <p>
           Stroke runs natively on macOS, Windows, and Linux. Grab the build for your platform and
-          open it. Sign in with Google or GitHub and the full app is yours for 30 days.
+          open it. Every feature is free, with no account needed.
         </p>
         <div className="mt-5">
           <SmartDownloadButton size="sm" />
@@ -84,16 +84,17 @@ const STEPS: Step[] = [
     ),
   },
   {
-    title: "Keep it with Stroke Pro",
+    title: "Sign in for sync and backups (optional)",
     body: (
       <>
         <p>
-          When you decide to keep Stroke, buy Pro for $9.99 once. It lands on your account, so the
-          app unlocks by itself on up to 3 computers you sign in on. There is no key to paste.
+          Stroke is free and open source, and works fully without an account. Sign in with Google or
+          GitHub, also free, to sync connections and settings between computers (end-to-end
+          encrypted), schedule backups to Stroke Cloud, and share query results as links.
         </p>
         <div className="mt-5">
-          <Link to="/app/billing" className={siteButton({ variant: "secondary", size: "sm" })}>
-            Get Stroke Pro
+          <Link to="/signup" className={siteButton({ variant: "secondary", size: "sm" })}>
+            Create a free account
             <ArrowRightIcon className="size-3.5" />
           </Link>
         </div>

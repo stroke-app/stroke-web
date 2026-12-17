@@ -41,11 +41,10 @@ import { NeonGlyph } from "#/components/landing-mockups";
 import { ArrowLink, GUTTER, LINK, PageShell, Panel, Section, Title } from "#/components/page";
 import { LoopVideo } from "#/components/showcase";
 import { StrokeAppTile } from "#/components/stroke-icon";
-import { useAuth } from "#/lib/auth/hooks";
 import { SHIPPED_ENGINES } from "#/lib/engines";
 import { FAQ_ITEMS } from "#/lib/faq";
 import { latestReleaseQueryOptions } from "#/lib/latest-release";
-import { PRO_PRICE, TRIAL_DAYS } from "#/lib/pricing";
+import { LICENSE_NAME } from "#/lib/pricing";
 import { usePlatform } from "#/lib/releases";
 import { approvedReviewsQueryOptions } from "#/lib/reviews/functions";
 import { cn } from "#/lib/utils";
@@ -119,12 +118,12 @@ function Hero() {
       <FadeUp delay={0.24}>
         <div className="mt-6 space-y-1 text-[14px] leading-relaxed text-faint">
           <p>
-            Free for {TRIAL_DAYS} days with every feature · No subscription ·{" "}
+            Free and open source · No account needed · No telemetry ·{" "}
             <Link
               to="/pricing"
               className="text-[var(--link)] hover:underline hover:underline-offset-4"
             >
-              See pricing
+              Why it's free
             </Link>
           </p>
           <p>
@@ -955,7 +954,7 @@ const STROKE_ROWS = [
   "One set of shortcuts on every engine",
   "One MCP server for Claude, Cursor and Codex",
   "One history and one place for saved queries",
-  `${PRO_PRICE} once, on up to 3 computers`,
+  `Free and open source under ${LICENSE_NAME}`,
 ];
 
 function Comparison() {
@@ -1574,7 +1573,6 @@ function Reviews() {
 // ── Pricing teaser ───────────────────────────────────────────────────────────
 
 function PricingTeaser() {
-  const { user } = useAuth();
   return (
     <section
       id="pricing"
@@ -1582,29 +1580,29 @@ function PricingTeaser() {
       aria-labelledby="price-title"
     >
       <Reveal className="flex flex-col items-center text-center">
-        <Title id="price-title" sub="Paid once.">
-          One price.
+        <Title id="price-title" sub="For good.">
+          Free.
         </Title>
         <p className="mt-6 max-w-xl text-[17px] leading-[1.55] text-pretty text-muted-foreground md:text-[19px]">
-          Use every feature free for {TRIAL_DAYS} days. If Stroke earns its place, it's {PRO_PRICE}{" "}
-          once: every update included, nothing to renew or cancel.
+          Every feature, every engine, every update. Open source under {LICENSE_NAME}, with no
+          trial, no license key and no telemetry.
         </p>
       </Reveal>
       <Reveal>
         <div className="mx-auto mt-12 max-w-[34rem] rounded-[32px] bg-card p-8 text-center md:p-10">
-          <p className="text-[15px] font-semibold">Stroke Pro</p>
+          <p className="text-[15px] font-semibold">Stroke</p>
           <p className="mt-4 flex items-baseline justify-center gap-2">
             <span className="text-[4rem] leading-none font-semibold tracking-[-0.05em] tabular-nums">
-              {PRO_PRICE}
+              $0
             </span>
-            <span className="text-[16px] text-muted-foreground">once</span>
+            <span className="text-[16px] text-muted-foreground">forever</span>
           </p>
           <ul className="mx-auto mt-8 grid max-w-sm grid-cols-1 gap-3 text-left text-[15px] sm:grid-cols-2">
             {[
               "Every feature and engine",
               "Every future update",
-              "Up to 3 computers",
-              "Sync and scheduled backups",
+              "No account needed",
+              "Free sync and cloud backups",
             ].map((p) => (
               <li key={p} className="flex items-center gap-2.5">
                 <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--amber)]">
@@ -1616,12 +1614,12 @@ function PricingTeaser() {
           </ul>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
             <Link
-              to={user ? "/app/billing" : "/signup"}
+              to="/download"
               className="inline-flex h-12 items-center rounded-full bg-[var(--amber)] px-7 text-[16px] font-medium text-[var(--amber-ink)] transition-colors hover:bg-[var(--amber-hover)]"
             >
-              Buy Stroke Pro
+              Download Stroke
             </Link>
-            <ArrowLink to="/pricing">Compare plans</ArrowLink>
+            <ArrowLink to="/sponsors">Sponsor Stroke</ArrowLink>
           </div>
         </div>
       </Reveal>

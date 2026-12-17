@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRightIcon,
   BookOpenIcon,
-  CheckIcon,
   DatabaseBackupIcon,
   HelpCircleIcon,
   LaptopIcon,
@@ -12,35 +11,27 @@ import {
   ShieldCheckIcon,
   SparklesIcon,
 } from "lucide-react";
-import posthog from "posthog-js";
 
 import { AccountDevices } from "#/components/account-devices";
-import { appButton } from "#/components/app-ui";
 import { SmartDownloadButton } from "#/components/download-button";
-import { useNow } from "#/components/license-panel";
 import { SyncStatus } from "#/components/sync-status";
 import { useAuth } from "#/lib/auth/hooks";
 import { backupsQueryOptions, formatBytes } from "#/lib/backups/client";
-import { accountDevicesQueryOptions, accountPlanQueryOptions } from "#/lib/desktop/functions";
-import { PRO_PRICE } from "#/lib/pricing";
+import { accountDevicesQueryOptions } from "#/lib/desktop/functions";
 import { syncStatusQueryOptions } from "#/lib/sync/functions";
-import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/_auth/app/")({
-  // Awaited, so the server sends the page with the plan, devices and sync
+  // Awaited, so the server sends the page with the devices and sync
   // already filled in, instead of the client asking for each one after it
   // hydrates. Cached (2 min), so coming back to this tab doesn't wait.
   loader: async ({ context }) => {
     await Promise.all([
-      context.queryClient.ensureQueryData(accountPlanQueryOptions()),
       context.queryClient.ensureQueryData(accountDevicesQueryOptions()),
       context.queryClient.ensureQueryData(syncStatusQueryOptions()),
     ]).catch(() => null);
   },
   component: Overview,
 });
-
-const DAY = 86_400_000;
 
 const QUICK_LINKS = [
   {
@@ -120,65 +111,19 @@ function StatLink({
 }
 
 function PlanStat() {
-  const { data: plan, isPending } = useQuery(accountPlanQueryOptions());
-  const now = useNow();
-  if (isPending || !plan) {
-    return (
-      <Stat
-        icon={ShieldCheckIcon}
-        label="Plan"
-        value={<span className="text-muted-foreground">…</span>}
-      />
-    );
-  }
-  if (plan.status === "pro") {
-    return (
-      <Stat
-        icon={ShieldCheckIcon}
-        label="Plan"
-        value="Pro"
-        detail={plan.plan === "team" ? "Covered by your team" : "Yours for good"}
-        action={<StatLink to="/app/billing">Receipts and details</StatLink>}
-      />
-    );
-  }
-  const left =
-    plan.trialEndsAt && now !== null
-      ? Math.max(0, Math.ceil((plan.trialEndsAt - now) / DAY))
-      : plan.trialDays;
-  const used = Math.min(1, Math.max(0, 1 - left / plan.trialDays));
   return (
     <Stat
       icon={ShieldCheckIcon}
       label="Plan"
-      value={
-        plan.status === "trial"
-          ? `${left} ${left === 1 ? "day" : "days"} left`
-          : plan.status === "ended"
-            ? "Trial ended"
-            : "Trial"
-      }
-      detail={
-        plan.status === "not-started"
-          ? `Starts when you sign in to the app. ${plan.trialDays} days.`
-          : plan.status === "trial"
-            ? "Free trial, every feature"
-            : "Get Pro to keep using Stroke"
-      }
-      action={<StatLink to="/app/billing">Get Pro for {PRO_PRICE}</StatLink>}
-    >
-      {plan.status === "trial" && (
-        <div className="mt-3 h-1 overflow-hidden rounded-full bg-ink/[0.08]" aria-hidden="true">
-          <div className="h-full rounded-full bg-copper" style={{ width: `${used * 100}%` }} />
-        </div>
-      )}
-    </Stat>
+      value="Free"
+      detail="Every feature, open source"
+      action={<StatLink to="/sponsors">Sponsor Stroke</StatLink>}
+    />
   );
 }
 
 function Overview() {
   const { user } = useAuth();
-  const { data: plan } = useQuery(accountPlanQueryOptions());
   const { data: devices } = useQuery(accountDevicesQueryOptions());
   const { data: sync } = useQuery(syncStatusQueryOptions());
   const { data: backups } = useQuery(backupsQueryOptions());
@@ -236,8 +181,6 @@ function Overview() {
         />
       </section>
 
-      {plan && plan.status !== "pro" && <Upsell ended={plan.status === "ended"} />}
-
       <AccountDevices />
 
       <div id="sync" className="scroll-mt-28">
@@ -274,51 +217,5 @@ function Overview() {
         </ul>
       </section>
     </div>
-  );
-}
-
-const PRO_PERKS = [
-  "Pay once, nothing to cancel",
-  "Every future update",
-  "Up to 3 computers",
-  "Priority support",
-];
-
-function Upsell({ ended }: { ended: boolean }) {
-  return (
-    <section
-      aria-labelledby="upsell-title"
-      className={cn(
-        "grid gap-8 rounded-xl bg-card p-6 shadow-[0_0_0_1px_var(--border)] md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-8",
-      )}
-    >
-      <div>
-        <h2 id="upsell-title" className="text-[18px] font-semibold tracking-[-0.02em]">
-          {ended ? "Your trial has ended. Keep Stroke for " : "Keep Stroke for "}
-          {PRO_PRICE}, once.
-        </h2>
-        <ul className="mt-4 grid grid-cols-1 gap-2 text-[14px] text-soft sm:grid-cols-2">
-          {PRO_PERKS.map((p) => (
-            <li key={p} className="flex items-center gap-2.5">
-              <CheckIcon className="size-4 text-muted-foreground" strokeWidth={2} />
-              {p}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="flex flex-col items-start gap-2 md:items-end">
-        <Link
-          to="/app/billing"
-          onClick={() => posthog.capture("buy_license_clicked", { source: "app_home" })}
-          className={appButton({ size: "lg" })}
-        >
-          Buy Stroke Pro
-        </Link>
-        <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
-          <ShieldCheckIcon className="size-3.5" />
-          Secure checkout with Dodo Payments
-        </span>
-      </div>
-    </section>
   );
 }
