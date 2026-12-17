@@ -2,7 +2,6 @@ import "@tanstack/react-start/server-only";
 import { env } from "cloudflare:workers";
 import { and, desc, eq, gt, isNull, or, sql } from "drizzle-orm";
 
-import { userHasActiveLicense } from "#/lib/billing/service";
 import { db } from "#/lib/db";
 import { shares } from "#/lib/db/schema";
 
@@ -25,9 +24,11 @@ export const SHARE_PLANS = {
     password: false,
     rows: 1000,
   },
+  // Every account, now that Stroke is free. Unlimited active links became a
+  // fair-use cap: the links are stored for free, so one account can't fill R2.
   pro: {
     maxBytes: 10 * 1024 * 1024,
-    maxActive: Infinity,
+    maxActive: 100,
     maxExpirySeconds: Infinity,
     never: true,
     password: true,
@@ -36,11 +37,12 @@ export const SHARE_PLANS = {
 } as const;
 export type SharePlanId = keyof typeof SHARE_PLANS;
 
-/** The expiries the app offers, in seconds; null is "never" (Pro). */
+/** The expiries the app offers, in seconds; null is "never". */
 export const SHARE_EXPIRIES = [3600, 86400, 7 * 86400, 30 * 86400, null] as const;
 
-export async function sharePlanFor(userId: string): Promise<SharePlanId> {
-  return (await userHasActiveLicense(userId)) ? "pro" : "free";
+/** Every signed-in account gets the full share limits (Stroke is free). */
+export async function sharePlanFor(_userId: string): Promise<SharePlanId> {
+  return "pro";
 }
 
 const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -124,7 +126,7 @@ export async function createShare(input: CreateShareInput): Promise<Response> {
       return bad(
         402,
         "too_many",
-        `The free plan keeps ${plan.maxActive} links active at a time. Revoke one in My shares, or upgrade to Pro for unlimited links.`,
+        `You can keep ${plan.maxActive} links active at a time. Revoke one in My shares to make room.`,
       );
     }
   }

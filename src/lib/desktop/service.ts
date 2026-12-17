@@ -1,7 +1,7 @@
 import "@tanstack/react-start/server-only";
 import { createHash, randomBytes } from "node:crypto";
 
-import { and, asc, eq, inArray, isNull, lt } from "drizzle-orm";
+import { and, eq, inArray, isNull, lt } from "drizzle-orm";
 
 import { db } from "#/lib/db";
 import {
@@ -9,10 +9,8 @@ import {
   activations,
   desktopCodes,
   desktopTokens,
-  deviceTrials,
   licenses,
   user,
-  userTrials,
 } from "#/lib/db/schema";
 import type { DesktopSignInParams } from "#/lib/desktop/params";
 import { requestGeo } from "#/lib/geo";
@@ -32,8 +30,8 @@ import { recordSignIn } from "#/lib/signins";
 export const TRIAL_DAYS = 30;
 const DAY_SEC = 86_400;
 const CODE_TTL_MS = 5 * 60_000;
-/** How long the app may trust a cached, signature-checked entitlement offline. */
-const ENTITLEMENT_TTL_SEC = 7 * DAY_SEC;
+/** Entitlement validity now that Stroke is free: long enough to never lapse. */
+const OPEN_SOURCE_TTL_SEC = 10 * 365 * DAY_SEC;
 
 type UserRow = typeof user.$inferSelect;
 export type DesktopTokenRow = typeof desktopTokens.$inferSelect;
@@ -199,65 +197,8 @@ function publicUser(u: UserRow) {
   return { id: u.id, email: u.email, name: u.name, image: u.image ?? null };
 }
 
-/** The header the v3 app sends to get its own account trial. */
-export const TRIAL_SCHEME_HEADER = "x-stroke-trial";
 /** The app's version, sent with GET /api/me. */
 export const VERSION_HEADER = "x-stroke-version";
-
-/**
- * Start the account trial on first sight, then return it. A device trial the
- * signing-in device already ran carries over (earliest start wins), so signing
- * in can't hand out a second trial.
- *
- * The v3 app (`fresh`) uses its own table: an account gets one new trial
- * there, unless the device signing in already ran a v3 trial for another
- * account; then it shares that one, so new accounts don't mean new trials.
- */
-async function ensureUserTrial(userId: string, deviceId: string, fresh: boolean) {
-  if (fresh) {
-    const [mine] = await db
-      .select()
-      .from(accountTrials)
-      .where(eq(accountTrials.userId, userId))
-      .limit(1);
-    if (mine) return mine;
-    // One trial per computer: another account's trial on this device is this
-    // account's trial too (earliest start wins), running or over.
-    const [onDevice] = await db
-      .select({ startedAt: accountTrials.startedAt })
-      .from(accountTrials)
-      .where(eq(accountTrials.deviceId, deviceId))
-      .orderBy(asc(accountTrials.startedAt))
-      .limit(1);
-    const startedAt = onDevice?.startedAt ?? new Date();
-    await db.insert(accountTrials).values({ userId, startedAt, deviceId }).onConflictDoNothing();
-    const [row] = await db
-      .select()
-      .from(accountTrials)
-      .where(eq(accountTrials.userId, userId))
-      .limit(1);
-    return row!;
-  }
-
-  const [existing] = await db
-    .select()
-    .from(userTrials)
-    .where(eq(userTrials.userId, userId))
-    .limit(1);
-  if (existing) return existing;
-
-  const [device] = await db
-    .select({ startedAt: deviceTrials.startedAt })
-    .from(deviceTrials)
-    .where(eq(deviceTrials.deviceId, deviceId))
-    .limit(1);
-  const now = Date.now();
-  const startedAt = new Date(Math.min(now, device?.startedAt.getTime() ?? now));
-
-  await db.insert(userTrials).values({ userId, startedAt }).onConflictDoNothing();
-  const [row] = await db.select().from(userTrials).where(eq(userTrials.userId, userId)).limit(1);
-  return row!;
-}
 
 /**
  * The `/api/me` body. `entitlement` is serialized once and embedded verbatim,
@@ -268,7 +209,6 @@ export async function meResponse(
   token: DesktopTokenRow,
   request?: Request,
 ): Promise<Response> {
-  const freshTrial = request?.headers.get(TRIAL_SCHEME_HEADER) === "account-v3";
   const now = new Date();
   const nowSec = toSec(now);
 
@@ -280,34 +220,31 @@ export async function meResponse(
     .set(version ? { lastSeenAt: now, version } : { lastSeenAt: now })
     .where(eq(desktopTokens.id, token.id));
 
-  const [license, trial] = await Promise.all([
-    resolveLicense(account.id, account.email),
-    ensureUserTrial(account.id, token.deviceId, freshTrial),
-  ]);
-
+  const license = await resolveLicense(account.id, account.email);
   const licenseActive =
     !!license &&
     !license.revokedAt &&
     (!license.expiresAt || license.expiresAt.getTime() > now.getTime());
 
-  const trialStart = toSec(trial.startedAt);
-  const trialEnd = trialStart + TRIAL_DAYS * DAY_SEC;
-  const trialRunning = nowSec < trialEnd;
-
-  const source = licenseActive ? "license" : trialRunning ? "trial" : "none";
+  // Stroke is free and open source. Every signed-in account gets everything,
+  // shaped so that app versions that still gate on it unlock fully: plan
+  // "pro" with source "license" reads as lifetime Pro in 3.x (which also
+  // gives it offline grace), and a validity of years means a 3.x install
+  // that goes offline never falls back to a locked state. The current app
+  // ignores the plan and only uses the account for sync, backups and shares.
   const entitlement = {
-    plan: source === "none" ? "free" : "pro",
-    source,
+    plan: "pro",
+    source: "license",
     license: licenseActive
       ? {
           plan: license.plan,
-          expires_at: license.expiresAt ? toSec(license.expiresAt) : 0,
+          expires_at: 0,
           key_hint: license.licenseKey.slice(-6),
         }
       : null,
-    trial: { started_at: trialStart, ends_at: trialEnd },
+    trial: null,
     issued_at: nowSec,
-    valid_until: nowSec + ENTITLEMENT_TTL_SEC,
+    valid_until: nowSec + OPEN_SOURCE_TTL_SEC,
     // The device this was issued to, inside the signed text. The desktop app
     // trusts the cached entitlement offline only on that device, so a copied
     // cache grants nothing elsewhere. Older app versions ignore the field.
@@ -524,44 +461,19 @@ export async function removeAccountDevice(userId: string, deviceId: string): Pro
 // ---------------------------------------------------------------------------
 
 /**
- * True when the account has Pro the way the v3 app sees it: an active license
- * bought with this account, or its v3 trial still running. Read-only: the
- * trial starts on GET /api/me, not here.
+ * Stroke is free and open source: every signed-in account has every feature,
+ * including the server ones (sync, scheduled backups, shares). Kept as
+ * functions so the routes that gate on them read the same, and so per-account
+ * fair-use limits have one place to go.
  */
-export async function accountHasPro(userId: string, email: string): Promise<boolean> {
-  const now = Date.now();
-  const license = await resolveLicense(userId, email);
-  if (license && !license.revokedAt && (!license.expiresAt || license.expiresAt.getTime() > now)) {
-    return true;
-  }
-  const [trial] = await db
-    .select({ startedAt: accountTrials.startedAt })
-    .from(accountTrials)
-    .where(eq(accountTrials.userId, userId))
-    .limit(1);
-  return !!trial && trial.startedAt.getTime() + TRIAL_DAYS * DAY_SEC * 1000 > now;
+export async function accountHasPro(_userId: string, _email: string): Promise<boolean> {
+  return true;
 }
 
-/**
- * Pro that was paid for: a license bought with this account's email. The
- * trial doesn't count. Sync and scheduled backups need this.
- */
-export async function accountHasPaidPro(userId: string, email: string): Promise<boolean> {
-  const license = await resolveLicense(userId, email);
-  return (
-    !!license &&
-    !license.revokedAt &&
-    (!license.expiresAt || license.expiresAt.getTime() > Date.now())
-  );
+/** See accountHasPro: nothing is paid for any more. */
+export async function accountHasPaidPro(_userId: string, _email: string): Promise<boolean> {
+  return true;
 }
-
-/** 403 for a paid-only feature on a trial or free account. */
-export const paidProRequired = (feature: string) =>
-  apiError(
-    403,
-    "pro_required",
-    `${feature} is part of Stroke Pro. The free trial doesn't include it.`,
-  );
 
 /**
  * The account's plan as the v3 app sees it, for the dashboard: Pro from a
