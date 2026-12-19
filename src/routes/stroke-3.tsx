@@ -322,7 +322,8 @@ function Stroke3Page() {
               <p className="text-[15px] font-medium">Stroke 3 asks you to sign in</p>
               <p className="mt-1.5 text-[14px] leading-[1.6] text-muted-foreground">
                 Sign in with Google or GitHub. If you bought a license, use the email you bought it
-                with and Pro turns on by itself. Your plan covers up to 3 computers.
+                with and Pro turns on by itself. One account works on as many computers and phones
+                as you like.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
