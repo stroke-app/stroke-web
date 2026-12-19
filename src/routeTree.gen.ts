@@ -19,8 +19,10 @@ import { Route as SecurityRouteImport } from './routes/security'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PairRouteImport } from './routes/pair'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LinkRouteImport } from './routes/link'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as GiveawayRouteImport } from './routes/giveaway'
 import { Route as FeaturesRouteImport } from './routes/features'
@@ -153,6 +155,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PairRoute = PairRouteImport.update({
+  id: '/pair',
+  path: '/pair',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
@@ -161,6 +168,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
   id: '/llms-full.txt',
   path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LinkRoute = LinkRouteImport.update({
+  id: '/link',
+  path: '/link',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LegalRoute = LegalRouteImport.update({
@@ -576,8 +588,10 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/giveaway': typeof GiveawayRoute
   '/legal': typeof LegalRoute
+  '/link': typeof LinkRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pair': typeof PairRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -669,8 +683,10 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/giveaway': typeof GiveawayRoute
   '/legal': typeof LegalRoute
+  '/link': typeof LinkRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pair': typeof PairRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -764,8 +780,10 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/giveaway': typeof GiveawayRoute
   '/legal': typeof LegalRoute
+  '/link': typeof LinkRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pair': typeof PairRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -859,8 +877,10 @@ export interface FileRouteTypes {
     | '/features'
     | '/giveaway'
     | '/legal'
+    | '/link'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pair'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -952,8 +972,10 @@ export interface FileRouteTypes {
     | '/features'
     | '/giveaway'
     | '/legal'
+    | '/link'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pair'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -1046,8 +1068,10 @@ export interface FileRouteTypes {
     | '/features'
     | '/giveaway'
     | '/legal'
+    | '/link'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pair'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -1142,8 +1166,10 @@ export interface RootRouteChildren {
   FeaturesRoute: typeof FeaturesRoute
   GiveawayRoute: typeof GiveawayRoute
   LegalRoute: typeof LegalRoute
+  LinkRoute: typeof LinkRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  PairRoute: typeof PairRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RoadmapRoute: typeof RoadmapRoute
@@ -1287,6 +1313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pair': {
+      id: '/pair'
+      path: '/pair'
+      fullPath: '/pair'
+      preLoaderRoute: typeof PairRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/llms.txt': {
       id: '/llms.txt'
       path: '/llms.txt'
@@ -1299,6 +1332,13 @@ declare module '@tanstack/react-router' {
       path: '/llms-full.txt'
       fullPath: '/llms-full.txt'
       preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/link': {
+      id: '/link'
+      path: '/link'
+      fullPath: '/link'
+      preLoaderRoute: typeof LinkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/legal': {
@@ -1977,8 +2017,10 @@ const rootRouteChildren: RootRouteChildren = {
   FeaturesRoute: FeaturesRoute,
   GiveawayRoute: GiveawayRoute,
   LegalRoute: LegalRoute,
+  LinkRoute: LinkRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  PairRoute: PairRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RoadmapRoute: RoadmapRoute,
