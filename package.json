@@ -59,7 +59,7 @@
     "@tanstack/react-router": "1.170.11",
     "@tanstack/react-router-ssr-query": "1.167.1",
     "@tanstack/react-start": "1.168.19",
-    "better-auth": "1.6.14",
+    "better-auth": "1.7.7",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "croner": "9.1.0",
