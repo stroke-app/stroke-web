@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader2Icon, MonitorIcon } from "lucide-react";
+import { Loader2Icon, MonitorIcon, SmartphoneIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -13,6 +13,9 @@ import { cn } from "#/lib/utils";
 const DAY = 24 * 60 * 60 * 1000;
 /** Not seen for this long: shown as inactive, a likely candidate to remove. */
 const STALE_AFTER = 30 * DAY;
+
+/** Phones signed in to the Stroke phone app report these. */
+const PHONES: Record<string, string> = { ios: "iPhone", android: "Android phone" };
 
 /** "2.18.7-nightly.202611171232" → "2.18.7 Nightly". */
 function formatVersion(v: string) {
@@ -43,7 +46,7 @@ export function AccountDevices({
       <CardHeader
         id="devices-title"
         title="Devices"
-        description="Every computer using Stroke with your account. Remove one you no longer use and it signs out the next time it goes online."
+        description="Every computer and phone using Stroke with your account, as many as you like. Remove one you no longer use and it signs out the next time it goes online."
         action={
           maxDevices && seats > 0 ? (
             <span
@@ -64,7 +67,7 @@ export function AccountDevices({
         </p>
       ) : devices.length === 0 ? (
         <p className="mt-4 text-[13px] text-muted-foreground">
-          No computers yet. Sign in from the Stroke app and it shows up here.
+          Nothing yet. Sign in from the Stroke app and it shows up here.
         </p>
       ) : (
         <ul className={cn("mt-4", ROW_LIST)}>
@@ -81,12 +84,13 @@ export function AccountDevices({
 function DeviceRow({ device, now }: { device: AccountDevice; now: number | null }) {
   const queryClient = useQueryClient();
   const [confirming, setConfirming] = useState(false);
-  const os = parseOs(device.os) ?? guessOs(device.name);
+  const phone = device.os ? PHONES[device.os] : undefined;
+  const os = phone ? undefined : (parseOs(device.os) ?? guessOs(device.name));
   const platform = os ? PLATFORMS[os] : null;
-  const name = device.name || platform?.fallbackName || "Unnamed computer";
+  const name = device.name || phone || platform?.fallbackName || "Unnamed computer";
   const stale = now !== null && now - device.lastSeenAt > STALE_AFTER;
   const seen = now === null ? null : `active ${timeAgo(device.lastSeenAt, now)}`;
-  const meta = [platform?.label, device.version && formatVersion(device.version), seen]
+  const meta = [phone ?? platform?.label, device.version && formatVersion(device.version), seen]
     .filter(Boolean)
     .join(" · ");
   const how = [device.signedIn && "Signed in", device.licenseKey && "License key"]
@@ -114,7 +118,9 @@ function DeviceRow({ device, now }: { device: AccountDevice; now: number | null 
           stale && "text-muted-foreground",
         )}
       >
-        {platform ? (
+        {phone ? (
+          <SmartphoneIcon className="size-4" strokeWidth={1.75} aria-hidden="true" />
+        ) : platform ? (
           <platform.Icon className="size-4" aria-hidden="true" />
         ) : (
           <MonitorIcon className="size-4" strokeWidth={1.75} aria-hidden="true" />
