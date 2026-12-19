@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { AccountDevices } from "#/components/account-devices";
+import { ConnectPhone } from "#/components/connect-phone";
 import { SmartDownloadButton } from "#/components/download-button";
 import { SyncStatus } from "#/components/sync-status";
 import { useAuth } from "#/lib/auth/hooks";
@@ -182,6 +183,8 @@ function Overview() {
       </section>
 
       <AccountDevices />
+
+      <ConnectPhone />
 
       <div id="sync" className="scroll-mt-28">
         <SyncStatus />
