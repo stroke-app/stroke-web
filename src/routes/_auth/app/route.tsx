@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   BookOpenIcon,
@@ -10,7 +10,6 @@ import {
   MonitorIcon,
   MoonIcon,
   PaletteIcon,
-  RocketIcon,
   SunIcon,
 } from "lucide-react";
 import posthog from "posthog-js";
@@ -35,7 +34,6 @@ import {
 import { authClient } from "#/lib/auth/auth-client";
 import { useAuth } from "#/lib/auth/hooks";
 import { authQueryOptions } from "#/lib/auth/queries";
-import { licenseQueryOptions } from "#/lib/billing/functions";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/_auth/app")({
@@ -91,7 +89,6 @@ function Avatar({ className }: { className?: string }) {
 function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { user } = useAuth();
   const { theme, setTheme } = useTheme();
-  const { data: license } = useQuery(licenseQueryOptions());
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -154,12 +151,6 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
           <DownloadIcon />
           Downloads
         </DropdownMenuItem>
-        {!license && (
-          <DropdownMenuItem onClick={() => navigate({ to: "/app/billing" })}>
-            <RocketIcon />
-            Upgrade to Pro
-          </DropdownMenuItem>
-        )}
         <DropdownMenuSeparator />
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
@@ -205,7 +196,6 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
 }
 
 function AppLayout() {
-  const { data: license } = useQuery(licenseQueryOptions());
   return (
     <div className={cn(SITE, "flex min-h-svh flex-col")}>
       <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl">
@@ -218,15 +208,6 @@ function AppLayout() {
             /
           </span>
           <span className="text-[14px] text-muted-foreground">Account</span>
-          {!license && (
-            <Link
-              to="/app/billing"
-              className="ml-2 hidden h-6 items-center gap-1.5 rounded-full bg-ink/[0.07] px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-ink/[0.1] sm:flex"
-            >
-              <RocketIcon className="size-3" />
-              Get Pro
-            </Link>
-          )}
           <div className="ml-auto flex items-center gap-1">
             <Link
               to="/docs"

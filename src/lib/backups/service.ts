@@ -6,7 +6,7 @@ import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
 import { auth } from "#/lib/auth/auth";
 import { db } from "#/lib/db";
 import { backupJobs, backupRuns } from "#/lib/db/schema";
-import { accountHasPaidPro, authenticateDesktop, paidProRequired } from "#/lib/desktop/service";
+import { authenticateDesktop } from "#/lib/desktop/service";
 
 /**
  * Scheduled backups. The desktop app runs every job (it holds the database
@@ -45,11 +45,6 @@ export async function caller(request: Request): Promise<Caller | null> {
 }
 
 export const signInRequired = () => apiError(401, "unauthorized", "Sign in to Stroke.");
-
-async function requirePro(c: Caller): Promise<Response | null> {
-  if (await accountHasPaidPro(c.userId, c.email)) return null;
-  return paidProRequired("Scheduled backups");
-}
 
 /** Rejects crons that can't be read or would run more than once an hour. */
 export function checkCron(expr: string, timezone: string): string | null {
@@ -168,7 +163,8 @@ export async function listJobs(c: Caller): Promise<Response> {
     max_jobs: MAX_JOBS,
     used_bytes: await storedBytes(c.userId),
     quota_bytes: QUOTA_BYTES,
-    pro: await accountHasPaidPro(c.userId, c.email),
+    // Always true: backups are free with an account. Older apps read it.
+    pro: true,
   });
 }
 
@@ -178,8 +174,6 @@ const str = (v: unknown, max = 512) =>
 /** POST /api/backups/jobs (app only): create or update a job. */
 export async function saveJob(c: Caller, body: Record<string, unknown>): Promise<Response> {
   if (!c.desktop) return apiError(403, "app_only", "Create backup jobs from the Stroke app.");
-  const denied = await requirePro(c);
-  if (denied) return denied;
 
   const id = str(body.id, 64);
   const connectionId = str(body.connection_id, 128);
@@ -268,8 +262,6 @@ export async function patchJob(
   const set: Partial<JobRow> = { updatedAt: new Date() };
   if (typeof body.enabled === "boolean") set.enabled = body.enabled;
   if (body.run_now === true) {
-    const denied = await requirePro(c);
-    if (denied) return denied;
     set.runRequestedAt = new Date();
   }
   await db.update(backupJobs).set(set).where(eq(backupJobs.id, id));
@@ -306,8 +298,6 @@ async function deleteObjects(runs: RunRow[]) {
  */
 export async function startRun(c: Caller, body: Record<string, unknown>): Promise<Response> {
   if (!c.desktop) return apiError(403, "app_only", "Backups run from the Stroke app.");
-  const denied = await requirePro(c);
-  if (denied) return denied;
   const job = await ownJob(c, str(body.job_id, 64) ?? "");
   if (!job) return notFound();
   const slot = str(body.slot, 64);

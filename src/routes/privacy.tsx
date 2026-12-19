@@ -24,13 +24,13 @@ const HIGHLIGHTS = [
   },
   {
     icon: KeyRoundIcon,
-    title: "Accounts for licenses and sync",
-    body: "Name, email, license records, and encrypted sync data we can't read.",
+    title: "Accounts are optional",
+    body: "Only for sync, cloud backups and shared links. Synced data is encrypted so we can't read it.",
   },
   {
     icon: ShieldCheckIcon,
-    title: "Anonymous app analytics",
-    body: "Counts of launches and features used. Never your data.",
+    title: "No telemetry",
+    body: "The app sends no usage analytics, launch counts or feature tracking.",
   },
   {
     icon: BanIcon,
@@ -43,8 +43,8 @@ function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="November 21, 2026"
-      intro="Stroke is built on a simple boundary: the desktop app works with your databases on your machine, and our servers handle accounts, licenses, and a few anonymous counts. This policy describes what crosses that boundary, what never does, and the choices you have."
+      updated="December 17, 2026"
+      intro="Stroke is free and open source, and built on a simple boundary: the desktop app works with your databases on your machine, and our servers only handle the optional account services you turn on. The app sends no telemetry. This policy describes what crosses that boundary, what never does, and the choices you have."
       highlights={HIGHLIGHTS}
     >
       <LegalSection
@@ -70,6 +70,14 @@ function PrivacyPage() {
           them with it.
         </p>
         <p>
+          <strong>If you set up scheduled cloud backups</strong>, the app uploads the backup files
+          it makes to our storage (Cloudflare R2) under your account, encrypted on your device first
+          when backup encryption is on. We keep them until you delete the job or your account.
+          <strong> If you publish a shared link</strong>, the results you chose to share are stored
+          encrypted, and the key stays in the part of the link after the #, which never reaches our
+          servers. Anyone with the full link can read it until you revoke it.
+        </p>
+        <p>
           If you connect the built-in AI chat to your own AI provider, or connect an MCP client such
           as Claude or Cursor to Stroke, data flows directly between your machine and that provider,
           under its terms, not ours.
@@ -79,24 +87,19 @@ function PrivacyPage() {
       <LegalSection
         number="02"
         title="What the desktop app sends us"
-        summary="License checks, your trial clock, anonymous usage counts, and free AI requests if you use them."
+        summary="No telemetry. Only what the features you use need."
       >
+        <p>
+          The app sends <strong>no usage analytics</strong>: no launch counts, no feature tracking,
+          no crash reports unless you send one yourself. It contacts our servers only for the
+          features below. Update checks and downloads go to GitHub Releases, not to us.
+        </p>
         <LegalList
           items={[
             <>
-              <strong>License activation and checks.</strong> Your license key, a device identifier,
-              and the device's hostname, used to enforce the 3-device limit and to free a slot when
-              you deactivate a device.
-            </>,
-            <>
-              <strong>Your free trial.</strong> The device identifier and the date the 30-day trial
-              started, so the trial runs once per device.
-            </>,
-            <>
-              <strong>Anonymous usage analytics.</strong> A random device identifier, the operating
-              system, the app version, how many times the app launched each day, and how often
-              features were used, counted from a fixed list of feature names. These counts never
-              include database names, schemas, queries, or results.
+              <strong>Your account, if you sign in.</strong> A sign-in token, a random device
+              identifier, the device's name, the app version and your operating system, so you can
+              see and remove your devices, and the sync, backup and sharing requests you make.
             </>,
             <>
               <strong>The free AI tier, if you use it.</strong> Your messages are sent through our
@@ -113,7 +116,7 @@ function PrivacyPage() {
       <LegalSection
         number="03"
         title="Your account"
-        summary="Accounts exist for licensing, and hold what sign-in and licensing need."
+        summary="Optional. Holds what sign-in and the account services need."
       >
         <p>When you sign in with GitHub or Google, we receive and store:</p>
         <LegalList
@@ -132,16 +135,14 @@ function PrivacyPage() {
               precisely. It is deleted with your account.
             </>,
             <>
-              <strong>License records</strong>: your license key, plan, and the devices it's active
-              on.
+              <strong>Payment records</strong>: licenses bought before Stroke became free, and
+              sponsorships, with the status and amount of each payment, kept for accounting.
+              Checkout happens on Dodo Payments; card details never reach our servers.
             </>,
             <>
-              <strong>Payment records</strong>: the status and amount of payments, kept for
-              accounting. Checkout happens on Dodo Payments; card details never reach our servers.
-            </>,
-            <>
-              <strong>Team licenses</strong>: the email domain a Team purchase covers. When you sign
-              in, we check your email's domain to see whether a Team license covers you.
+              <strong>Founding Sponsors</strong>: if you bought a license and agree to be listed,
+              the display name and link you give us, published on the website and in the app. You
+              can ask to be removed at any time.
             </>,
           ]}
         />
@@ -154,14 +155,13 @@ function PrivacyPage() {
       <LegalSection
         number="04"
         title="Email"
-        summary="We email you about purchases and your account, and occasionally about Stroke."
+        summary="We email you about your account, and occasionally about Stroke."
       >
         <p>
           When you create an account, your name and email are added to Plunk, the service we use to
-          send email. We use it for messages about your purchases (a confirmation, or a notice if a
-          payment fails), for notices about your account, and for occasional product updates. You
-          can stop product updates at any time by unsubscribing from one, or by emailing{" "}
-          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+          send email. We use it for notices about your account and any payments, and for occasional
+          product updates. You can stop product updates at any time by unsubscribing from one, or by
+          emailing <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
       </LegalSection>
 
@@ -169,6 +169,7 @@ function PrivacyPage() {
         <LegalList
           items={[
             "Collect your database credentials, schemas, queries, or query results.",
+            "Collect usage analytics from the app.",
             "Sell personal data, or share it with anyone for advertising.",
             "Run ads, or load advertising trackers on the site or in the app.",
           ]}
@@ -199,17 +200,17 @@ function PrivacyPage() {
         <LegalList
           items={[
             <>
-              <strong>Cloudflare</strong> hosts the website, the database, and the licensing API,
-              and runs the free AI tier's models (Workers AI). Requests to stroke.click pass through
-              Cloudflare's network.
+              <strong>Cloudflare</strong> hosts the website, the database, the account API, and
+              backup and shared-link storage, and runs the free AI tier's models (Workers AI).
+              Requests to stroke.click pass through Cloudflare's network.
             </>,
             <>
               <strong>Groq, Cerebras, and OpenRouter</strong> answer free AI tier requests when
               Cloudflare's daily allocation runs out.
             </>,
             <>
-              <strong>Dodo Payments</strong> processes checkout as merchant of record and handles
-              billing details under its own privacy policy.
+              <strong>Dodo Payments</strong> processes sponsorships and past license purchases as
+              merchant of record, and handles billing details under its own privacy policy.
             </>,
             <>
               <strong>GitHub and Google</strong> provide sign-in. Installers are served from GitHub
@@ -228,20 +229,22 @@ function PrivacyPage() {
 
       <LegalSection number="08" title="How long we keep data">
         <p>
-          Account and license records are kept while your account exists, and payment records as
-          long as accounting rules require. Device activations are removed when you deactivate a
-          device. Usage counts and free AI request counts are kept as daily totals. If you delete
-          your account, we delete your personal data, keeping only what payment regulations oblige
-          us to retain.
+          Account records are kept while your account exists, and payment records as long as
+          accounting rules require. Devices are removed when you sign out of them or remove them on
+          your account page. Synced data, backups and shared links are deleted when you reset sync,
+          delete them, or delete your account. Free AI request counts are kept as daily totals. If
+          you delete your account, we delete your personal data, keeping only what payment
+          regulations oblige us to retain.
         </p>
       </LegalSection>
 
       <LegalSection number="09" title="Security">
         <p>
-          Your database credentials never reach us, so they can't leak from us. Everything between
-          the app, the website, and our servers travels over HTTPS, payments are handled entirely by
-          Dodo Payments, and access to our systems is limited to the people who run Stroke. The
-          app's source is public, so anyone can check what it sends.
+          Your database credentials never reach us, so they can't leak from us. Synced data is
+          end-to-end encrypted. Everything between the app, the website, and our servers travels
+          over HTTPS, payments are handled entirely by Dodo Payments, and access to our systems is
+          limited to the people who run Stroke. The app's source is public, so anyone can check what
+          it sends.
         </p>
       </LegalSection>
 
@@ -269,8 +272,9 @@ function PrivacyPage() {
       <LegalSection number="12" title="Changes to this policy">
         <p>
           If what we collect changes, we'll update this page and the date at the top, and call out
-          the change in the release notes before it ships. The terms that govern the service are in
-          the <Link to="/terms">Terms of Service</Link>.
+          the change in the release notes before it ships. Because the app is open source, you can
+          also see every change in its code. The terms that govern the service are in the{" "}
+          <Link to="/terms">Terms of Service</Link>.
         </p>
       </LegalSection>
     </LegalPage>

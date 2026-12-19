@@ -1,17 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { StarIcon } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { appButton } from "#/components/app-ui";
-import { licenseQueryOptions } from "#/lib/billing/functions";
 import { $submitReview, myReviewQueryOptions } from "#/lib/reviews/functions";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/_auth/app/reviews")({
   loader: ({ context }) => {
-    context.queryClient.prefetchQuery(licenseQueryOptions());
     context.queryClient.prefetchQuery(myReviewQueryOptions());
   },
   component: ReviewsPage,
@@ -52,7 +49,6 @@ function PageHeader({ title, children }: { title: string; children: React.ReactN
 
 function ReviewsPage() {
   const queryClient = useQueryClient();
-  const { data: license, isPending: licensePending } = useQuery(licenseQueryOptions());
   const { data: myReview } = useQuery(myReviewQueryOptions());
 
   const [body, setBody] = useState("");
@@ -87,42 +83,11 @@ function ReviewsPage() {
     submit.mutate({ body: trimmed, title: title.trim() || undefined });
   }
 
-  // ── Not licensed ──────────────────────────────────────────────────────────
-  if (!licensePending && !license) {
-    return (
-      <div>
-        <PageHeader title="Reviews">
-          The reviews on stroke.click are written by people who own Stroke.
-        </PageHeader>
-
-        <section className="mt-8 border-t border-border pt-6">
-          <span className="flex size-5 items-center">
-            <StarIcon className="size-[18px] text-muted-foreground" strokeWidth={1.75} />
-          </span>
-          <h2 className="mt-5 text-[1.25rem] leading-snug">Write a review once you own Stroke</h2>
-          <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-pretty text-muted-foreground">
-            Only license holders can leave a review, so what people read on the site comes from real
-            customers. After you buy, come back here to share what you think. Approved reviews may
-            appear on stroke.click.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            <Link to="/app/billing" className={appButton()}>
-              Get a license · $9.99
-            </Link>
-            <Link to="/app/downloads" className={appButton({ variant: "secondary" })}>
-              Try Stroke free
-            </Link>
-          </div>
-        </section>
-      </div>
-    );
-  }
-
   const status = myReview?.status;
   const meta = status ? STATUS_META[status] : null;
   const remaining = MAX_BODY - body.length;
 
-  // ── Licensed: write / edit ──────────────────────────────────────────────
+  // ── Write / edit ──────────────────────────────────────────────
   return (
     <div>
       <PageHeader title={myReview ? "Your review" : "Write a review"}>

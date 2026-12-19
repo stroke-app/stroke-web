@@ -10,14 +10,14 @@ export const Route = createFileRoute("/pricing")({
     seo({
       title: "Pricing · Stroke",
       description:
-        "Stroke costs $9.99 once, not $100 a year. Try every feature free for 30 days, or contact us to license your whole company's email domain. No subscription.",
+        "Stroke is free and open source under Apache-2.0: every feature, no trial, no license key and no telemetry. A free account adds sync, cloud backups and shared links.",
       path: "/pricing",
       breadcrumbs: [{ name: "Pricing", path: "/pricing" }],
       schema: [
         softwareApplication({
           path: "/pricing",
           description:
-            "Stroke, a native database client for macOS, Windows and Linux: $9.99 once after a 30-day free trial.",
+            "Stroke, a free and open source database client for macOS, Windows and Linux.",
         }),
         faqPage(FAQ_ITEMS),
       ],

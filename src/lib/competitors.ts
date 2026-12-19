@@ -23,7 +23,7 @@ export interface Competitor {
 export const STROKE_FACTS = {
   runtime: "Native app (Rust core, system webview)",
   platforms: "macOS, Windows, Linux",
-  pricing: "Free to try with every feature; $9.99 once for 3 computers, no subscription",
+  pricing: "Free and open source (Apache-2.0), every feature, no account needed",
   needs: "Nothing: paste a URL, open a file, or sign in to a provider",
 };
 

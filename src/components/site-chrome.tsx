@@ -717,9 +717,9 @@ const FOOTER: { title: string; links: FooterLink[] }[] = [
 ];
 
 const FACTS = [
-  { label: "Payment", value: "One time", note: "No subscription" },
+  { label: "Price", value: "Free", note: "Open source, Apache-2.0" },
   { label: "Runs on", value: "3 systems", note: "macOS, Windows, Linux" },
-  { label: "Trial", value: "30 days", note: "Every feature, no card" },
+  { label: "Telemetry", value: "None", note: "No account needed" },
   { label: "Credentials", value: "Local", note: "In your OS keychain" },
 ];
 

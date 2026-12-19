@@ -10,3 +10,4 @@ export * from "./signins.schema";
 export * from "./shares.schema";
 export * from "./backups.schema";
 export * from "./sponsors.schema";
+export * from "./mobile.schema";

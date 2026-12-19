@@ -19,8 +19,10 @@ import { Route as SecurityRouteImport } from './routes/security'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PairRouteImport } from './routes/pair'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LinkRouteImport } from './routes/link'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as GiveawayRouteImport } from './routes/giveaway'
 import { Route as FeaturesRouteImport } from './routes/features'
@@ -54,19 +56,26 @@ import { Route as GuestSignupRouteImport } from './routes/_guest/signup'
 import { Route as GuestLoginRouteImport } from './routes/_guest/login'
 import { Route as AuthAppRouteRouteImport } from './routes/_auth/app/route'
 import { Route as ApiSharesIndexRouteImport } from './routes/api/shares/index'
+import { Route as ApiHostsIndexRouteImport } from './routes/api/hosts/index'
 import { Route as AuthAppIndexRouteImport } from './routes/_auth/app/index'
+import { Route as SponsorsFoundingTokenRouteImport } from './routes/sponsors_.founding.$token'
 import { Route as ApiWebhooksProviderRouteImport } from './routes/api/webhooks/$provider'
 import { Route as ApiSyncPushRouteImport } from './routes/api/sync/push'
 import { Route as ApiSyncKeyRouteImport } from './routes/api/sync/key'
 import { Route as ApiSyncChangesRouteImport } from './routes/api/sync/changes'
 import { Route as ApiSharesIdRouteImport } from './routes/api/shares/$id'
 import { Route as ApiOauthTokenRouteImport } from './routes/api/oauth/token'
+import { Route as ApiMobileTokenRouteImport } from './routes/api/mobile/token'
+import { Route as ApiMobileRedeemRouteImport } from './routes/api/mobile/redeem'
+import { Route as ApiMobileLinkRouteImport } from './routes/api/mobile/link'
+import { Route as ApiMobileDeviceRouteImport } from './routes/api/mobile/device'
 import { Route as ApiLicenseTrialRouteImport } from './routes/api/license/trial'
 import { Route as ApiLicensePubkeyRouteImport } from './routes/api/license/pubkey'
 import { Route as ApiLicenseLinkRouteImport } from './routes/api/license/link'
 import { Route as ApiLicenseDeactivateRouteImport } from './routes/api/license/deactivate'
 import { Route as ApiLicenseCheckRouteImport } from './routes/api/license/check'
 import { Route as ApiLicenseActivateRouteImport } from './routes/api/license/activate'
+import { Route as ApiHostsIdRouteImport } from './routes/api/hosts/$id'
 import { Route as ApiDesktopTokenRouteImport } from './routes/api/desktop/token'
 import { Route as ApiDesktopSignOutRouteImport } from './routes/api/desktop/sign-out'
 import { Route as ApiBackupsSyncKeyRouteImport } from './routes/api/backups/sync-key'
@@ -81,6 +90,7 @@ import { Route as AuthAppReviewsRouteImport } from './routes/_auth/app/reviews'
 import { Route as AuthAppDownloadsRouteImport } from './routes/_auth/app/downloads'
 import { Route as AuthAppBillingRouteImport } from './routes/_auth/app/billing'
 import { Route as AuthAppBackupsRouteImport } from './routes/_auth/app/backups'
+import { Route as ApiAdminFoundingIndexRouteImport } from './routes/api/admin/founding/index'
 import { Route as ApiSharesIdContentRouteImport } from './routes/api/shares/$id.content'
 import { Route as ApiBackupsRunsIdRouteImport } from './routes/api/backups/runs.$id'
 import { Route as ApiBackupsJobsIdRouteImport } from './routes/api/backups/jobs.$id'
@@ -145,6 +155,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PairRoute = PairRouteImport.update({
+  id: '/pair',
+  path: '/pair',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
@@ -153,6 +168,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
   id: '/llms-full.txt',
   path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LinkRoute = LinkRouteImport.update({
+  id: '/link',
+  path: '/link',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LegalRoute = LegalRouteImport.update({
@@ -318,10 +338,20 @@ const ApiSharesIndexRoute = ApiSharesIndexRouteImport.update({
   path: '/api/shares/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiHostsIndexRoute = ApiHostsIndexRouteImport.update({
+  id: '/api/hosts/',
+  path: '/api/hosts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthAppIndexRoute = AuthAppIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthAppRouteRoute,
+} as any)
+const SponsorsFoundingTokenRoute = SponsorsFoundingTokenRouteImport.update({
+  id: '/sponsors_/founding/$token',
+  path: '/sponsors/founding/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiWebhooksProviderRoute = ApiWebhooksProviderRouteImport.update({
   id: '/api/webhooks/$provider',
@@ -353,6 +383,26 @@ const ApiOauthTokenRoute = ApiOauthTokenRouteImport.update({
   path: '/api/oauth/token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMobileTokenRoute = ApiMobileTokenRouteImport.update({
+  id: '/api/mobile/token',
+  path: '/api/mobile/token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMobileRedeemRoute = ApiMobileRedeemRouteImport.update({
+  id: '/api/mobile/redeem',
+  path: '/api/mobile/redeem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMobileLinkRoute = ApiMobileLinkRouteImport.update({
+  id: '/api/mobile/link',
+  path: '/api/mobile/link',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMobileDeviceRoute = ApiMobileDeviceRouteImport.update({
+  id: '/api/mobile/device',
+  path: '/api/mobile/device',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiLicenseTrialRoute = ApiLicenseTrialRouteImport.update({
   id: '/api/license/trial',
   path: '/api/license/trial',
@@ -381,6 +431,11 @@ const ApiLicenseCheckRoute = ApiLicenseCheckRouteImport.update({
 const ApiLicenseActivateRoute = ApiLicenseActivateRouteImport.update({
   id: '/api/license/activate',
   path: '/api/license/activate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHostsIdRoute = ApiHostsIdRouteImport.update({
+  id: '/api/hosts/$id',
+  path: '/api/hosts/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiDesktopTokenRoute = ApiDesktopTokenRouteImport.update({
@@ -452,6 +507,11 @@ const AuthAppBackupsRoute = AuthAppBackupsRouteImport.update({
   id: '/backups',
   path: '/backups',
   getParentRoute: () => AuthAppRouteRoute,
+} as any)
+const ApiAdminFoundingIndexRoute = ApiAdminFoundingIndexRouteImport.update({
+  id: '/api/admin/founding/',
+  path: '/api/admin/founding/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSharesIdContentRoute = ApiSharesIdContentRouteImport.update({
   id: '/content',
@@ -528,8 +588,10 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/giveaway': typeof GiveawayRoute
   '/legal': typeof LegalRoute
+  '/link': typeof LinkRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pair': typeof PairRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -578,19 +640,26 @@ export interface FileRoutesByFullPath {
   '/api/backups/sync-key': typeof ApiBackupsSyncKeyRoute
   '/api/desktop/sign-out': typeof ApiDesktopSignOutRoute
   '/api/desktop/token': typeof ApiDesktopTokenRoute
+  '/api/hosts/$id': typeof ApiHostsIdRoute
   '/api/license/activate': typeof ApiLicenseActivateRoute
   '/api/license/check': typeof ApiLicenseCheckRoute
   '/api/license/deactivate': typeof ApiLicenseDeactivateRoute
   '/api/license/link': typeof ApiLicenseLinkRoute
   '/api/license/pubkey': typeof ApiLicensePubkeyRoute
   '/api/license/trial': typeof ApiLicenseTrialRoute
+  '/api/mobile/device': typeof ApiMobileDeviceRoute
+  '/api/mobile/link': typeof ApiMobileLinkRoute
+  '/api/mobile/redeem': typeof ApiMobileRedeemRoute
+  '/api/mobile/token': typeof ApiMobileTokenRoute
   '/api/oauth/token': typeof ApiOauthTokenRoute
   '/api/shares/$id': typeof ApiSharesIdRouteWithChildren
   '/api/sync/changes': typeof ApiSyncChangesRoute
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/sponsors/founding/$token': typeof SponsorsFoundingTokenRoute
   '/app/': typeof AuthAppIndexRoute
+  '/api/hosts/': typeof ApiHostsIndexRoute
   '/api/shares/': typeof ApiSharesIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
@@ -603,6 +672,7 @@ export interface FileRoutesByFullPath {
   '/api/backups/jobs/$id': typeof ApiBackupsJobsIdRoute
   '/api/backups/runs/$id': typeof ApiBackupsRunsIdRouteWithChildren
   '/api/shares/$id/content': typeof ApiSharesIdContentRoute
+  '/api/admin/founding/': typeof ApiAdminFoundingIndexRoute
   '/api/backups/runs/$id/download': typeof ApiBackupsRunsIdDownloadRoute
   '/api/backups/runs/$id/parts/$n': typeof ApiBackupsRunsIdPartsNRoute
 }
@@ -613,8 +683,10 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/giveaway': typeof GiveawayRoute
   '/legal': typeof LegalRoute
+  '/link': typeof LinkRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pair': typeof PairRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -662,19 +734,26 @@ export interface FileRoutesByTo {
   '/api/backups/sync-key': typeof ApiBackupsSyncKeyRoute
   '/api/desktop/sign-out': typeof ApiDesktopSignOutRoute
   '/api/desktop/token': typeof ApiDesktopTokenRoute
+  '/api/hosts/$id': typeof ApiHostsIdRoute
   '/api/license/activate': typeof ApiLicenseActivateRoute
   '/api/license/check': typeof ApiLicenseCheckRoute
   '/api/license/deactivate': typeof ApiLicenseDeactivateRoute
   '/api/license/link': typeof ApiLicenseLinkRoute
   '/api/license/pubkey': typeof ApiLicensePubkeyRoute
   '/api/license/trial': typeof ApiLicenseTrialRoute
+  '/api/mobile/device': typeof ApiMobileDeviceRoute
+  '/api/mobile/link': typeof ApiMobileLinkRoute
+  '/api/mobile/redeem': typeof ApiMobileRedeemRoute
+  '/api/mobile/token': typeof ApiMobileTokenRoute
   '/api/oauth/token': typeof ApiOauthTokenRoute
   '/api/shares/$id': typeof ApiSharesIdRouteWithChildren
   '/api/sync/changes': typeof ApiSyncChangesRoute
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/sponsors/founding/$token': typeof SponsorsFoundingTokenRoute
   '/app': typeof AuthAppIndexRoute
+  '/api/hosts': typeof ApiHostsIndexRoute
   '/api/shares': typeof ApiSharesIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
@@ -687,6 +766,7 @@ export interface FileRoutesByTo {
   '/api/backups/jobs/$id': typeof ApiBackupsJobsIdRoute
   '/api/backups/runs/$id': typeof ApiBackupsRunsIdRouteWithChildren
   '/api/shares/$id/content': typeof ApiSharesIdContentRoute
+  '/api/admin/founding': typeof ApiAdminFoundingIndexRoute
   '/api/backups/runs/$id/download': typeof ApiBackupsRunsIdDownloadRoute
   '/api/backups/runs/$id/parts/$n': typeof ApiBackupsRunsIdPartsNRoute
 }
@@ -700,8 +780,10 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/giveaway': typeof GiveawayRoute
   '/legal': typeof LegalRoute
+  '/link': typeof LinkRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pair': typeof PairRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -750,19 +832,26 @@ export interface FileRoutesById {
   '/api/backups/sync-key': typeof ApiBackupsSyncKeyRoute
   '/api/desktop/sign-out': typeof ApiDesktopSignOutRoute
   '/api/desktop/token': typeof ApiDesktopTokenRoute
+  '/api/hosts/$id': typeof ApiHostsIdRoute
   '/api/license/activate': typeof ApiLicenseActivateRoute
   '/api/license/check': typeof ApiLicenseCheckRoute
   '/api/license/deactivate': typeof ApiLicenseDeactivateRoute
   '/api/license/link': typeof ApiLicenseLinkRoute
   '/api/license/pubkey': typeof ApiLicensePubkeyRoute
   '/api/license/trial': typeof ApiLicenseTrialRoute
+  '/api/mobile/device': typeof ApiMobileDeviceRoute
+  '/api/mobile/link': typeof ApiMobileLinkRoute
+  '/api/mobile/redeem': typeof ApiMobileRedeemRoute
+  '/api/mobile/token': typeof ApiMobileTokenRoute
   '/api/oauth/token': typeof ApiOauthTokenRoute
   '/api/shares/$id': typeof ApiSharesIdRouteWithChildren
   '/api/sync/changes': typeof ApiSyncChangesRoute
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/sponsors_/founding/$token': typeof SponsorsFoundingTokenRoute
   '/_auth/app/': typeof AuthAppIndexRoute
+  '/api/hosts/': typeof ApiHostsIndexRoute
   '/api/shares/': typeof ApiSharesIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
@@ -775,6 +864,7 @@ export interface FileRoutesById {
   '/api/backups/jobs/$id': typeof ApiBackupsJobsIdRoute
   '/api/backups/runs/$id': typeof ApiBackupsRunsIdRouteWithChildren
   '/api/shares/$id/content': typeof ApiSharesIdContentRoute
+  '/api/admin/founding/': typeof ApiAdminFoundingIndexRoute
   '/api/backups/runs/$id/download': typeof ApiBackupsRunsIdDownloadRoute
   '/api/backups/runs/$id/parts/$n': typeof ApiBackupsRunsIdPartsNRoute
 }
@@ -787,8 +877,10 @@ export interface FileRouteTypes {
     | '/features'
     | '/giveaway'
     | '/legal'
+    | '/link'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pair'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -837,19 +929,26 @@ export interface FileRouteTypes {
     | '/api/backups/sync-key'
     | '/api/desktop/sign-out'
     | '/api/desktop/token'
+    | '/api/hosts/$id'
     | '/api/license/activate'
     | '/api/license/check'
     | '/api/license/deactivate'
     | '/api/license/link'
     | '/api/license/pubkey'
     | '/api/license/trial'
+    | '/api/mobile/device'
+    | '/api/mobile/link'
+    | '/api/mobile/redeem'
+    | '/api/mobile/token'
     | '/api/oauth/token'
     | '/api/shares/$id'
     | '/api/sync/changes'
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/sponsors/founding/$token'
     | '/app/'
+    | '/api/hosts/'
     | '/api/shares/'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
@@ -862,6 +961,7 @@ export interface FileRouteTypes {
     | '/api/backups/jobs/$id'
     | '/api/backups/runs/$id'
     | '/api/shares/$id/content'
+    | '/api/admin/founding/'
     | '/api/backups/runs/$id/download'
     | '/api/backups/runs/$id/parts/$n'
   fileRoutesByTo: FileRoutesByTo
@@ -872,8 +972,10 @@ export interface FileRouteTypes {
     | '/features'
     | '/giveaway'
     | '/legal'
+    | '/link'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pair'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -921,19 +1023,26 @@ export interface FileRouteTypes {
     | '/api/backups/sync-key'
     | '/api/desktop/sign-out'
     | '/api/desktop/token'
+    | '/api/hosts/$id'
     | '/api/license/activate'
     | '/api/license/check'
     | '/api/license/deactivate'
     | '/api/license/link'
     | '/api/license/pubkey'
     | '/api/license/trial'
+    | '/api/mobile/device'
+    | '/api/mobile/link'
+    | '/api/mobile/redeem'
+    | '/api/mobile/token'
     | '/api/oauth/token'
     | '/api/shares/$id'
     | '/api/sync/changes'
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/sponsors/founding/$token'
     | '/app'
+    | '/api/hosts'
     | '/api/shares'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
@@ -946,6 +1055,7 @@ export interface FileRouteTypes {
     | '/api/backups/jobs/$id'
     | '/api/backups/runs/$id'
     | '/api/shares/$id/content'
+    | '/api/admin/founding'
     | '/api/backups/runs/$id/download'
     | '/api/backups/runs/$id/parts/$n'
   id:
@@ -958,8 +1068,10 @@ export interface FileRouteTypes {
     | '/features'
     | '/giveaway'
     | '/legal'
+    | '/link'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pair'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -1008,19 +1120,26 @@ export interface FileRouteTypes {
     | '/api/backups/sync-key'
     | '/api/desktop/sign-out'
     | '/api/desktop/token'
+    | '/api/hosts/$id'
     | '/api/license/activate'
     | '/api/license/check'
     | '/api/license/deactivate'
     | '/api/license/link'
     | '/api/license/pubkey'
     | '/api/license/trial'
+    | '/api/mobile/device'
+    | '/api/mobile/link'
+    | '/api/mobile/redeem'
+    | '/api/mobile/token'
     | '/api/oauth/token'
     | '/api/shares/$id'
     | '/api/sync/changes'
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/sponsors_/founding/$token'
     | '/_auth/app/'
+    | '/api/hosts/'
     | '/api/shares/'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
@@ -1033,6 +1152,7 @@ export interface FileRouteTypes {
     | '/api/backups/jobs/$id'
     | '/api/backups/runs/$id'
     | '/api/shares/$id/content'
+    | '/api/admin/founding/'
     | '/api/backups/runs/$id/download'
     | '/api/backups/runs/$id/parts/$n'
   fileRoutesById: FileRoutesById
@@ -1046,8 +1166,10 @@ export interface RootRouteChildren {
   FeaturesRoute: typeof FeaturesRoute
   GiveawayRoute: typeof GiveawayRoute
   LegalRoute: typeof LegalRoute
+  LinkRoute: typeof LinkRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  PairRoute: typeof PairRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RoadmapRoute: typeof RoadmapRoute
@@ -1088,18 +1210,25 @@ export interface RootRouteChildren {
   ApiBackupsSyncKeyRoute: typeof ApiBackupsSyncKeyRoute
   ApiDesktopSignOutRoute: typeof ApiDesktopSignOutRoute
   ApiDesktopTokenRoute: typeof ApiDesktopTokenRoute
+  ApiHostsIdRoute: typeof ApiHostsIdRoute
   ApiLicenseActivateRoute: typeof ApiLicenseActivateRoute
   ApiLicenseCheckRoute: typeof ApiLicenseCheckRoute
   ApiLicenseDeactivateRoute: typeof ApiLicenseDeactivateRoute
   ApiLicenseLinkRoute: typeof ApiLicenseLinkRoute
   ApiLicensePubkeyRoute: typeof ApiLicensePubkeyRoute
   ApiLicenseTrialRoute: typeof ApiLicenseTrialRoute
+  ApiMobileDeviceRoute: typeof ApiMobileDeviceRoute
+  ApiMobileLinkRoute: typeof ApiMobileLinkRoute
+  ApiMobileRedeemRoute: typeof ApiMobileRedeemRoute
+  ApiMobileTokenRoute: typeof ApiMobileTokenRoute
   ApiOauthTokenRoute: typeof ApiOauthTokenRoute
   ApiSharesIdRoute: typeof ApiSharesIdRouteWithChildren
   ApiSyncChangesRoute: typeof ApiSyncChangesRoute
   ApiSyncKeyRoute: typeof ApiSyncKeyRoute
   ApiSyncPushRoute: typeof ApiSyncPushRoute
   ApiWebhooksProviderRoute: typeof ApiWebhooksProviderRoute
+  SponsorsFoundingTokenRoute: typeof SponsorsFoundingTokenRoute
+  ApiHostsIndexRoute: typeof ApiHostsIndexRoute
   ApiSharesIndexRoute: typeof ApiSharesIndexRoute
   ApiAdminLicenseDevicesRoute: typeof ApiAdminLicenseDevicesRoute
   ApiAdminLicenseInfoRoute: typeof ApiAdminLicenseInfoRoute
@@ -1109,6 +1238,7 @@ export interface RootRouteChildren {
   ApiAdminReviewsModerateRoute: typeof ApiAdminReviewsModerateRoute
   ApiAdminTelemetrySummaryRoute: typeof ApiAdminTelemetrySummaryRoute
   ApiAiChatCompletionsRoute: typeof ApiAiChatCompletionsRoute
+  ApiAdminFoundingIndexRoute: typeof ApiAdminFoundingIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1183,6 +1313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pair': {
+      id: '/pair'
+      path: '/pair'
+      fullPath: '/pair'
+      preLoaderRoute: typeof PairRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/llms.txt': {
       id: '/llms.txt'
       path: '/llms.txt'
@@ -1195,6 +1332,13 @@ declare module '@tanstack/react-router' {
       path: '/llms-full.txt'
       fullPath: '/llms-full.txt'
       preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/link': {
+      id: '/link'
+      path: '/link'
+      fullPath: '/link'
+      preLoaderRoute: typeof LinkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/legal': {
@@ -1428,12 +1572,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSharesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/hosts/': {
+      id: '/api/hosts/'
+      path: '/api/hosts'
+      fullPath: '/api/hosts/'
+      preLoaderRoute: typeof ApiHostsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth/app/': {
       id: '/_auth/app/'
       path: '/'
       fullPath: '/app/'
       preLoaderRoute: typeof AuthAppIndexRouteImport
       parentRoute: typeof AuthAppRouteRoute
+    }
+    '/sponsors_/founding/$token': {
+      id: '/sponsors_/founding/$token'
+      path: '/sponsors/founding/$token'
+      fullPath: '/sponsors/founding/$token'
+      preLoaderRoute: typeof SponsorsFoundingTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/webhooks/$provider': {
       id: '/api/webhooks/$provider'
@@ -1477,6 +1635,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOauthTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mobile/token': {
+      id: '/api/mobile/token'
+      path: '/api/mobile/token'
+      fullPath: '/api/mobile/token'
+      preLoaderRoute: typeof ApiMobileTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mobile/redeem': {
+      id: '/api/mobile/redeem'
+      path: '/api/mobile/redeem'
+      fullPath: '/api/mobile/redeem'
+      preLoaderRoute: typeof ApiMobileRedeemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mobile/link': {
+      id: '/api/mobile/link'
+      path: '/api/mobile/link'
+      fullPath: '/api/mobile/link'
+      preLoaderRoute: typeof ApiMobileLinkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mobile/device': {
+      id: '/api/mobile/device'
+      path: '/api/mobile/device'
+      fullPath: '/api/mobile/device'
+      preLoaderRoute: typeof ApiMobileDeviceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/license/trial': {
       id: '/api/license/trial'
       path: '/api/license/trial'
@@ -1517,6 +1703,13 @@ declare module '@tanstack/react-router' {
       path: '/api/license/activate'
       fullPath: '/api/license/activate'
       preLoaderRoute: typeof ApiLicenseActivateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/hosts/$id': {
+      id: '/api/hosts/$id'
+      path: '/api/hosts/$id'
+      fullPath: '/api/hosts/$id'
+      preLoaderRoute: typeof ApiHostsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/desktop/token': {
@@ -1616,6 +1809,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/backups'
       preLoaderRoute: typeof AuthAppBackupsRouteImport
       parentRoute: typeof AuthAppRouteRoute
+    }
+    '/api/admin/founding/': {
+      id: '/api/admin/founding/'
+      path: '/api/admin/founding'
+      fullPath: '/api/admin/founding/'
+      preLoaderRoute: typeof ApiAdminFoundingIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/shares/$id/content': {
       id: '/api/shares/$id/content'
@@ -1817,8 +2017,10 @@ const rootRouteChildren: RootRouteChildren = {
   FeaturesRoute: FeaturesRoute,
   GiveawayRoute: GiveawayRoute,
   LegalRoute: LegalRoute,
+  LinkRoute: LinkRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  PairRoute: PairRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RoadmapRoute: RoadmapRoute,
@@ -1859,18 +2061,25 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBackupsSyncKeyRoute: ApiBackupsSyncKeyRoute,
   ApiDesktopSignOutRoute: ApiDesktopSignOutRoute,
   ApiDesktopTokenRoute: ApiDesktopTokenRoute,
+  ApiHostsIdRoute: ApiHostsIdRoute,
   ApiLicenseActivateRoute: ApiLicenseActivateRoute,
   ApiLicenseCheckRoute: ApiLicenseCheckRoute,
   ApiLicenseDeactivateRoute: ApiLicenseDeactivateRoute,
   ApiLicenseLinkRoute: ApiLicenseLinkRoute,
   ApiLicensePubkeyRoute: ApiLicensePubkeyRoute,
   ApiLicenseTrialRoute: ApiLicenseTrialRoute,
+  ApiMobileDeviceRoute: ApiMobileDeviceRoute,
+  ApiMobileLinkRoute: ApiMobileLinkRoute,
+  ApiMobileRedeemRoute: ApiMobileRedeemRoute,
+  ApiMobileTokenRoute: ApiMobileTokenRoute,
   ApiOauthTokenRoute: ApiOauthTokenRoute,
   ApiSharesIdRoute: ApiSharesIdRouteWithChildren,
   ApiSyncChangesRoute: ApiSyncChangesRoute,
   ApiSyncKeyRoute: ApiSyncKeyRoute,
   ApiSyncPushRoute: ApiSyncPushRoute,
   ApiWebhooksProviderRoute: ApiWebhooksProviderRoute,
+  SponsorsFoundingTokenRoute: SponsorsFoundingTokenRoute,
+  ApiHostsIndexRoute: ApiHostsIndexRoute,
   ApiSharesIndexRoute: ApiSharesIndexRoute,
   ApiAdminLicenseDevicesRoute: ApiAdminLicenseDevicesRoute,
   ApiAdminLicenseInfoRoute: ApiAdminLicenseInfoRoute,
@@ -1880,6 +2089,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminReviewsModerateRoute: ApiAdminReviewsModerateRoute,
   ApiAdminTelemetrySummaryRoute: ApiAdminTelemetrySummaryRoute,
   ApiAiChatCompletionsRoute: ApiAiChatCompletionsRoute,
+  ApiAdminFoundingIndexRoute: ApiAdminFoundingIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

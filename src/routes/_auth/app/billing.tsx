@@ -7,17 +7,13 @@ import {
   ClockIcon,
   KeyRoundIcon,
   Loader2Icon,
-  LockIcon,
-  PlusIcon,
   XIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
 
 import { appButton } from "#/components/app-ui";
 import { SmartDownloadButton } from "#/components/download-button";
 import { LicensePanel } from "#/components/license-panel";
-import { authClient } from "#/lib/auth/auth-client";
 import {
   $recoverLicense,
   billingQueryOptions,
@@ -25,7 +21,6 @@ import {
   licenseQueryOptions,
 } from "#/lib/billing/functions";
 import { accountDevicesQueryOptions } from "#/lib/desktop/functions";
-import { SHIPPED_ENGINES } from "#/lib/engines";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/_auth/app/billing")({
@@ -38,53 +33,9 @@ export const Route = createFileRoute("/_auth/app/billing")({
   component: BillingPage,
 });
 
-const PRO_PERKS = [
-  `All ${SHIPPED_ENGINES.length} engines, from Postgres to MongoDB`,
-  "Built-in MCP server for Claude & Cursor",
-  "macOS, Windows & Linux, on up to 3 computers",
-  "Every future update included",
-];
-
-// What a careful buyer checks before paying, from the Terms of Service.
-const PROMISES = [
-  {
-    title: "Pay once, keep it",
-    body: "No subscription. It never renews or expires, and every update is included.",
-  },
-  {
-    title: "Fixed within 14 days",
-    body: "A double charge, or Pro not showing in the app? Email us within 14 days and we'll make it right.",
-  },
-  {
-    title: "We never see your card",
-    body: "Payments are handled by Dodo Payments, our merchant of record.",
-  },
-];
-
-const BUYER_FAQ = [
-  {
-    q: "Is it really one payment?",
-    a: "Yes. $9.99 once, in USD. It isn't a subscription: it never renews, never expires, and includes every future update.",
-  },
-  {
-    q: "What if I switch computers?",
-    a: "Sign in on the new computer with this same account and Pro comes with you. Remove old computers under Devices on the Overview tab, even ones you no longer have.",
-  },
-  {
-    q: "Can I try it first?",
-    a: "Yes. Sign in to the app and a 30-day trial starts for your account, with every feature unlocked. No card needed.",
-  },
-  {
-    q: "What happens after I pay?",
-    a: 'Pro lands on your account within a minute. Stroke picks it up by itself the next time it checks, or right away from "I bought it, check again" in the app. There\'s no key to enter.',
-  },
-];
-
 // The paid/active status color, the only color on these pages.
 const ACTIVE_PILL =
   "border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400";
-// The plan surface: one step up from the page, with a brighter hairline.
-const PLAN_CARD = "border-y border-border";
 const TEXT_LINK =
   "text-soft underline decoration-foreground/25 underline-offset-[3px] transition-colors hover:text-foreground hover:decoration-foreground/60";
 
@@ -101,7 +52,6 @@ function BillingPage() {
   const { data: license } = useQuery(licenseQueryOptions());
   const { data: enterprise } = useQuery(enterpriseQueryOptions());
 
-  const [loading, setLoading] = useState(false);
   const [pollExpired, setPollExpired] = useState(false);
   const [recovering, setRecovering] = useState(false);
 
@@ -145,19 +95,6 @@ function BillingPage() {
     }
   }
 
-  async function handleUpgrade() {
-    setLoading(true);
-    const { data, error } = await authClient.dodopayments.checkoutSession({
-      slug: "stroke-license",
-    });
-    if (error || !data?.url) {
-      toast.error(error?.message ?? "Failed to start checkout. Please try again.");
-      setLoading(false);
-      return;
-    }
-    window.location.href = data.url;
-  }
-
   // ── Failed or cancelled payment ───────────────────────────────────────────
   if (paymentFailed) {
     const cancelled = returnedStatus === "cancelled";
@@ -174,8 +111,8 @@ function BillingPage() {
         </PageTitle>
 
         <p className="mt-8 max-w-xl border-t border-border pt-8 text-[15px] leading-relaxed text-pretty text-soft">
-          You can try again whenever you're ready. The app keeps working free in the meantime. If
-          the problem repeats, a different card usually resolves it, or reach us through the{" "}
+          Stroke is free now, so there's nothing you need to buy. If you meant to sponsor Stroke,
+          you can do that from the sponsors page, or reach us through the{" "}
           <Link to="/app/support" className={TEXT_LINK}>
             support page
           </Link>
@@ -183,7 +120,6 @@ function BillingPage() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-2">
-          <BuyButton loading={loading} onClick={handleUpgrade} size="md" label="Try again" />
           <Link to="/app/billing" className={appButton({ variant: "ghost", size: "md" })}>
             Back to billing
           </Link>
@@ -285,36 +221,32 @@ function BillingPage() {
   }
 
   // ── Default billing page (no ?success=true) ───────────────────────────────
-  const subtitle = license
-    ? enterprise?.role === "member"
-      ? `Covered by your team (${enterprise.domain}).`
-      : "Your license is active."
-    : "Get lifetime access to Stroke.";
-
   return (
     <div>
-      <PageTitle title="Plan & billing">{subtitle}</PageTitle>
+      <PageTitle title="Plan & billing">
+        Stroke is free and open source. There's nothing to buy.
+      </PageTitle>
 
       <div className="mt-8 space-y-4">
-        {/* Team owner summary */}
-        {enterprise?.role === "owner" && (
-          <Notice title={`Team plan · ${enterprise.domain}`}>
-            Everyone with an <strong>@{enterprise.domain}</strong> email is licensed automatically
-            when they sign in.
-            {typeof enterprise.members === "number" &&
-              ` ${enterprise.members} ${enterprise.members === 1 ? "member" : "members"} licensed so far.`}
-          </Notice>
-        )}
+        <Notice title={license ? "Thank you for buying Stroke" : "Every feature is free"}>
+          {license ? (
+            <>
+              Your purchase kept Stroke going until it could be free for everyone. Your license
+              stays on your account below, and you're invited to be listed as a Founding Sponsor:
+              look for our email, or reply to it any time.
+            </>
+          ) : (
+            <>
+              No trial, no license and no paid tier. Your account adds sync, scheduled cloud backups
+              and shared links, free. If Stroke helps you, you can{" "}
+              <Link to="/sponsors" className={TEXT_LINK}>
+                sponsor it
+              </Link>
+              .
+            </>
+          )}
+        </Notice>
 
-        {/* Covered member note */}
-        {enterprise?.role === "member" && license && (
-          <Notice title="Covered by your team">
-            Your {enterprise.domain} organization has a Stroke Team license, so the key below is
-            yours at no cost.
-          </Notice>
-        )}
-
-        {/* License: personal, team owner, or covered member */}
         {license && (
           <LicensePanel
             license={license}
@@ -322,85 +254,11 @@ function BillingPage() {
             sinceLabel={enterprise?.role === "member" ? "issued" : "purchased"}
           />
         )}
-
-        {/* Personal (Pro) purchase: only when the user has no license at all */}
-        {!license && <ProOffer loading={loading} onBuy={handleUpgrade} />}
       </div>
-
-      {/* Team checkout is paused for now; teams buy by email instead. */}
-      {(!enterprise || enterprise.role === "none") && (
-        <p className="mt-5 text-[15px] text-muted-foreground">
-          Buying for a team? Email{" "}
-          <a
-            href="mailto:support@stroke.click?subject=Stroke%20Team%20license"
-            className={TEXT_LINK}
-          >
-            support@stroke.click
-          </a>
-        </p>
-      )}
-
-      {!license && (
-        <>
-          <ul className="mt-12 grid grid-cols-1 border-t border-border sm:grid-cols-3">
-            {PROMISES.map((p) => (
-              <li
-                key={p.title}
-                className="border-b border-border py-6 sm:border-b-0 sm:not-first:border-l sm:not-first:pl-6 sm:not-last:pr-6"
-              >
-                <p className="text-[15px] font-medium">{p.title}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-pretty text-muted-foreground">
-                  {p.body}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <section aria-labelledby="buyer-faq" className="mt-16">
-            <h2 id="buyer-faq" className="text-[16px] font-semibold tracking-[-0.01em]">
-              Questions before you buy
-            </h2>
-            <div className="mt-4 divide-y divide-border border-y border-border">
-              {BUYER_FAQ.map((item) => (
-                <details key={item.q} className="group">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[14px] font-medium transition-colors hover:text-soft [&::-webkit-details-marker]:hidden">
-                    {item.q}
-                    <PlusIcon
-                      className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45"
-                      strokeWidth={1.75}
-                    />
-                  </summary>
-                  <p className="-mt-1 pb-5 text-[14px] leading-relaxed text-pretty text-muted-foreground">
-                    {item.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-            <p className="mt-5 text-[15px] text-muted-foreground">
-              The full details are in the{" "}
-              <Link to="/terms" className={TEXT_LINK}>
-                Terms of Service
-              </Link>
-              .
-            </p>
-          </section>
-
-          <div className="mt-14 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-[16px] font-semibold">Stroke Pro · $9.99 once</p>
-              <p className="mt-1 text-[15px] text-muted-foreground">
-                Every feature and every update, on up to 3 computers.
-              </p>
-            </div>
-            <BuyButton loading={loading} onClick={handleUpgrade} className="w-full sm:w-auto" />
-          </div>
-        </>
-      )}
     </div>
   );
 }
 
-/** The page's title and a soft line under it. */
 function PageTitle({
   title,
   className,
@@ -421,33 +279,6 @@ function PageTitle({
         </p>
       )}
     </header>
-  );
-}
-
-/** The one purchase button, with its redirecting state. */
-function BuyButton({
-  loading,
-  onClick,
-  size = "lg",
-  label = "Buy Stroke · $9.99",
-  className,
-}: {
-  loading: boolean;
-  onClick: () => void;
-  size?: "md" | "lg";
-  label?: string;
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={loading}
-      className={cn(appButton({ size }), className)}
-    >
-      {loading && <Loader2Icon className="size-4 motion-safe:animate-spin" />}
-      {loading ? "Redirecting…" : label}
-    </button>
   );
 }
 
@@ -492,60 +323,5 @@ function Notice({ title, children }: { title: string; children: React.ReactNode 
         </p>
       </div>
     </div>
-  );
-}
-
-/**
- * Stroke Pro, priced and ready to buy: the price and the button on the left,
- * what the license includes on the right (stacked on narrow screens).
- */
-function ProOffer({ loading, onBuy }: { loading: boolean; onBuy: () => void }) {
-  return (
-    <section
-      aria-labelledby="pro-title"
-      className={cn(PLAN_CARD, "grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]")}
-    >
-      <div className="flex flex-col py-6 lg:pr-8">
-        <div className="flex h-6 items-center justify-between gap-3">
-          <h2 id="pro-title" className="text-[16px] font-semibold">
-            Stroke Pro
-          </h2>
-          <span className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] font-medium text-soft">
-            Pay once
-          </span>
-        </div>
-        <p className="mt-7 flex items-baseline gap-2">
-          <span className="text-[3rem] leading-none font-medium tracking-[-0.03em] tabular-nums">
-            $9.99
-          </span>
-          <span className="text-[15px] text-muted-foreground">once</span>
-        </p>
-        <p className="mt-3 text-[15px] text-pretty text-soft">
-          One payment, no subscription. Yours for good.
-        </p>
-        <div className="mt-8 lg:mt-auto lg:pt-8">
-          <BuyButton loading={loading} onClick={onBuy} className="w-full" />
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-[13px] text-muted-foreground">
-            <LockIcon className="size-3.5 shrink-0" />
-            Secure checkout via Dodo Payments
-          </p>
-        </div>
-      </div>
-
-      <div className="border-t border-border py-6 lg:border-t-0 lg:border-l lg:pl-8">
-        <p className="text-[13px] font-medium text-muted-foreground">What you get</p>
-        <ul className="mt-5 space-y-3.5">
-          {PRO_PERKS.map((perk) => (
-            <li key={perk} className="flex items-start gap-3 text-[15px]">
-              <CheckIcon className="mt-[3px] size-4 shrink-0 text-foreground" strokeWidth={2} />
-              <span className="text-pretty text-soft">{perk}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 border-t border-border pt-5 text-[15px] text-pretty text-muted-foreground">
-          Try every feature free for 30 days first. No card needed.
-        </p>
-      </div>
-    </section>
   );
 }

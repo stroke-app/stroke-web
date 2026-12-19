@@ -1,20 +1,13 @@
 import "@tanstack/react-start/server-only";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { checkout, dodopayments, portal, webhooks } from "@dodopayments/better-auth";
-import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { betterAuth } from "better-auth/minimal";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import DodoPayments from "dodopayments";
 
 import { env } from "#/env/server";
-import {
-  domainFromEmail,
-  getEnterpriseDomain,
-  isPublicEmailDomain,
-  STROKE_TEAM_SLUG,
-  TEAM_PLAN,
-} from "#/lib/billing/enterprise";
-import { handleBillingEvent, userHasActiveLicense } from "#/lib/billing/service";
+import { handleBillingEvent } from "#/lib/billing/service";
 import { db } from "#/lib/db";
 import * as schema from "#/lib/db/schema";
 import { requestGeo } from "#/lib/geo";
@@ -40,14 +33,10 @@ function metadataPlan(metadata: Record<string, unknown> | undefined): string | u
   return typeof value === "string" ? value : undefined;
 }
 
-// Products offered through the Dodo checkout plugin. The Team product is only
-// registered when its id is configured.
-const checkoutProducts: { productId: string; slug: string }[] = [
-  { productId: env.DODO_PRODUCT_ID, slug: STROKE_LICENSE_SLUG },
-];
-if (env.DODO_TEAM_PRODUCT_ID) {
-  checkoutProducts.push({ productId: env.DODO_TEAM_PRODUCT_ID, slug: STROKE_TEAM_SLUG });
-}
+// Stroke is free: the checkout plugin offers no products. The only thing on
+// sale is "Sponsor Stroke", bought through its own hosted Dodo link
+// (sponsorCheckoutUrl), not through this plugin.
+const checkoutProducts: { productId: string; slug: string }[] = [];
 
 export const auth = betterAuth({
   baseURL: env.VITE_BASE_URL,
@@ -60,59 +49,13 @@ export const auth = betterAuth({
   }),
 
   hooks: {
-    // Guard the plugin's checkout endpoints: one license per account, and the
-    // payment is linked to the signed-in user server-side (client-supplied
-    // metadata can't reassign it).
+    // Nothing is sold through the plugin's checkout endpoints any more: old
+    // pages or scripts that still call them get a clear answer, not a charge.
     before: createAuthMiddleware(async (ctx) => {
       if (!CHECKOUT_PATHS.includes(ctx.path)) return;
-
-      const session = await getSessionFromCtx(ctx);
-      if (!session) return; // checkout() already rejects unauthenticated users
-
-      const slug = typeof ctx.body?.slug === "string" ? ctx.body.slug : undefined;
-      const productId = typeof ctx.body?.productId === "string" ? ctx.body.productId : undefined;
-      const isTeam =
-        slug === STROKE_TEAM_SLUG ||
-        (Boolean(env.DODO_TEAM_PRODUCT_ID) && productId === env.DODO_TEAM_PRODUCT_ID);
-
-      if (isTeam) {
-        // Team covers everyone on the buyer's email domain, so it must be a
-        // company domain and can't already be covered.
-        const domain = domainFromEmail(session.user.email);
-        if (!domain || isPublicEmailDomain(domain)) {
-          throw new APIError("BAD_REQUEST", {
-            message:
-              "The Team plan needs a company email. Sign in with your work address and one purchase covers everyone on your domain.",
-          });
-        }
-        const existing = await getEnterpriseDomain(domain);
-        if (existing && existing.status === "active") {
-          throw new APIError("CONFLICT", {
-            message: `${domain} already has a Stroke Team license. Everyone on your domain is covered, so there's nothing more to buy.`,
-          });
-        }
-      } else if (await userHasActiveLicense(session.user.id)) {
-        // Personal (Pro) checkout: one license per account.
-        throw new APIError("CONFLICT", {
-          message:
-            "You already own a Stroke license. It's tied to your account, so there's nothing more to buy.",
-        });
-      }
-
-      return {
-        context: {
-          ...ctx,
-          body: {
-            ...ctx.body,
-            referenceId: session.user.id,
-            metadata: {
-              ...(ctx.body?.metadata ?? {}),
-              userId: session.user.id,
-              plan: isTeam ? TEAM_PLAN : "pro",
-            },
-          },
-        },
-      };
+      throw new APIError("GONE", {
+        message: "Stroke is free and open source, so there's nothing to buy. Thank you!",
+      });
     }),
   },
 

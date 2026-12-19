@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CodeIcon, LaptopIcon, ReceiptIcon, TimerIcon } from "lucide-react";
+import { CodeIcon, HeartIcon, ShieldCheckIcon, UserIcon } from "lucide-react";
 
-import { LegalList, LegalPage, LegalSection, SUPPORT_EMAIL } from "#/components/legal";
+import { LegalList, LegalPage, LegalSection } from "#/components/legal";
 import { REPO_URL } from "#/components/site-chrome";
 import { seo } from "#/lib/seo";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/terms")({
     seo({
       title: "Terms of Service · Stroke database client",
       description:
-        "The terms for the Stroke database client, stroke.click, and Stroke licenses: a 30-day free trial, a one-time $9.99 license for 3 computers, and a source-available app.",
+        "The terms for the Stroke database client and stroke.click: free and open source under Apache-2.0, with optional free accounts for sync, scheduled cloud backups and shared links.",
       path: "/terms",
       breadcrumbs: [{ name: "Terms of Service", path: "/terms" }],
     }),
@@ -19,24 +19,24 @@ export const Route = createFileRoute("/terms")({
 
 const HIGHLIGHTS = [
   {
-    icon: TimerIcon,
-    title: "Free for 30 days",
-    body: "Every feature, no card. Once per account and once per computer.",
-  },
-  {
-    icon: ReceiptIcon,
-    title: "$9.99, once",
-    body: "A license never renews or expires, and includes every update.",
-  },
-  {
-    icon: LaptopIcon,
-    title: "Three computers",
-    body: "Each account runs Stroke on 3 computers at a time, and you can ask for more. Move it whenever you like.",
+    icon: HeartIcon,
+    title: "Free, every feature",
+    body: "No trial, no license, no paywall. The whole app is free to use, at home or at work.",
   },
   {
     icon: CodeIcon,
-    title: "Source available",
-    body: "Read, build, and use the code freely. Just don't sell it.",
+    title: "Open source",
+    body: "Apache-2.0. Read it, change it, build it, ship it, as the license allows.",
+  },
+  {
+    icon: UserIcon,
+    title: "Account optional",
+    body: "Sign in only for sync, scheduled cloud backups and shared links. Those are free too.",
+  },
+  {
+    icon: ShieldCheckIcon,
+    title: "No telemetry",
+    body: "The app doesn't send usage analytics. Your databases stay on your machine.",
   },
 ];
 
@@ -44,119 +44,101 @@ function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      updated="November 21, 2026"
-      intro="These terms cover the Stroke desktop app, the stroke.click website, and Stroke licenses. They're written to be read. The short version: try the app free, buy a license once and it's yours, and use both in good faith."
+      updated="December 17, 2026"
+      intro="These terms cover the Stroke desktop app, the stroke.click website, and the free account services. They're written to be read. The short version: Stroke is free and open source, an account is optional, and we ask that you use the hosted services in good faith."
       highlights={HIGHLIGHTS}
     >
       <LegalSection number="01" title="Who we are">
         <p>
           Stroke is a desktop database client distributed from{" "}
           <a href="https://stroke.click">stroke.click</a>. "Stroke", "we", and "us" refer to its
-          developer. By creating an account, buying a license, or using the website, you agree to
-          these terms. The app asks you to sign in when you first open it; the software license in
-          section 02 covers building it yourself.
+          developer. By creating an account or using the website and its services, you agree to
+          these terms. Using the app itself needs no account; the software license in section 02
+          covers it.
         </p>
       </LegalSection>
 
       <LegalSection
         number="02"
         title="The software and its license"
-        summary="Free to use and read; not for resale."
+        summary="Apache-2.0: free to use, change and redistribute."
       >
         <p>
-          Stroke's source is public under the{" "}
+          Stroke is open source under the{" "}
           <a href={`${REPO_URL}/blob/master/LICENSE`} target="_blank" rel="noopener noreferrer">
-            Stroke Sustainable Use License
+            Apache License 2.0
           </a>
-          . You may use Stroke for free, personally or at work, and read, modify, and build its
-          source, Pro features included. You may not sell it, charge for it, rebrand it as your own
-          product, or offer it to others as a paid product or hosted service.
+          . You may use it for any purpose, personally or commercially, and read, modify, build and
+          redistribute it under that license's conditions. Where these terms and the license file
+          differ, the license file governs the software.
         </p>
         <p>
-          Pro features in official builds unlock through the account you sign in with. Removing or
-          bypassing the license checks in builds you distribute is not permitted. Where this section
-          and the license file differ, the license file governs the software.
+          The license covers the code, not the name. The Stroke name and logo are trademarks; see{" "}
+          <a
+            href={`${REPO_URL}/blob/master/TRADEMARK.md`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            TRADEMARK.md
+          </a>{" "}
+          for how to refer to Stroke and how to name a fork.
         </p>
       </LegalSection>
 
-      <LegalSection
-        number="03"
-        title="Free trial"
-        summary="30 days of every feature, once per account and once per computer."
-      >
+      <LegalSection number="03" title="Accounts" summary="Optional, free, one per person.">
         <p>
-          When you first sign in to Stroke, a 30-day trial starts with every feature unlocked. No
-          payment is needed. The trial belongs to your account and to the computer: a second account
-          on the same computer continues that computer's trial rather than starting a new one. When
-          the trial ends, the Pro features need a license.
+          An account is optional. It turns on the hosted services in section 04. You can sign in
+          with GitHub or Google; if both use the same verified email, they share one account. You're
+          responsible for activity under your account and agree to give accurate information. We may
+          suspend accounts that abuse the services, for example by attacking the website or getting
+          around fair-use limits.
         </p>
       </LegalSection>
 
       <LegalSection
         number="04"
-        title="Accounts"
-        summary="Sign in with GitHub or Google; one account per person."
+        title="Hosted services"
+        summary="Sync, cloud backups and shared links are free, within fair-use limits."
       >
+        <p>With a free account, Stroke can:</p>
+        <LegalList
+          items={[
+            "Sync your connections, workspaces and settings across your devices, end-to-end encrypted.",
+            "Run scheduled backups of your databases to Stroke Cloud storage.",
+            "Publish shared links and embeds of query results you choose to share.",
+          ]}
+        />
         <p>
-          The app needs an account: it holds your trial and your license, and keeps track of the
-          computers you use Stroke on. You can sign in with GitHub or Google; if both use the same
-          verified email, they share one account. You're responsible for activity under your account
-          and agree to give accurate information. We may suspend accounts that abuse the service,
-          for example by attempting to defraud the licensing system or attack the website.
+          These services cost us money to run, so each has fair-use limits (for example a storage
+          quota for backups and a cap on active shared links), shown in the app and on your account
+          page. We may change the limits, or change or end a service, as Stroke evolves. If we end
+          one, we'll give notice and time to download what you stored there. They are not a
+          replacement for your own backups.
         </p>
       </LegalSection>
 
       <LegalSection
         number="05"
-        title="Licenses"
-        summary="One payment, yours for good, on up to 3 computers."
+        title="Past purchases"
+        summary="Licenses bought before Stroke went open source."
       >
         <p>
-          A personal license is a <strong>one-time purchase of $9.99</strong>. When you buy one:
-        </p>
-        <LegalList
-          items={[
-            <>
-              You <strong>own it permanently</strong>. It is not a subscription. It never renews,
-              never expires, and includes every future update.
-            </>,
-            <>
-              Your license belongs to your <strong>account</strong> and runs on up to{" "}
-              <strong>3 computers</strong> at a time. To move it, sign out of Stroke on a computer
-              you no longer use, or remove that computer on your account page; email us if you need
-              more.
-            </>,
-            "The license is personal. Don't resell it or share your account; we may revoke a license that is abused.",
-            <>
-              Stroke 3 has no license keys. A license belongs to the account that signs in with the
-              email it was bought with. A key bought for Stroke 2 moves to the account with that
-              same email; it can't be added to a different account.
-            </>,
-          ]}
-        />
-        <p>
-          A <strong>Team license</strong> is a one-time purchase, priced on request, that covers
-          everyone who signs in with an email on your company's domain, each with their own key. It
-          needs a company domain; public email providers don't qualify. Team licenses are currently
-          arranged by email at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+          Stroke was sold as a paid license before it became free. Any license you bought stays on
+          your account and older app versions keep treating it as valid. Subscriptions have been
+          cancelled and will not renew. People who bought a license are invited, if they want, to be
+          listed as Founding Sponsors.
         </p>
       </LegalSection>
 
       <LegalSection
         number="06"
-        title="Payments and refunds"
-        summary="No recurring charges; problems fixed within 14 days."
+        title="Sponsorship"
+        summary="Optional, and it buys no extra features."
       >
         <p>
-          Payments are processed by <strong>Dodo Payments</strong>, our payment provider and
-          merchant of record. We never see or store your card details. Prices are shown at checkout
-          in USD unless stated otherwise.
-        </p>
-        <p>
-          A license is a single payment, so there's nothing to cancel. If something went wrong (a
-          duplicate charge, a mistake at checkout, or a license that won't activate), email{" "}
-          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> within 14 days and we'll make it
-          right.
+          You can support Stroke by sponsoring it. Sponsorship is voluntary and doesn't unlock
+          anything: everyone gets the same app. Payments are processed by Dodo Payments; we never
+          see your card details. Sponsors who agree may be listed on the website and in the app.
         </p>
       </LegalSection>
 
@@ -186,13 +168,13 @@ function TermsPage() {
       </LegalSection>
 
       <LegalSection number="09" title="Acceptable use">
-        <p>When using the website, licensing service, and free AI tier, you agree not to:</p>
+        <p>When using the website, the hosted services, and the free AI tier, you agree not to:</p>
         <LegalList
           items={[
-            "Probe, disrupt, or overload the service, or access accounts or data that aren't yours.",
-            "Circumvent, spoof, or reverse-engineer license verification, or use keys you didn't buy.",
-            "Get around usage limits, for example by rotating device identifiers.",
-            "Use the service in violation of the laws that apply to you.",
+            "Probe, disrupt, or overload the services, or access accounts or data that aren't yours.",
+            "Get around usage limits, for example by rotating device identifiers or creating accounts in bulk.",
+            "Use shared links or backups to host or distribute unlawful content or malware.",
+            "Use the services in violation of the laws that apply to you.",
           ]}
         />
       </LegalSection>
@@ -200,14 +182,14 @@ function TermsPage() {
       <LegalSection number="10" title="Your data and your databases">
         <p>
           Stroke connects to your databases directly from your device. Your credentials, queries,
-          and results stay on your machine and are never sent to our servers. What we do collect is
+          and results stay on your machine unless you choose to sync, back up or share them, as
           described in the <Link to="/privacy">Privacy Policy</Link>.
         </p>
       </LegalSection>
 
       <LegalSection number="11" title="Disclaimer of warranty">
         <p>
-          The software and the service are provided <strong>"as is"</strong> and{" "}
+          The software and the services are provided <strong>"as is"</strong> and{" "}
           <strong>"as available"</strong>, without warranties of any kind, express or implied,
           including merchantability, fitness for a particular purpose, and non-infringement. Stroke
           operates on your databases at your direction; you're responsible for your own backups and
@@ -219,15 +201,16 @@ function TermsPage() {
         <p>
           To the maximum extent permitted by law, we aren't liable for any indirect, incidental,
           special, or consequential damages, or for loss of data, profits, or business, arising from
-          your use of the software or the service. Our total liability for any claim is limited to
-          the amount you paid us in the 12 months before the claim arose.
+          your use of the software or the services. Our total liability for any claim is limited to
+          the amount you paid us in the 12 months before the claim arose, or 10 US dollars if you
+          paid nothing.
         </p>
       </LegalSection>
 
       <LegalSection number="13" title="Changes to these terms">
         <p>
           We may update these terms as Stroke evolves. If a change is material, we'll note it on
-          this page and update the date at the top. Continuing to use the service after a change
+          this page and update the date at the top. Continuing to use the services after a change
           takes effect means you accept the new terms.
         </p>
       </LegalSection>

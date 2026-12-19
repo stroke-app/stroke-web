@@ -49,7 +49,7 @@ export const Route = createFileRoute("/download")({
     return seo({
       title: "Download Stroke · Fast database client for Mac, Windows & Linux",
       description:
-        "Download Stroke, the native database client for macOS (Apple Silicon and Intel), Windows, and Linux, or install it with Homebrew or Scoop. Free to try, $9.99 to keep.",
+        "Download Stroke, the native database client for macOS (Apple Silicon and Intel), Windows, and Linux, or install it with Homebrew or Scoop. Free and open source.",
       path: "/download",
       breadcrumbs: [{ name: "Download", path: "/download" }],
       schema: [
@@ -89,7 +89,7 @@ function DownloadPage() {
           )
         }
         title="Download Stroke"
-        description="One native app for every database you run, on macOS, Windows and Linux. Every feature is yours for 30 days, without a card."
+        description="One native app for every database you run, on macOS, Windows and Linux. Free and open source, with every feature."
         actions={
           <>
             <SmartDownloadButton size="lg" variant="default" align="center" />
@@ -98,7 +98,7 @@ function DownloadPage() {
             </a>
           </>
         }
-        note="Then $9.99 once to keep it, on up to 3 computers."
+        note="Free and open source. No account needed."
       />
       <div className={cn(GUTTER, "pb-20 md:pb-28")}>
         <ProductShot
@@ -160,12 +160,12 @@ function DownloadPage() {
       <Section inner="md:pb-28">
         <SectionIntro
           eyebrow="What you get"
-          title="Free to try, $9.99 to keep"
+          title="Free, every feature"
           link={{ to: "/pricing", label: "See pricing" }}
         >
           <p>
-            Use all of it while you decide. If it earns a place in your day, buy it once. No
-            subscription, no renewals.
+            All of it, on as many computers as you like. No trial, no license key, no telemetry.
+            Sign in only if you want sync, cloud backups or shared links.
           </p>
         </SectionIntro>
         <div className="mt-12 md:mt-16">

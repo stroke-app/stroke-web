@@ -9,7 +9,7 @@ import type { RequestGeo } from "#/lib/geo";
  */
 export async function recordSignIn(entry: {
   userId: string;
-  source: "web" | "desktop";
+  source: "web" | "desktop" | "mobile";
   geo: RequestGeo;
   deviceId?: string | null;
   appVersion?: string | null;

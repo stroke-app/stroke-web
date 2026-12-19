@@ -53,7 +53,7 @@ const PAGES: Record<OS, OsPage> = {
     title: "Download Stroke for Mac · Database client for macOS",
     description:
       "Download Stroke for Mac on Apple Silicon or Intel, or install it with Homebrew. A native database client for PostgreSQL, MySQL, SQLite, ClickHouse, DuckDB, and more. Free to try.",
-    lede: "The native database client for macOS, built for Apple Silicon and Intel. 30 days free, then $9.99 once.",
+    lede: "The native database client for macOS, built for Apple Silicon and Intel. Free and open source.",
     buildsTitle: "One build for each Mac chip",
     intro:
       "Pick Apple Silicon for any M-series Mac, and Intel for older machines. Both are the same app, compiled for each chip.",
@@ -92,7 +92,7 @@ const PAGES: Record<OS, OsPage> = {
     title: "Download Stroke for Windows · Native database client",
     description:
       "Download Stroke for Windows as an EXE or MSI installer, or install it with Scoop. A native database client for PostgreSQL, MySQL, SQL Server, SQLite, and more. Free to try.",
-    lede: "The native database client for Windows, as a regular installer or an MSI package. 30 days free, then $9.99 once.",
+    lede: "The native database client for Windows, as a regular installer or an MSI package. Free and open source.",
     buildsTitle: "An installer for every setup",
     intro:
       "Use the EXE installer for a normal setup, or the MSI if you deploy software through Group Policy or Intune.",
@@ -136,7 +136,7 @@ const PAGES: Record<OS, OsPage> = {
     title: "Download Stroke for Linux · Database client (AppImage, .deb, .rpm)",
     description:
       "Download Stroke for Linux as an AppImage, a .deb for Debian and Ubuntu, or an .rpm for Fedora and RHEL. A native database client for PostgreSQL, MySQL, SQLite, and more. Free to try.",
-    lede: "The native database client for Linux, as an AppImage, a .deb, or an .rpm. 30 days free, then $9.99 once.",
+    lede: "The native database client for Linux, as an AppImage, a .deb, or an .rpm. Free and open source.",
     buildsTitle: "A package for every distribution",
     intro:
       "The AppImage runs on almost any distribution without installing. The .deb and .rpm packages integrate with your system package manager.",
@@ -336,12 +336,12 @@ function OsDownloadPage() {
         <SectionIntro
           index="3.0"
           eyebrow="Pricing"
-          title="Free to try, $9.99 to keep"
+          title="Free, every feature"
           link={{ to: "/pricing", label: "See pricing" }}
         >
           <p>
-            Download Stroke for {page.short} and use all of it while you decide. If it earns a place
-            in your day, buy it once. No subscription, no renewals.
+            Download Stroke for {page.short} and use all of it, free. No trial, no license key, no
+            telemetry. Sign in only if you want sync, cloud backups or shared links.
           </p>
         </SectionIntro>
         <div className="mt-16 md:mt-24">
@@ -380,7 +380,7 @@ function Details({ page, release }: { page: OsPage; release: LatestRelease | und
       <DetailRow term="Architecture">{page.arch}</DetailRow>
       <DetailRow term="Formats">{page.formats}</DetailRow>
       <DetailRow term="Also via">{page.packageManager}</DetailRow>
-      <DetailRow term="Price">Free to try, $9.99 to keep</DetailRow>
+      <DetailRow term="Price">Free and open source (Apache-2.0)</DetailRow>
     </dl>
   );
 }

@@ -1,10 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
-import { setResponseStatus } from "@tanstack/react-start/server";
 import * as z from "zod";
 
 import { authMiddleware, freshAuthMiddleware } from "#/lib/auth/middleware";
-import { userHasActiveLicense } from "#/lib/billing/service";
 
 import { getUserReview, listApprovedReviews, upsertReview } from "./service";
 
@@ -26,19 +24,14 @@ const submitInput = z.object({
 });
 
 /**
- * Create or update the current user's testimonial. Gated on ownership: only a
- * user with an active license (personal, team owner, or covered member) may
- * leave a review. Uses fresh auth since this is a public-facing mutation.
+ * Create or update the current user's testimonial. Any signed-in account may
+ * leave one now that Stroke is free; approval still gates what is published.
+ * Uses fresh auth since this is a public-facing mutation.
  */
 export const $submitReview = createServerFn({ method: "POST" })
   .middleware([freshAuthMiddleware])
   .inputValidator(submitInput)
   .handler(async ({ context, data }) => {
-    const licensed = await userHasActiveLicense(context.user.id);
-    if (!licensed) {
-      setResponseStatus(403);
-      throw new Error("Only license holders can leave a review.");
-    }
     return upsertReview(context.user.id, { body: data.body, title: data.title });
   });
 
