@@ -149,7 +149,7 @@ const AUTH = [
 /** From \`npm run size\` in sdk/ and the package's own tests. */
 const NUMBERS = [
   { n: "0", what: "dependencies. It uses the database driver you already have." },
-  { n: "16 KB", what: "of server code, gzipped. The page loads only when someone opens it." },
+  { n: "17 KB", what: "of server code, gzipped. The page loads only when someone opens it." },
   { n: "52 KB", what: "for the whole page over the wire. The browser keeps it after that." },
 ];
 
