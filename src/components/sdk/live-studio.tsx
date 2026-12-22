@@ -42,28 +42,43 @@ export function LiveStudio() {
   };
 
   return (
-    <div className="studio-page relative h-[640px] max-h-[82vh] overflow-hidden rounded-[24px] bg-card">
-      <div ref={box} className="h-full" />
-      {state !== "on" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-          <button
-            type="button"
-            className={siteButton({ size: "lg" })}
-            disabled={state === "loading"}
-            onClick={() => void start()}
-          >
-            {state === "loading" ? "Opening" : "Open the studio here"}
-          </button>
-          <p
-            className="mt-4 max-w-[34rem] text-[15px] text-pretty text-muted-foreground"
-            role="status"
-          >
-            {state === "failed"
-              ? "It didn't load. Check the connection and press the button again."
-              : "A made-up coffee shop in SQLite, running in this tab. Edit rows, run SQL, open the diagram. Closing the page throws it away."}
-          </p>
-        </div>
-      )}
-    </div>
+    <figure>
+      <div className="studio-page relative h-[640px] max-h-[82vh] overflow-hidden rounded-[24px] bg-card">
+        <div ref={box} className="h-full" />
+        {state !== "on" && (
+          <div className="absolute inset-0 grid place-items-center">
+            {/* The same shop as it will look, so opening it only makes it real. */}
+            {(["light", "dark"] as const).map((t) => (
+              <img
+                key={t}
+                src={`/shots/sdk-demo-${t}.webp`}
+                alt=""
+                width={2080}
+                height={1280}
+                loading="lazy"
+                decoding="async"
+                className={`absolute inset-0 size-full object-cover object-left-top opacity-60 ${t === "light" ? "dark:hidden" : "hidden dark:block"}`}
+              />
+            ))}
+            <button
+              type="button"
+              className={`relative ${siteButton({ size: "lg" })}`}
+              disabled={state === "loading"}
+              onClick={() => void start()}
+            >
+              {state === "loading" ? "Opening" : "Open the studio here"}
+            </button>
+          </div>
+        )}
+      </div>
+      <figcaption
+        className="mx-auto mt-5 max-w-[44rem] px-6 text-center text-[15px] text-pretty text-muted-foreground"
+        role="status"
+      >
+        {state === "failed"
+          ? "It didn't load. Check the connection and press the button again."
+          : "A made-up coffee shop in SQLite, running in this tab. Edit rows, run SQL, open the diagram. Closing the page throws it away."}
+      </figcaption>
+    </figure>
   );
 }
