@@ -24,6 +24,7 @@ const PAGES: {
   { path: "/download/macos", priority: "0.9", changefreq: "weekly", release: true },
   { path: "/download/windows", priority: "0.9", changefreq: "weekly", release: true },
   { path: "/download/linux", priority: "0.9", changefreq: "weekly", release: true },
+  { path: "/sdk", priority: "0.8", changefreq: "monthly" },
   { path: "/features", priority: "0.8", changefreq: "monthly" },
   { path: "/stroke-3", priority: "0.8", changefreq: "monthly" },
   { path: "/pricing", priority: "0.8", changefreq: "monthly" },

@@ -573,7 +573,7 @@ html:has(dialog.lightbox[open]) {
   --sk-font: var(--font-sans);
   --sk-mono: var(--font-mono);
 }
-html:has(.studio-page) {
+html:has(.studio-page.h-dvh) {
   scrollbar-gutter: auto;
 }
 

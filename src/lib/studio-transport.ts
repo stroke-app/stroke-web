@@ -65,4 +65,18 @@ function local(s: LocalSession): Transport {
   };
 }
 
-export const transport = (s: Session): Transport => (s.kind === "relay" ? relay(s) : local(s));
+/**
+ * A bridge from strokedb 0.6 on answers two pages: its first replies stay as
+ * the desktop app knows them, and the full set is under `/studio`. `info` says
+ * whether that set is there.
+ */
+export function transport(s: Session): Transport {
+  const send = s.kind === "relay" ? relay(s) : local(s);
+  let under = "";
+  return async (name, body, signal) => {
+    if (name !== "info") return send(under + name, body, signal);
+    const info = await send(name, body, signal);
+    under = info.studio ? "studio/" : "";
+    return info.studio ?? info;
+  };
+}
