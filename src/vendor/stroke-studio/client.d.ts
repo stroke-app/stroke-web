@@ -150,8 +150,8 @@ export declare class ApiError extends Error {
   offline: boolean;
   constructor(message: string, status?: number, info?: Partial<ErrorBody>, offline?: boolean);
 }
-/** Calls `<base>/api/<name>` on the server that sent the page. */
-export declare function http(base: string, headers?: Record<string, string>): Transport;
+/** Calls `<base>/api/<name>` on the server that sent the page. `early`: answers already on their way, each used once. */
+export declare function http(base: string, headers?: Record<string, string>, early?: Record<string, Promise<Response>>): Transport;
 /** Other people in a studio opened through a share link. The host page brings it; without one there is nobody else. */
 interface CellRef {
   table: string;
