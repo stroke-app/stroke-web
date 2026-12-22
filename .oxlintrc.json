@@ -66,6 +66,7 @@
     ".output",
     "build/",
     "worker-configuration.d.ts",
-    "scripts/"
+    "scripts/",
+    "src/vendor/"
   ]
 }

@@ -1,14 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppWindowIcon, GlobeIcon, LockIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import { SmartDownloadButton } from "#/components/download-button";
 import { CommandCard } from "#/components/download-targets";
 import { PageHeader, PageShell, WRAP } from "#/components/page";
-import { Studio } from "#/components/studio/studio";
 import { seo } from "#/lib/seo";
 import { forgetSession, takeSession, type Session } from "#/lib/studio-bridge";
 import { cn } from "#/lib/utils";
+
+// Most visits are to read the page below; the studio itself loads with a session.
+const Studio = lazy(() =>
+  import("#/components/studio/studio").then((m) => ({ default: m.Studio })),
+);
 
 export const Route = createFileRoute("/studio")({
   head: () =>
@@ -29,13 +33,15 @@ function StudioPage() {
 
   if (session) {
     return (
-      <Studio
-        session={session}
-        onLeave={() => {
-          forgetSession();
-          setSession(null);
-        }}
-      />
+      <Suspense fallback={<div className="h-dvh bg-background" />}>
+        <Studio
+          session={session}
+          onLeave={() => {
+            forgetSession();
+            setSession(null);
+          }}
+        />
+      </Suspense>
     );
   }
   // Keep the landing page in the server HTML; a session swaps it out on load.

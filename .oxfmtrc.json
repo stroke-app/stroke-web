@@ -19,6 +19,7 @@
     "yarn.lock",
     "bun.lock",
     "routeTree.gen.ts",
+    "src/vendor/",
     ".tanstack-start/",
     ".tanstack/",
     "drizzle/",
