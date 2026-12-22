@@ -161,6 +161,8 @@ interface RunOptions {
   timeout: number;
   /** A `raw` statement leaves something on the connection (SET, BEGIN), so the app's pool must not get it back. */
   sticky?: boolean;
+  /** Aborted when nobody waits for the answer any more. */
+  signal?: AbortSignal;
 }
 interface Raw {
   columns: string[];
@@ -253,11 +255,12 @@ export interface Studio {
    * One call without HTTP, for a page that reaches you over a socket or RPC
    * (`mountStudio` in `stroke-studio/client` takes any transport). Nothing
    * checks who is asking: do that before you call it. `write` is the option
-   * above unless it is given here.
+   * above unless it is given here, and `signal` stops a read or a statement.
    */
   call(name: string, body?: unknown, by?: {
     write?: boolean;
     user?: string;
+    signal?: AbortSignal;
   }, context?: any): Promise<unknown>;
   /** Closes connections the studio opened itself. */
   close(): Promise<void>;
