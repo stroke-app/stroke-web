@@ -1,0 +1,1 @@
+function e(e){let t=t=>e.handler(t.request,t);return{loader:t,action:t}}export{e as toReactRouterHandler};

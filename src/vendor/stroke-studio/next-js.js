@@ -1,0 +1,1 @@
+function e(e){let t=(t,n)=>e.handler(t,n);return{GET:t,POST:t}}export{e as toNextJsHandler};

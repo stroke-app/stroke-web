@@ -1,0 +1,1 @@
+import{send as e,toRequest as t}from"./node.js";function n(n){return(r,i,a)=>{let o=async(r,i)=>{let a=await n.handler(await t(r.raw,i.raw,r.body),r);i.hijack(),await e(i.raw,a).catch(()=>i.raw.destroy())};r.route({method:[`GET`,`POST`],url:`/`,handler:o}),r.route({method:[`GET`,`POST`],url:`/*`,handler:o}),a()}}export{n as toFastifyPlugin};

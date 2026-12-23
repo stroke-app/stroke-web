@@ -567,12 +567,8 @@ html:has(dialog.lightbox[open]) {
   }
 }
 
-/* Web studio (/studio): the site's typefaces, and no strip kept for a page
-   scrollbar, since the studio fills the window and scrolls inside. */
-.studio-page {
-  --sk-font: var(--font-sans);
-  --sk-mono: var(--font-mono);
-}
+/* Web studio (/studio): no strip kept for a page scrollbar, since the studio
+   fills the window and scrolls inside. */
 html:has(.studio-page.h-dvh) {
   scrollbar-gutter: auto;
 }

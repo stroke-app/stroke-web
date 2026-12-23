@@ -80,6 +80,22 @@ export async function openDemo(): Promise<Transport> {
       }
     },
   };
-  const studio = createStudio({ db: driver, auth: false, write: true, name: "Coffee shop" });
+  const studio = createStudio({
+    db: driver,
+    auth: false,
+    write: true,
+    name: "Coffee shop",
+    about:
+      "A made-up coffee shop: who buys, what they buy, and how much is left. Nothing here is real.",
+    notes: {
+      customers: "Everyone who has bought something or signed up.",
+      "customers.vip": "Gets the new beans first.",
+      orders: "One for each checkout.",
+      "orders.customer_id": "Who placed it.",
+      order_items: "The products in an order, and how many of each.",
+      products: "What the shop sells.",
+      "products.stock": "How many are left.",
+    },
+  });
   return (name, body) => studio.call(name, body);
 }

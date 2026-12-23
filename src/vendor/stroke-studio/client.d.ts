@@ -1,3 +1,41 @@
+/** How the studio looks. What Settings changes, and what `theme` takes. */
+/** Two colours, as `#rrggbb`. The studio works out the rest from them: panels, lines, hover, text that can be read. */
+interface Paint {
+  background?: string;
+  accent?: string;
+}
+type ThemeName = "stroke" | "black" | "graphite" | "paper" | "midnight" | "grove" | "ember" | "iris" | "rose";
+interface Look {
+  /** Light or dark for everyone. With the system when left out. */
+  mode?: "light" | "dark";
+  /** One of the themes that come with the studio. */
+  theme?: ThemeName;
+  /** Colours of your own, over the theme's. */
+  light?: Paint;
+  dark?: Paint;
+  /** How strong lines and quiet text are: 0 to 100, 50 when left out. */
+  contrast?: number;
+  /** A typeface on the person's computer, for the interface. Adwaita Sans, which comes with the studio, when left out. */
+  font?: string;
+  /** And one for the rows and the SQL. Adwaita Mono when left out. */
+  mono?: string;
+  /** Text size in pixels: 11 to 18, 13 when left out. */
+  size?: number;
+  /** Corners in pixels: 0 to 14, 8 when left out. */
+  radius?: number;
+  density?: "compact" | "normal" | "roomy";
+  /** Lines between cells. */
+  lines?: "all" | "rows" | "none";
+  /** Every other row a little darker. */
+  stripes?: boolean;
+  /** Column types in the header. On when left out. */
+  types?: boolean;
+  /** Row counts in the sidebar. On when left out. */
+  counts?: boolean;
+  sidebar?: "left" | "right";
+  /** CSS on top of it all. It can't load anything: no `url()`, no `@import`. */
+  css?: string;
+}
 /**
  * What the studio page and the server say to each other. Every call is a POST
  * of JSON to `<mount>/api/<name>`. The shapes are a superset of what the
@@ -25,6 +63,12 @@ interface Info {
   signOut?: boolean;
   quote?: string;
   label?: string;
+  /** What the app says about the database, in Markdown. */
+  about?: string;
+  /** Rows can't be read here: a reference without `data`. */
+  bare?: boolean;
+  /** The server also has files for agents, and an MCP server, next to the page. */
+  agents?: boolean;
 }
 interface TableRef {
   schema: string;
@@ -32,6 +76,8 @@ interface TableRef {
   kind: "table" | "view";
   /** An estimate for large tables; null when nobody knows without counting. */
   rows?: number | null;
+  /** The comment in the database, or what the app's `notes` say. */
+  comment?: string;
 }
 interface Column {
   name: string;
@@ -43,6 +89,7 @@ interface Column {
   generated?: boolean;
   /** The values an enum allows. */
   options?: string[];
+  comment?: string;
 }
 interface ForeignKey {
   name: string;
@@ -138,9 +185,77 @@ interface ErrorBody {
   position?: number;
   hint?: string;
   detail?: string;
-  /** The page should ask for the password. */
-  login?: boolean;
+  /** The page should ask for the password, or for a name with it. */
+  login?: boolean | "name";
+  /** The studio's name, for the sign-in. */
+  title?: string;
 }
+/** Every call there is: what goes in, and what comes back. */
+interface Calls {
+  info: {
+    body: object;
+    result: Info;
+  };
+  schema: {
+    body: object;
+    result: {
+      tables: SchemaTable[];
+    };
+  };
+  indexes: {
+    body: object;
+    result: {
+      indexes: Record<string, Index[]>;
+    };
+  };
+  structure: {
+    body: {
+      schema: string;
+      table: string;
+    };
+    result: Structure;
+  };
+  rows: {
+    body: RowsRequest;
+    result: RowsResult;
+  };
+  count: {
+    body: Scope & {
+      exact?: boolean;
+    };
+    result: CountResult;
+  };
+  cell: {
+    body: {
+      schema: string;
+      table: string;
+      key: Values;
+      column: string;
+    };
+    result: {
+      value: Cell;
+    };
+  };
+  /** With `dry`, what it would run, and nothing is saved. */
+  save: {
+    body: {
+      changes: Change[];
+      dry?: boolean;
+    };
+    result: {
+      rowCount: number;
+      sql?: string[];
+    };
+  };
+  query: {
+    body: {
+      sql: string;
+      max?: number;
+    };
+    result: QueryResult;
+  };
+}
+type CallName = keyof Calls;
 /** Sends one call and gives the answer, or throws an `ApiError`. */
 type Transport = (name: string, body: unknown, signal?: AbortSignal) => Promise<any>;
 export declare class ApiError extends Error {
@@ -150,7 +265,12 @@ export declare class ApiError extends Error {
   offline: boolean;
   constructor(message: string, status?: number, info?: Partial<ErrorBody>, offline?: boolean);
 }
-/** Calls `<base>/api/<name>` on the server that sent the page. `early`: answers already on their way, each used once. */
+/**
+ * Calls `<base>/api/<name>` on the server that sent the page. `early`: answers
+ * already on their way, by call and body, each used once. A read that gets no
+ * answer, or a proxy's, is asked for twice more, a little later each time and
+ * never all at one moment. A write never is.
+ */
 export declare function http(base: string, headers?: Record<string, string>, early?: Record<string, Promise<Response>>): Transport;
 /** Other people in a studio opened through a share link. The host page brings it; without one there is nobody else. */
 interface CellRef {
@@ -216,8 +336,10 @@ export interface ClientOptions {
   store?: string;
   /** Tells one database from another, so each keeps its own tabs, drafts and history. */
   session?: string;
-  /** `light`, `dark`, `paper`, `graphite` or `midnight`. The person's own pick comes first. */
-  theme?: string;
+  /** `'light'`, `'dark'`, the name of a theme, or a whole look. What the person changes in Settings comes first. */
+  theme?: "light" | "dark" | ThemeName | Look;
+  /** `false` takes the settings for the look away, so it is yours alone. */
+  customize?: boolean;
   /** A way out, in the menu and when nothing answers. */
   leave?: {
     label: string;
@@ -243,5 +365,7 @@ export interface ClientOptions {
   live?: Live;
 }
 /** Puts a studio in `el`, which decides its size. Gives back a function that takes it out. One at a time per page. */
-export declare function mountStudio(el: HTMLElement, o: ClientOptions): () => void;
-export type { Cell, CellRef, Change, Column, CountResult, Cursor, Dialect, ErrorBody, Filter, FilterOp, ForeignKey, Index, Info, Live, Peer, QueryResult, Result, RowsRequest, RowsResult, SchemaTable, Scope, SharedText, Sort, Structure, TableRef, Transport, Values };
+export declare const mountStudio: (el: HTMLElement, o: ClientOptions) => (() => void);
+/** Puts the reference in `el` instead: the pages that explain the database. Works with a studio's transport and with that of `createReference`. */
+export declare const mountReference: (el: HTMLElement, o: ClientOptions) => (() => void);
+export type { CallName, Calls, Cell, CellRef, Change, Column, CountResult, Cursor, Dialect, ErrorBody, Filter, FilterOp, ForeignKey, Index, Info, Live, Look, Paint, Peer, QueryResult, Result, RowsRequest, RowsResult, SchemaTable, Scope, SharedText, Sort, Structure, TableRef, ThemeName, Transport, Values };

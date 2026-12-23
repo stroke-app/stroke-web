@@ -1,0 +1,1 @@
+function e(e){let t=t=>e.handler(t.request,t);return{GET:t,POST:t}}export{e as toEventHandlers};
