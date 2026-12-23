@@ -370,17 +370,17 @@ function SdkPage() {
       <Section id="mount">
         <SectionIntro title="One route in the framework you use.">
           <p>
-            Install <code className="font-mono text-[0.88em] text-foreground">stroke-studio</code>,
-            create the studio, and give it a path. There is no build step and nothing to host.
+            The command finds your framework and database client, and writes the studio and its
+            route. It leaves your own code alone. Or add these lines yourself.
           </p>
         </SectionIntro>
         <div className="mt-10 grid gap-4">
           <Code
             label="Package manager"
             files={[
-              { name: "npm", code: "npm install stroke-studio" },
-              { name: "pnpm", code: "pnpm add stroke-studio" },
-              { name: "bun", code: "bun add stroke-studio" },
+              { name: "npm", code: "npx stroke-studio init" },
+              { name: "pnpm", code: "pnpm dlx stroke-studio init" },
+              { name: "bun", code: "bunx stroke-studio init" },
             ]}
           />
           <Code label="Framework" files={MOUNTS} />
