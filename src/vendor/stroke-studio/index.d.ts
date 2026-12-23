@@ -146,6 +146,8 @@ interface Step {
   params?: unknown[];
   /** The rows this must change. Anything else undoes the whole run. */
   expect?: number;
+  /** None is fine too. A row to delete that is gone already is no reason to undo the rest. */
+  orNone?: boolean;
   /** Read this many rows and leave the rest in the database. */
   max?: number;
 }
