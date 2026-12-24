@@ -22,6 +22,14 @@ function withClientHints(response: Response) {
   return out;
 }
 
+/**
+ * The framework logs an error it didn't expect as {"message":"HTTPError"},
+ * because that is what its toJSON gives. The stack says what went wrong.
+ */
+const logError = console.error.bind(console);
+console.error = (...args: unknown[]) =>
+  logError(...args.map((a) => (a instanceof Error ? (a.stack ?? a.message) : a)));
+
 export default {
   async fetch(
     request: Request,
