@@ -62,5 +62,5 @@ export declare class StudioError extends Error {
   status: number;
   constructor(message: string, status?: number);
 }
-export declare const VERSION = "0.1.0";
+export declare const VERSION = "0.1.1";
 export { type Asker, type AuthResult, type CallName, type Caller, type Calls, type Cell, type Change, type Column, type CoreApi, type CountResult, type Dialect, type Driver, type Endpoint, type EndpointCall, type ErrorBody, type Filter, type FilterOp, type ForeignKey, type Handler, type HookCall, type HookResult, type Index, type Info, type Look, type Mode, type Paint, type Person, type QueryEvent, type QueryResult, type Raw, type ReferenceOptions, type Result, type RowsRequest, type RowsResult, type RunOptions, type SchemaTable, type Scope, type Sort, type Step, type Structure, type Studio, type StudioApi, type StudioOptions, type StudioPlugin, type TableRef, type ThemeName, type Values, createReference, createStudio };
