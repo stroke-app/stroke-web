@@ -24,27 +24,27 @@ The command writes `studio.ts` and a password, and prints the lines that mount t
 This is what `init` writes for a project with a D1 database called `DB`. The password goes to `.dev.vars`.
 
 ```ts file="src/studio.ts"
-import { env } from "cloudflare:workers";
-import { createStudio } from "stroke-studio";
+import { env } from 'cloudflare:workers'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: env.DB,
   password: env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/index.ts"
-import { studio } from "./studio.js";
+import { studio } from './studio.js'
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
-    if (pathname.startsWith("/studio")) return studio.handler(request, env);
-    return new Response("Hello");
+    const { pathname } = new URL(request.url)
+    if (pathname.startsWith('/studio')) return studio.handler(request, env)
+    return new Response('Hello')
   },
-} satisfies ExportedHandler<Env>;
+} satisfies ExportedHandler<Env>
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -60,12 +60,12 @@ The second argument of `auth` is the Worker's `env`. For a studio behind Cloudfl
 A studio has a `fetch`, so it can be the default export. `db` and `auth` get `env`:
 
 ```ts file="src/index.ts"
-import { createStudio } from "stroke-studio";
+import { createStudio } from 'stroke-studio'
 
 export default createStudio({
   db: (env) => env.DB,
-  auth: (request, env) => request.headers.get("authorization") === `Bearer ${env.STUDIO_TOKEN}`,
-});
+  auth: (request, env) => request.headers.get('authorization') === `Bearer ${env.STUDIO_TOKEN}`,
+})
 ```
 
 ## Good to know

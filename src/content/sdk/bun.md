@@ -24,25 +24,25 @@ The command writes `studio.ts` and a password, and prints the lines that mount t
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 Then mount it:
 
 ```ts file="src/server.ts"
-import { studio } from "./studio.js";
+import { studio } from './studio.js'
 
 Bun.serve({
-  routes: { "/studio": studio.handler, "/studio/*": studio.handler },
-});
+  routes: { '/studio': studio.handler, '/studio/*': studio.handler },
+})
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.

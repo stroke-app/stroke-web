@@ -1,43 +1,43 @@
 Pass the pool your app has.
 
 ```ts tab="pg"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="postgres"
-import postgres from "postgres";
-import { createStudio } from "stroke-studio";
+import postgres from 'postgres'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: postgres(process.env.DATABASE_URL!, { max: 3 }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="Bun"
-import { SQL } from "bun";
-import { createStudio } from "stroke-studio";
+import { SQL } from 'bun'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new SQL(process.env.DATABASE_URL!),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="PGlite"
-import { PGlite } from "@electric-sql/pglite";
-import { createStudio } from "stroke-studio";
+import { PGlite } from '@electric-sql/pglite'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
-  db: new PGlite("./data"),
+  db: new PGlite('./data'),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 Pass a `Pool` from `pg` and not a `Client`. A `Client` is one connection, and the studio refuses it.

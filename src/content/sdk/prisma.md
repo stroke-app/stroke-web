@@ -1,29 +1,29 @@
 Pass the Prisma client. It needs a driver adapter, which Prisma 7 always has.
 
 ```ts file="studio.ts"
-import { PrismaPg } from "@prisma/adapter-pg";
-import { createStudio } from "stroke-studio";
-import { PrismaClient } from "./generated/prisma/client.js";
+import { PrismaPg } from '@prisma/adapter-pg'
+import { createStudio } from 'stroke-studio'
+import { PrismaClient } from './generated/prisma/client.js'
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
-const prisma = new PrismaClient({ adapter });
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+const prisma = new PrismaClient({ adapter })
 
 export const studio = createStudio({
   db: prisma,
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 You can also pass the adapter alone. That is what `init` writes when `@prisma/adapter-pg` is installed:
 
 ```ts file="studio.ts"
-import { PrismaPg } from "@prisma/adapter-pg";
-import { createStudio } from "stroke-studio";
+import { PrismaPg } from '@prisma/adapter-pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ## Without an adapter

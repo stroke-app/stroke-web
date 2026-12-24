@@ -1,42 +1,42 @@
 Pass the open database.
 
 ```ts tab="better-sqlite3"
-import Database from "better-sqlite3";
-import { createStudio } from "stroke-studio";
+import Database from 'better-sqlite3'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
-  db: new Database("app.db"),
+  db: new Database('app.db'),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="node:sqlite"
-import { DatabaseSync } from "node:sqlite";
-import { createStudio } from "stroke-studio";
+import { DatabaseSync } from 'node:sqlite'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
-  db: new DatabaseSync("app.db"),
+  db: new DatabaseSync('app.db'),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="bun:sqlite"
-import { Database } from "bun:sqlite";
-import { createStudio } from "stroke-studio";
+import { Database } from 'bun:sqlite'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
-  db: new Database("app.db"),
+  db: new Database('app.db'),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="A path"
-import { createStudio } from "stroke-studio";
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
-  db: "file:app.db",
+  db: 'file:app.db',
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 For Turso and libSQL see [Turso](/docs/sdk/turso). For D1 and Durable Objects see [Cloudflare](/docs/sdk/cloudflare).
@@ -56,8 +56,8 @@ createStudio({
   db,
   password: process.env.STUDIO_PASSWORD,
   notes: {
-    orders: "One for each checkout.",
-    "orders.total": "The sum of its items, with tax.",
+    orders: 'One for each checkout.',
+    'orders.total': 'The sum of its items, with tax.',
   },
-});
+})
 ```

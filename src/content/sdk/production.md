@@ -22,7 +22,7 @@ Send `X-Forwarded-Proto` too, so the sign-in cookie is marked `Secure`.
 Node.js closes a connection after 5 seconds of quiet, and the next click has to open one. For people far away, this saves that trip:
 
 ```ts
-server.keepAliveTimeout = 120_000;
+server.keepAliveTimeout = 120_000
 ```
 
 ## Several instances
@@ -36,7 +36,7 @@ Wrong passwords are counted in the memory of each instance. For a limit across a
 Mount the route only where you want it:
 
 ```ts
-if (process.env.NODE_ENV !== "production") {
-  app.use("/studio", toNodeHandler(studio));
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/studio', toNodeHandler(studio))
 }
 ```

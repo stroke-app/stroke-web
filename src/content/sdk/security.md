@@ -4,10 +4,10 @@ A studio is a way into your database. This is what it does to keep people inside
 
 Nobody can edit until you set `write`, for the studio or per person. The database enforces it where it can:
 
-| Database                                  | How a read is kept from writing                              |
-| ----------------------------------------- | ------------------------------------------------------------ |
-| PostgreSQL, MySQL, MariaDB                | A `READ ONLY` transaction. A function that writes fails too  |
-| SQLite                                    | `query_only` is on                                           |
+| Database | How a read is kept from writing |
+| --- | --- |
+| PostgreSQL, MySQL, MariaDB | A `READ ONLY` transaction. A function that writes fails too |
+| SQLite | `query_only` is on |
 | D1, Durable Objects, PlanetScale's client | They have no such mode, so the text of the statement decides |
 
 A person who can only read runs one statement at a time in the console: `SELECT`, `WITH`, `EXPLAIN` or `SHOW`.
@@ -18,8 +18,8 @@ A person who can only read runs one statement at a time in the console: `SELECT`
 createStudio({
   db: pool,
   auth: isAdmin,
-  exclude: ["sessions", "auth.*"],
-});
+  exclude: ['sessions', 'auth.*'],
+})
 ```
 
 The tables are gone from the list, the diagram and the calls. The SQL console is off then, because SQL could read them anyway. If you turn it back on with `sql: true`, `exclude` is only tidiness.
@@ -49,8 +49,8 @@ createStudio({
   auth: isAdmin,
   write: true,
   onQuery: ({ user, kind, statements, ms, error }) =>
-    log.info({ user, kind, statements, ms, error }, "studio"),
-});
+    log.info({ user, kind, statements, ms, error }, 'studio'),
+})
 ```
 
 `statements` has the parameters, so the log has whatever people typed into cells. Browsing rows isn't logged.

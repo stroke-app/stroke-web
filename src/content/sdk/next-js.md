@@ -24,22 +24,22 @@ The command writes the files below and a password. Files that exist already are 
 This is what `init` writes for a project with `pg`. The password goes to `.env.local`.
 
 ```ts file="lib/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="app/studio/[[...path]]/route.ts"
-import { toNextJsHandler } from "stroke-studio/next-js";
-import { studio } from "../../../lib/studio";
+import { toNextJsHandler } from 'stroke-studio/next-js'
+import { studio } from '../../../lib/studio'
 
-export const { GET, POST } = toNextJsHandler(studio);
+export const { GET, POST } = toNextJsHandler(studio)
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -52,10 +52,10 @@ The first argument of `auth` is the web `Request` and the second is the route co
 export const studio = createStudio({
   db: pool,
   auth: async (request) => {
-    const session = await auth.api.getSession({ headers: request.headers });
-    return session?.user.role === "admin" && { user: session.user.email, write: true };
+    const session = await auth.api.getSession({ headers: request.headers })
+    return session?.user.role === 'admin' && { user: session.user.email, write: true }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.

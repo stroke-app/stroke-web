@@ -24,23 +24,23 @@ The command writes the files below and a password. It prints the line for `app/r
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="app/studio.server.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="app/routes/studio.$.ts"
-import { toReactRouterHandler } from "stroke-studio/react-router";
-import { studio } from "../studio.server";
+import { toReactRouterHandler } from 'stroke-studio/react-router'
+import { studio } from '../studio.server'
 
-const { loader, action } = toReactRouterHandler(studio);
-export { loader, action };
+const { loader, action } = toReactRouterHandler(studio)
+export { loader, action }
 ```
 
 Then add the route to `app/routes.ts`:
@@ -59,10 +59,10 @@ The second argument of `auth` is what the loader or action got, with `context` o
 export const studio = createStudio({
   db: pool,
   auth: async (request) => {
-    const session = await getSession(request.headers.get("cookie"));
-    return session.get("role") === "admin" && { user: session.get("email"), write: true };
+    const session = await getSession(request.headers.get('cookie'))
+    return session.get('role') === 'admin' && { user: session.get('email'), write: true }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.

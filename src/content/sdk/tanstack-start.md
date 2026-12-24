@@ -24,25 +24,23 @@ The command writes the files below and a password. Files that exist already are 
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/lib/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/routes/studio/$.ts"
-import { createFileRoute } from "@tanstack/react-router";
-import { toTanStackStartHandler } from "stroke-studio/tanstack-start";
-import { studio } from "../../lib/studio";
+import { createFileRoute } from '@tanstack/react-router'
+import { toTanStackStartHandler } from 'stroke-studio/tanstack-start'
+import { studio } from '../../lib/studio'
 
-export const Route = createFileRoute("/studio/$")({
-  server: { handlers: toTanStackStartHandler(studio) },
-});
+export const Route = createFileRoute('/studio/$')({ server: { handlers: toTanStackStartHandler(studio) } })
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -55,10 +53,10 @@ The second argument of `auth` is what the server handler got, with `context` fro
 export const studio = createStudio({
   db: pool,
   auth: async (request) => {
-    const session = await auth.api.getSession({ headers: request.headers });
-    return session?.user.role === "admin" && { user: session.user.email, write: true };
+    const session = await auth.api.getSession({ headers: request.headers })
+    return session?.user.role === 'admin' && { user: session.user.email, write: true }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.

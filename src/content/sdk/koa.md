@@ -24,34 +24,34 @@ The command writes `studio.ts` and a password, and prints the lines that mount t
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/server.ts"
-import Router from "@koa/router";
-import Koa from "koa";
-import { toNodeHandler } from "stroke-studio/node";
-import { studio } from "./studio.js";
+import Router from '@koa/router'
+import Koa from 'koa'
+import { toNodeHandler } from 'stroke-studio/node'
+import { studio } from './studio.js'
 
-const app = new Koa();
-const router = new Router();
-const handle = toNodeHandler(studio);
+const app = new Koa()
+const router = new Router()
+const handle = toNodeHandler(studio)
 
-router.all(["/studio", "/studio/{*path}"], async (ctx) => {
-  ctx.respond = false;
-  await handle(ctx.req, ctx.res);
-});
+router.all(['/studio', '/studio/{*path}'], async (ctx) => {
+  ctx.respond = false
+  await handle(ctx.req, ctx.res)
+})
 
-app.use(router.routes());
-app.listen(3000);
+app.use(router.routes())
+app.listen(3000)
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.

@@ -1,15 +1,15 @@
 Pass the database Drizzle gave you.
 
 ```ts file="studio.ts"
-import { drizzle } from "drizzle-orm/node-postgres";
-import { createStudio } from "stroke-studio";
+import { drizzle } from 'drizzle-orm/node-postgres'
+import { createStudio } from 'stroke-studio'
 
-const db = drizzle(process.env.DATABASE_URL!);
+const db = drizzle(process.env.DATABASE_URL!)
 
 export const studio = createStudio({
   db,
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 It works with every Drizzle driver whose client is one the [studio knows](/docs/sdk/databases), such as `node-postgres`, `postgres-js`, `neon-http`, `mysql2`, `better-sqlite3`, `libsql` and `d1`.

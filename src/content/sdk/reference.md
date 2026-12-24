@@ -1,23 +1,23 @@
 `createReference` makes pages that explain the database to the people who build on it. Each table has what it is for, its columns, links and indexes, and code to read and change it in SQL, Drizzle, Prisma, Kysely, Node.js or Python.
 
 ```ts file="reference.ts"
-import { createReference } from "stroke-studio";
+import { createReference } from 'stroke-studio'
 
 export const docs = createReference({
   db: process.env.DATABASE_URL,
   password: process.env.DOCS_PASSWORD,
-  about: "The database behind the shop.\n\nTimes are in UTC.",
+  about: 'The database behind the shop.\n\nTimes are in UTC.',
   notes: {
-    orders: "One for each checkout.",
-    "orders.total": "The sum of its items, with tax.",
+    orders: 'One for each checkout.',
+    'orders.total': 'The sum of its items, with tax.',
   },
-});
+})
 ```
 
 It mounts like the studio, with the same handlers. In Hono:
 
 ```ts
-app.all("/docs/*", (c) => docs.handler(c.req.raw, c));
+app.all('/docs/*', (c) => docs.handler(c.req.raw, c))
 ```
 
 The studio has the same pages under Reference in its sidebar. Use `createReference` for people who should see how the database is made and not what is in it.

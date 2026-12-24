@@ -1,23 +1,23 @@
 For PlanetScale's MySQL, pass its own client or a `mysql2` pool.
 
 ```ts tab="@planetscale/database"
-import { Client } from "@planetscale/database";
-import { createStudio } from "stroke-studio";
+import { Client } from '@planetscale/database'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new Client({ url: process.env.DATABASE_URL }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="mysql2"
-import mysql from "mysql2/promise";
-import { createStudio } from "stroke-studio";
+import mysql from 'mysql2/promise'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: mysql.createPool({ uri: process.env.DATABASE_URL, connectionLimit: 3 }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 For PlanetScale's Postgres, do as on [PostgreSQL](/docs/sdk/postgresql).

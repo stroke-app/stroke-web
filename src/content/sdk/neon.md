@@ -1,33 +1,33 @@
 Neon has two ways in. Pick by where your app runs.
 
 ```ts tab="HTTP"
-import { neon } from "@neondatabase/serverless";
-import { createStudio } from "stroke-studio";
+import { neon } from '@neondatabase/serverless'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: neon(process.env.DATABASE_URL!),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="WebSocket pool"
-import { Pool } from "@neondatabase/serverless";
-import { createStudio } from "stroke-studio";
+import { Pool } from '@neondatabase/serverless'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new Pool({ connectionString: process.env.DATABASE_URL }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="pg"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ## Which one

@@ -24,24 +24,24 @@ The command writes the files below and a password. Files that exist already are 
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/lib/studio.ts"
-import { getSecret } from "astro:env/server";
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import { getSecret } from 'astro:env/server'
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
-  db: new pg.Pool({ connectionString: getSecret("DATABASE_URL")!, max: 3 }),
-  password: getSecret("STUDIO_PASSWORD"),
+  db: new pg.Pool({ connectionString: getSecret('DATABASE_URL')!, max: 3 }),
+  password: getSecret('STUDIO_PASSWORD'),
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/pages/studio/[...path].ts"
-import { toAstroHandler } from "stroke-studio/astro";
-import { studio } from "../../lib/studio";
+import { toAstroHandler } from 'stroke-studio/astro'
+import { studio } from '../../lib/studio'
 
-export const prerender = false;
-export const { GET, POST } = toAstroHandler(studio);
+export const prerender = false
+export const { GET, POST } = toAstroHandler(studio)
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -54,10 +54,10 @@ The second argument of `auth` is Astro's API context, so the session your middle
 export const studio = createStudio({
   db: pool,
   auth: (request, context) => {
-    const user = context.locals.user;
-    return user?.role === "admin" && { user: user.email, write: true };
+    const user = context.locals.user
+    return user?.role === 'admin' && { user: user.email, write: true }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.

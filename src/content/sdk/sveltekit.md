@@ -24,32 +24,32 @@ The command writes the files below and a password. Files that exist already are 
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/lib/server/studio.ts"
-import { DATABASE_URL, STUDIO_PASSWORD } from "$app/env/private";
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import { DATABASE_URL, STUDIO_PASSWORD } from '$app/env/private'
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: DATABASE_URL!, max: 3 }),
   password: STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/routes/studio/[...path]/+server.ts"
-import { toSvelteKitHandler } from "stroke-studio/svelte-kit";
-import { studio } from "../../../lib/server/studio";
+import { toSvelteKitHandler } from 'stroke-studio/svelte-kit'
+import { studio } from '../../../lib/server/studio'
 
-export const { GET, POST } = toSvelteKitHandler(studio);
+export const { GET, POST } = toSvelteKitHandler(studio)
 ```
 
 ```ts file="src/env.ts"
-import { defineEnvVars } from "@sveltejs/kit/env";
+import { defineEnvVars } from '@sveltejs/kit/env'
 
 export const variables = defineEnvVars({
   DATABASE_URL: {},
   STUDIO_PASSWORD: {},
-});
+})
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -62,10 +62,10 @@ The second argument of `auth` is the request event, so the session your hooks pu
 export const studio = createStudio({
   db: pool,
   auth: (request, event) => {
-    const user = event.locals.user;
-    return user?.role === "admin" && { user: user.email, write: true };
+    const user = event.locals.user
+    return user?.role === 'admin' && { user: user.email, write: true }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.

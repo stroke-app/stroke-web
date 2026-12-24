@@ -40,7 +40,7 @@ export const studio = createStudio({
   db: pool,
   password: process.env.STUDIO_PASSWORD,
   write: true,
-});
+})
 ```
 
 ## Add it by hand
@@ -48,20 +48,20 @@ export const studio = createStudio({
 It is two files. One makes the studio, the other puts it on a route. This is Next.js:
 
 ```ts file="lib/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts file="app/studio/[[...path]]/route.ts"
-import { toNextJsHandler } from "stroke-studio/next-js";
-import { studio } from "@/lib/studio";
+import { toNextJsHandler } from 'stroke-studio/next-js'
+import { studio } from '@/lib/studio'
 
-export const { GET, POST } = toNextJsHandler(studio);
+export const { GET, POST } = toNextJsHandler(studio)
 ```
 
 There is no build step and there are no assets to copy.

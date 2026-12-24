@@ -1,8 +1,8 @@
 Pass a client from `@libsql/client`.
 
 ```ts file="studio.ts"
-import { createClient } from "@libsql/client";
-import { createStudio } from "stroke-studio";
+import { createClient } from '@libsql/client'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: createClient({
@@ -10,7 +10,7 @@ export const studio = createStudio({
     authToken: process.env.TURSO_AUTH_TOKEN,
   }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 An address works too, with the token in it: `libsql://shop.turso.io?authToken=...`. The studio takes the token out of the address before it shows the host to anyone.

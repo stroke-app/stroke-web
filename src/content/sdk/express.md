@@ -24,27 +24,27 @@ The command writes `studio.ts` and a password, and prints the lines that mount t
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/server.ts"
-import express from "express";
-import { toNodeHandler } from "stroke-studio/node";
-import { studio } from "./studio.js";
+import express from 'express'
+import { toNodeHandler } from 'stroke-studio/node'
+import { studio } from './studio.js'
 
-const app = express();
+const app = express()
 
-app.use("/studio", toNodeHandler(studio));
+app.use('/studio', toNodeHandler(studio))
 
-app.listen(3000);
+app.listen(3000)
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -57,11 +57,11 @@ The second argument of `auth` is Express's request. Mount the studio after your 
 export const studio = createStudio({
   db: pool,
   auth: (request, req) => {
-    const user = req.session?.user;
-    if (!user) return Response.redirect(new URL("/login", request.url));
-    return { user: user.email, write: user.role === "admin" };
+    const user = req.session?.user
+    if (!user) return Response.redirect(new URL('/login', request.url))
+    return { user: user.email, write: user.role === 'admin' }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.

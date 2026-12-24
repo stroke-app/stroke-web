@@ -17,22 +17,21 @@ The token is the password, or `name:password` where people have names. With `aut
 createStudio({
   db: pool,
   auth: async (request) => {
-    if (request.headers.get("authorization") === `Bearer ${process.env.AGENT_TOKEN}`)
-      return { user: "agent" };
-    return isAdmin(request);
+    if (request.headers.get('authorization') === `Bearer ${process.env.AGENT_TOKEN}`) return { user: 'agent' }
+    return isAdmin(request)
   },
-});
+})
 ```
 
 ## Tools
 
-| Tool              | What it does                                                            |
-| ----------------- | ----------------------------------------------------------------------- |
-| `list_tables`     | Tables and views, and a search in columns, descriptions and enum values |
-| `describe_tables` | Columns, types, allowed values, indexes and links in both directions    |
-| `read_rows`       | Rows of one table, 100 at most                                          |
-| `count_rows`      | How many rows there are or how many match                               |
-| `query`           | One SQL statement that reads                                            |
+| Tool | What it does |
+| --- | --- |
+| `list_tables` | Tables and views, and a search in columns, descriptions and enum values |
+| `describe_tables` | Columns, types, allowed values, indexes and links in both directions |
+| `read_rows` | Rows of one table, 100 at most |
+| `count_rows` | How many rows there are or how many match |
+| `query` | One SQL statement that reads |
 
 A reference has the first two, and `read_rows` and `count_rows` with `data: true`. `query` is there in a studio with SQL turned on.
 
@@ -40,13 +39,13 @@ The server never writes, not even for someone who may. `onQuery` hears about its
 
 ## Files
 
-| Path                       | What is in it                                               |
-| -------------------------- | ----------------------------------------------------------- |
-| `/studio/llms.txt`         | What the database is, and a link to a page for each table   |
-| `/studio/tables/orders.md` | One table. `.json` has the same as data                     |
-| `/studio/reference.md`     | Every table on one page                                     |
-| `/studio/reference.json`   | Every table as JSON                                         |
-| `/studio/schema.sql`       | `CREATE TABLE` for all of it, with descriptions as comments |
+| Path | What is in it |
+| --- | --- |
+| `/studio/llms.txt` | What the database is, and a link to a page for each table |
+| `/studio/tables/orders.md` | One table. `.json` has the same as data |
+| `/studio/reference.md` | Every table on one page |
+| `/studio/reference.json` | Every table as JSON |
+| `/studio/schema.sql` | `CREATE TABLE` for all of it, with descriptions as comments |
 
 ```sh
 curl -H "Authorization: Bearer $STUDIO_PASSWORD" https://example.com/studio/llms.txt

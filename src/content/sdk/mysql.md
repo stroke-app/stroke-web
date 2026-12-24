@@ -1,23 +1,23 @@
 MySQL and MariaDB both work, each with its own client or with the other's.
 
 ```ts tab="mysql2"
-import mysql from "mysql2/promise";
-import { createStudio } from "stroke-studio";
+import mysql from 'mysql2/promise'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: mysql.createPool({ uri: process.env.DATABASE_URL, connectionLimit: 3 }),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 ```ts tab="mariadb"
-import mariadb from "mariadb";
-import { createStudio } from "stroke-studio";
+import mariadb from 'mariadb'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: mariadb.createPool(process.env.DATABASE_URL!),
   password: process.env.STUDIO_PASSWORD,
-});
+})
 ```
 
 The older `mysql` package doesn't work. Its pool looks like the one from `mysql2` but has no `execute`.

@@ -6,13 +6,13 @@ npx stroke-studio init
 
 ## Options
 
-| Option               | What it does                                                                      |
-| -------------------- | --------------------------------------------------------------------------------- |
-| `--path /studio`     | Where the studio goes in the app. Letters, digits, `-` and `_`, as in `/admin/db` |
-| `--framework <name>` | Names the framework when the command picks the wrong one                          |
-| `--dry`              | Shows what it would do, and writes nothing                                        |
-| `--no-install`       | Prints the install command and doesn't run it                                     |
-| `--cwd <folder>`     | The folder of the app, for a monorepo                                             |
+| Option | What it does |
+| --- | --- |
+| `--path /studio` | Where the studio goes in the app. Letters, digits, `-` and `_`, as in `/admin/db` |
+| `--framework <name>` | Names the framework when the command picks the wrong one |
+| `--dry` | Shows what it would do, and writes nothing |
+| `--no-install` | Prints the install command and doesn't run it |
+| `--cwd <folder>` | The folder of the app, for a monorepo |
 
 `--framework` takes `next`, `svelte-kit`, `nuxt`, `astro`, `solid-start`, `tanstack-start`, `react-router`, `nest`, `hono`, `elysia`, `fastify`, `express`, `koa`, `workers` or `bun`.
 

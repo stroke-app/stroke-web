@@ -24,22 +24,24 @@ The command writes `studio.ts` and a password, and prints the lines that mount t
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/index.ts"
-import { Elysia } from "elysia";
-import { studio } from "./studio.js";
+import { Elysia } from 'elysia'
+import { studio } from './studio.js'
 
-new Elysia().mount("/studio", studio.handler).listen(3000);
+new Elysia()
+  .mount('/studio', studio.handler)
+  .listen(3000)
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -52,10 +54,10 @@ The studio starts read-only. Set `write: true` to allow edits.
 export const studio = createStudio({
   db: pool,
   auth: async (request) => {
-    const session = await auth.api.getSession({ headers: request.headers });
-    return session?.user.role === "admin" && { user: session.user.email, write: true };
+    const session = await auth.api.getSession({ headers: request.headers })
+    return session?.user.role === 'admin' && { user: session.user.email, write: true }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.

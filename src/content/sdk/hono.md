@@ -24,27 +24,27 @@ The command writes `studio.ts` and a password, and prints the lines that mount t
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/server.ts"
-import { serve } from "@hono/node-server";
-import { Hono } from "hono";
-import { studio } from "./studio.js";
+import { serve } from '@hono/node-server'
+import { Hono } from 'hono'
+import { studio } from './studio.js'
 
-const app = new Hono();
+const app = new Hono()
 
-app.all("/studio/*", (c) => studio.handler(c.req.raw, c));
+app.all('/studio/*', (c) => studio.handler(c.req.raw, c))
 
-serve({ fetch: app.fetch, port: 3000 });
+serve({ fetch: app.fetch, port: 3000 })
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -57,10 +57,10 @@ The second argument of `auth` is Hono's context, so whatever your middleware set
 export const studio = createStudio({
   db: pool,
   auth: (request, c) => {
-    const user = c.get("user");
-    return user?.role === "admin" && { user: user.email, write: true };
+    const user = c.get('user')
+    return user?.role === 'admin' && { user: user.email, write: true }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.

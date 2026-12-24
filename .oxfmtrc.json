@@ -20,6 +20,7 @@
     "bun.lock",
     "routeTree.gen.ts",
     "src/vendor/",
+    "src/content/sdk/",
     ".tanstack-start/",
     ".tanstack/",
     "drizzle/",

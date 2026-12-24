@@ -24,28 +24,28 @@ The command writes `studio.ts` and a password, and prints the lines that mount t
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
 ```ts file="src/studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
-});
+})
 ```
 
 ```ts file="src/main.ts"
-import { NestFactory } from "@nestjs/core";
-import { toNodeHandler } from "stroke-studio/node";
-import { AppModule } from "./app.module.js";
-import { studio } from "./studio.js";
+import { NestFactory } from '@nestjs/core'
+import { toNodeHandler } from 'stroke-studio/node'
+import { AppModule } from './app.module.js'
+import { studio } from './studio.js'
 
-const app = await NestFactory.create(AppModule);
+const app = await NestFactory.create(AppModule)
 
-app.use("/studio", toNodeHandler(studio));
+app.use('/studio', toNodeHandler(studio))
 
-await app.listen(3000);
+await app.listen(3000)
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -58,10 +58,10 @@ The second argument of `auth` is the platform's request, so a session from Expre
 export const studio = createStudio({
   db: pool,
   auth: (request, req) => {
-    const user = req.session?.user;
-    return user?.role === "admin" && { user: user.email, write: true };
+    const user = req.session?.user
+    return user?.role === 'admin' && { user: user.email, write: true }
   },
-});
+})
 ```
 
 [Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.
@@ -71,7 +71,7 @@ export const studio = createStudio({
 Register the plugin in place of `app.use`:
 
 ```ts file="src/main.ts"
-import { toFastifyPlugin } from "stroke-studio/fastify";
+import { toFastifyPlugin } from 'stroke-studio/fastify'
 
-await app.register(toFastifyPlugin(studio), { prefix: "/studio" });
+await app.register(toFastifyPlugin(studio), { prefix: '/studio' })
 ```

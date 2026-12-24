@@ -1,14 +1,14 @@
 Supabase is PostgreSQL, so pass a pool. The address is under Connect in the dashboard of your project.
 
 ```ts file="studio.ts"
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
 
 export const studio = createStudio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
-  exclude: ["auth.*", "storage.*", "vault.*"],
-});
+  exclude: ['auth.*', 'storage.*', 'vault.*'],
+})
 ```
 
 `supabase-js` doesn't work as `db`. It talks to Supabase's API and not to the database.
