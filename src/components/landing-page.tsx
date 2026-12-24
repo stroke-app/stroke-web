@@ -9,6 +9,7 @@ import { ArrowLink, GUTTER, Lead, LINK, PageShell } from "#/components/page";
 import { LoopVideo } from "#/components/showcase";
 import { SHIPPED_ENGINES } from "#/lib/engines";
 import { FAQ_ITEMS } from "#/lib/faq";
+import { SIGN_IN_PROVIDERS } from "#/lib/providers";
 import { approvedReviewsQueryOptions } from "#/lib/reviews/functions";
 import { cn } from "#/lib/utils";
 
@@ -22,6 +23,7 @@ export function LandingPage() {
       <Hero />
       <ProductTour />
       <Engines />
+      <Providers />
       <Features />
       <Private />
       <Reviews />
@@ -245,11 +247,6 @@ function Engines() {
               Each has a view made for it: rows, documents, keys or a graph. The shortcuts stay the
               same.
             </p>
-            <Lead lead="No connection string needed.">
-              Sign in to Neon, Supabase, PlanetScale, Prisma Postgres, Turso, TiDB Cloud, Railway,
-              Cloudflare or Nile and pick a database. Upstash, Xata and SingleStore take an API
-              token.
-            </Lead>
           </div>
         </div>
         <ul className="grid grid-cols-2 content-start gap-x-6 gap-y-1 sm:grid-cols-3">
@@ -263,6 +260,48 @@ function Engines() {
                 <e.Icon className="size-[18px] shrink-0" color={e.color} />
                 <span className="truncate">{e.name}</span>
               </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// ── Providers ────────────────────────────────────────────────────────────────
+
+function Providers() {
+  return (
+    <section id="providers" className={SECTION} aria-labelledby="providers-title">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+        <div>
+          <Heading id="providers-title">Sign in and pick a database</Heading>
+          <div className="mt-5 space-y-4 text-[16px] leading-[1.55]">
+            <Lead lead="No connection string to copy.">
+              Sign in to your provider in the browser. Stroke lists the databases on your account,
+              and a click connects to one.
+            </Lead>
+            <Lead lead="Need a new one?">
+              Create it from Stroke on Neon, Supabase, Prisma Postgres, TiDB Cloud, Turso, Nile and
+              Cloudflare.
+            </Lead>
+            <p className="text-pretty text-muted-foreground">
+              Upstash and PostHog connect with an API key.
+            </p>
+          </div>
+        </div>
+        <ul className="grid content-start gap-x-6 gap-y-7 sm:grid-cols-2">
+          {SIGN_IN_PROVIDERS.map((p) => (
+            <li key={p.name} className="flex gap-3.5">
+              <p.Icon className="mt-[3px] size-5 shrink-0" color={p.color} />
+              <div className="min-w-0">
+                <h3 className="text-[17px] leading-[1.5] font-medium tracking-[-0.015em]">
+                  {p.name}
+                </h3>
+                <p className="text-[15px] leading-normal text-pretty text-muted-foreground">
+                  {p.note}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
