@@ -2,7 +2,7 @@ import { CheckIcon, CopyIcon } from "lucide-react";
 import { useState } from "react";
 
 const TOKEN =
-  /(\/\/[^\n]*|(?<=^|\s)#[^\n]*)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|\b(import|from|export|const|default|async|await|return|if|new|null|true|false)\b|(\b\d[\d_]*\b)|\b([A-Za-z_$][\w$]*)(?=\()/gm;
+  /((?<=^|\s)\/\/[^\n]*|(?<=^|\s)#[^\n]*)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|\b(import|from|export|const|default|async|await|return|if|new|null|true|false)\b|(\b\d[\d_]*\b)|\b([A-Za-z_$][\w$]*)(?=\()/gm;
 const COLORS = [
   "",
   "text-white/45",
@@ -42,28 +42,36 @@ export function Code({ files, label }: { files: { name: string; code: string }[]
   return (
     <figure className="keep-dark dark overflow-hidden rounded-[24px] bg-[#0b0c0d] text-[#d7d7db]">
       <figcaption className="flex h-12 items-center gap-1 pr-2.5 pl-3">
-        <div
-          role="tablist"
-          aria-label={label}
-          className="flex min-w-0 flex-1 [scrollbar-width:none] gap-0.5 overflow-x-auto"
-        >
-          {files.map((f, i) => (
-            <button
-              key={f.name}
-              type="button"
-              role="tab"
-              aria-selected={i === at}
-              onClick={() => setAt(i)}
-              className="h-8 shrink-0 rounded-lg px-3 text-[13px] text-white/60 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-ring aria-selected:bg-white/10 aria-selected:text-white"
-            >
-              {f.name}
-            </button>
-          ))}
-        </div>
+        {files.length === 1 ? (
+          <span className="min-w-0 flex-1 truncate px-2 font-mono text-[12.5px] text-white/60">
+            {file.name}
+          </span>
+        ) : (
+          <div
+            role="tablist"
+            aria-label={label}
+            className="flex min-w-0 flex-1 [scrollbar-width:none] gap-0.5 overflow-x-auto"
+          >
+            {files.map((f, i) => (
+              <button
+                key={f.name}
+                type="button"
+                role="tab"
+                aria-selected={i === at}
+                onClick={() => setAt(i)}
+                className="h-8 shrink-0 rounded-lg px-3 text-[13px] text-white/60 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-ring aria-selected:bg-white/10 aria-selected:text-white"
+              >
+                {f.name}
+              </button>
+            ))}
+          </div>
+        )}
         <button
           type="button"
           onClick={() => void copy()}
-          aria-label={copied ? "Copied" : `Copy the ${file.name} code`}
+          aria-label={
+            copied ? "Copied" : file.name ? `Copy the ${file.name} code` : "Copy the code"
+          }
           className="flex size-8 shrink-0 items-center justify-center rounded-lg text-white/60 outline-none hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-ring"
         >
           {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}

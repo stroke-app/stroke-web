@@ -4,6 +4,7 @@ import { POSTS } from "#/lib/blog";
 import { COMPETITORS } from "#/lib/competitors";
 import { ENGINES } from "#/lib/engines";
 import { $getLatestRelease } from "#/lib/latest-release";
+import { SDK_PAGES, sdkDocPath } from "#/lib/sdk-docs";
 import { SITE_URL } from "#/lib/seo";
 
 /**
@@ -31,6 +32,11 @@ const PAGES: {
   { path: "/docs", priority: "0.7", changefreq: "monthly" },
   { path: "/docs/mcp", priority: "0.7", changefreq: "monthly" },
   { path: "/docs/odbc", priority: "0.6", changefreq: "monthly" },
+  ...SDK_PAGES.map((p) => ({
+    path: sdkDocPath(p.slug),
+    priority: "0.6",
+    changefreq: "monthly",
+  })),
   { path: "/changelog", priority: "0.6", changefreq: "weekly", release: true },
   { path: "/roadmap", priority: "0.5", changefreq: "monthly" },
   { path: "/themes", priority: "0.5", changefreq: "weekly" },

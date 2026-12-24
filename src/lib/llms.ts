@@ -3,6 +3,7 @@ import { COMPETITORS, STROKE_EXTRAS, STROKE_FACTS } from "#/lib/competitors";
 import { CATEGORY_LABEL, ODBC_ENGINES, SHIPPED_ENGINES } from "#/lib/engines";
 import { FAQ_ITEMS } from "#/lib/faq";
 import { LICENSE_NAME } from "#/lib/pricing";
+import { SDK_PAGES } from "#/lib/sdk-docs";
 import { REPO_URL, SITE_URL } from "#/lib/seo";
 
 /**
@@ -38,6 +39,10 @@ export function llmsTxt() {
 - [Studio SDK and interactive demo](${link("/sdk")}): embed a database studio in your backend with stroke-studio
 - [SDK integration guide](${link("/sdk/llms.txt")}): framework routes, database clients, authentication, plugins and MCP
 - [npm package](https://www.npmjs.com/package/stroke-studio)
+
+### Studio SDK docs, a page each
+
+${SDK_PAGES.map((p) => `- [${p.title}](${link(`/docs/sdk/${p.slug}.md`)}): ${p.description}`).join("\n")}
 
 ## Product
 
@@ -117,6 +122,7 @@ Stroke Studio is a separate npm package for embedding a database interface in a 
 Run \`npm install stroke-studio\` in the backend project. Preview setup with \`npx stroke-studio init --dry\`, then run \`npx stroke-studio init\`. Follow the printed mounting instructions and open /studio in the app. Keep the generated password on the server. The generated configuration starts read-only.
 
 - Demo and framework examples: ${link("/sdk")}
+- Docs: ${link("/docs/sdk")}
 - Full integration guide: ${link("/sdk/llms.txt")}
 - Package: https://www.npmjs.com/package/stroke-studio
 
