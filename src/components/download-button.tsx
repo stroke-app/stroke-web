@@ -48,11 +48,9 @@ const OS_NAME: Record<OS, string> = { macos: "macOS", windows: "Windows", linux:
  * button it sits beside.
  */
 const SITE_LOOK = {
-  base: "[.site_&]:rounded-full [.site_&]:font-medium [.site_&]:active:scale-[0.97]",
-  default:
-    "[.site_&]:border-transparent [.site_&]:bg-none [.site_&]:bg-primary [.site_&]:text-primary-foreground [.site_&]:shadow-none [.site_&]:hover:bg-primary/85",
-  outline:
-    "[.site_&]:border-transparent [.site_&]:bg-secondary [.site_&]:text-foreground [.site_&]:shadow-none [.site_&]:hover:bg-accent",
+  base: "site-btn [.site_&]:rounded-full [.site_&]:border-0 [.site_&]:font-medium [.site_&]:tracking-[-0.012em]",
+  default: "site-btn-primary",
+  outline: "site-btn-secondary",
   lg: "[.site_&]:h-12 [.site_&]:px-6 [.site_&]:text-[16px]",
   sm: "[.site_&]:h-8 [.site_&]:text-[13px]",
 };

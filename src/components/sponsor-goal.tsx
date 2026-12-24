@@ -79,7 +79,7 @@ export function SponsorButton({
       rel="noopener noreferrer"
       className={cn(siteButton({ size, variant }), className)}
     >
-      <HeartIcon className="size-4" />
+      <HeartIcon className="-ml-0.5 size-[18px]" strokeWidth={2} />
       {label}
     </a>
   );
