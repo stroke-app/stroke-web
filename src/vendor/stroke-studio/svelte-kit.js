@@ -1,0 +1,1 @@
+import{toEventHandlers as e}from"./shared-65a9f198.js";const t=e;export{t as toSvelteKitHandler};

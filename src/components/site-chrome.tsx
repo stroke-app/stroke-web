@@ -20,6 +20,7 @@ import {
   MonitorIcon,
   MoonIcon,
   NewspaperIcon,
+  PackageIcon,
   PaletteIcon,
   ScrollTextIcon,
   ShieldCheckIcon,
@@ -70,6 +71,12 @@ const PRODUCT: MenuLink[] = [
     body: "Open a database in your browser",
     icon: TerminalSquareIcon,
     to: "/studio",
+  },
+  {
+    label: "Studio SDK",
+    body: "The studio on a route of your backend",
+    icon: PackageIcon,
+    to: "/sdk",
   },
   { label: "Themes", body: "Every theme the app ships", icon: PaletteIcon, to: "/themes" },
   {
