@@ -33,6 +33,12 @@ export function llmsTxt() {
 
 > ${SUMMARY}
 
+## Studio SDK
+
+- [Studio SDK and interactive demo](${link("/sdk")}): embed a database studio in your backend with stroke-studio
+- [SDK integration guide](${link("/sdk/llms.txt")}): framework routes, database clients, authentication, plugins and MCP
+- [npm package](https://www.npmjs.com/package/stroke-studio)
+
 ## Product
 
 - [Home](${link("/")}): overview, supported databases, pricing, FAQ
@@ -104,7 +110,17 @@ Support: support@stroke.click
 - A free account (Google or GitHub) adds end-to-end encrypted sync of connections and settings, scheduled backups to Stroke Cloud, and shared links, within fair-use limits.
 - Sponsorship is optional and unlocks nothing extra: ${SITE_URL}/sponsors
 
-## Install
+## Studio SDK
+
+Stroke Studio is a separate npm package for embedding a database interface in a backend. It runs on Node.js, Bun, Deno and Cloudflare Workers. It supports PostgreSQL, MySQL, MariaDB and SQLite.
+
+Run \`npm install stroke-studio\` in the backend project. Preview setup with \`npx stroke-studio init --dry\`, then run \`npx stroke-studio init\`. Follow the printed mounting instructions and open /studio in the app. Keep the generated password on the server. The generated configuration starts read-only.
+
+- Demo and framework examples: ${link("/sdk")}
+- Full integration guide: ${link("/sdk/llms.txt")}
+- Package: https://www.npmjs.com/package/stroke-studio
+
+## Install the desktop app
 
 ${INSTALL}
 

@@ -14,7 +14,7 @@ import { LiveStudio } from "#/components/sdk/live-studio";
 import { seo } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
-const REPO = "https://github.com/stroke-app/stroke/tree/master/sdk";
+const REPO = "https://github.com/stroke-app/stroke/tree/nightly/sdk";
 
 export const Route = createFileRoute("/sdk")({
   head: () =>
@@ -370,17 +370,18 @@ function SdkPage() {
       <Section id="mount">
         <SectionIntro title="One route in the framework you use.">
           <p>
-            The command finds your framework and database client, and writes the studio and its
-            route. It leaves your own code alone. Or add these lines yourself.
+            Run these commands in your backend project. Setup detects your framework and database
+            client, generates a password and starts in read-only mode. Follow the printed
+            instructions to mount the route, then open <code>/studio</code> in your app.
           </p>
         </SectionIntro>
         <div className="mt-10 grid gap-4">
           <Code
             label="Package manager"
             files={[
-              { name: "npm", code: "npx stroke-studio init" },
-              { name: "pnpm", code: "pnpm dlx stroke-studio init" },
-              { name: "bun", code: "bunx stroke-studio init" },
+              { name: "npm", code: "npm install stroke-studio\nnpx stroke-studio init" },
+              { name: "pnpm", code: "pnpm add stroke-studio\npnpm exec stroke-studio init" },
+              { name: "bun", code: "bun add stroke-studio\nbunx stroke-studio init" },
             ]}
           />
           <Code label="Framework" files={MOUNTS} />
@@ -436,8 +437,8 @@ function SdkPage() {
               log.
             </Lead>
             <Lead lead="Closed by default.">
-              With no password and no check, createStudio throws. A missing environment variable
-              can't leave it open.
+              Without a password or an authorization check, the studio refuses access. A missing
+              environment variable can't leave it open.
             </Lead>
             <Lead lead="Yours alone.">
               Queries go from your server to your database. Nothing is sent to stroke.click.
@@ -482,6 +483,25 @@ function SdkPage() {
               {rest}
             </Lead>
           ))}
+        </div>
+      </Section>
+      <Section id="agents" inner="pt-0 md:pt-0">
+        <SectionIntro title="Set up Studio with your coding agent.">
+          <p>
+            Give your agent the integration guide for framework routes, database clients and access
+            controls. It contains the SDK docs and examples, with no connection to your database.
+          </p>
+        </SectionIntro>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="/sdk/llms.txt" className={siteButton({ size: "lg" })}>
+            Read llms.txt
+          </a>
+          <a
+            href="https://www.npmjs.com/package/stroke-studio"
+            className={siteButton({ size: "lg", variant: "secondary" })}
+          >
+            View on npm
+          </a>
         </div>
       </Section>
     </PageShell>
