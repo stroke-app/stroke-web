@@ -75,7 +75,6 @@ function ComparePage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Compare"
         title="Stroke and the other database clients"
         description="What each one is built on, where it runs and what it costs, side by side. Then what Stroke adds."
         actions={
@@ -86,13 +85,10 @@ function ComparePage() {
         }
       />
       <div className={cn(GUTTER, "pb-20 md:pb-28")}>
-        {/* Phones: one card per client. */}
-        <ul className="flex flex-col gap-3 md:hidden">
+        {/* Phones: the clients one under the other. */}
+        <ul className="flex flex-col gap-10 md:hidden">
           {[{ slug: "", name: "Stroke", ...STROKE_FACTS }, ...COMPETITORS].map((c) => (
-            <li
-              key={c.name}
-              className={cn("rounded-[24px] bg-card p-4", !c.slug && "bg-ink/[0.04]")}
-            >
+            <li key={c.name}>
               <p className="text-[15px] font-semibold">
                 {c.slug ? (
                   <Link
@@ -118,10 +114,10 @@ function ComparePage() {
           ))}
         </ul>
         {/* Wider screens: one row per client, so nothing scrolls sideways. */}
-        <div className="hidden overflow-x-auto rounded-[24px] bg-card md:block">
-          <table className="w-full min-w-[46rem] border-collapse text-left text-[13.5px]">
+        <div className="hidden overflow-x-auto md:block">
+          <table className="w-full min-w-[46rem] border-collapse text-left text-[14.5px] [&_td:last-child]:pr-0 [&_th:first-child]:pl-0">
             <thead>
-              <tr className="border-b border-border bg-ink/[0.02] text-[12.5px]">
+              <tr className="border-b border-border text-[13px]">
                 <th scope="col" className="w-44 px-5 py-3 font-medium text-muted-foreground">
                   Client
                 </th>
@@ -137,14 +133,9 @@ function ComparePage() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-border bg-ink/[0.04] align-top">
+              <tr className="border-b border-border align-top">
                 <th scope="row" className="px-5 py-4 text-[14.5px] font-semibold text-foreground">
-                  <span className="flex items-center gap-2">
-                    Stroke
-                    <span className="rounded-full bg-ink/[0.08] px-1.5 py-px text-[11px] font-medium text-soft">
-                      This one
-                    </span>
-                  </span>
+                  <span className="flex items-center gap-2">Stroke</span>
                 </th>
                 {ROWS.map((r) => (
                   <td key={r.key} className="px-5 py-4 leading-relaxed text-foreground">
@@ -177,22 +168,17 @@ function ComparePage() {
       </div>
 
       <Section>
-        <SectionIntro eyebrow="Head to head" title="One client at a time">
+        <SectionIntro title="One client at a time">
           <p>Where each one fits best, and how Stroke differs, on a page of its own.</p>
         </SectionIntro>
-        <ul className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid grid-cols-1 gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
           {COMPETITORS.map((c) => (
             <li key={c.slug}>
-              <Link
-                to="/compare/$slug"
-                params={{ slug: c.slug }}
-                className="group flex h-full flex-col rounded-[24px] bg-card p-5 transition-[background-color] duration-150 hover:bg-accent"
-              >
-                <span className="flex items-center justify-between gap-3 text-[16px] font-semibold">
+              <Link to="/compare/$slug" params={{ slug: c.slug }} className="group block">
+                <span className="text-[17px] font-medium underline-offset-4 group-hover:underline">
                   Stroke vs {c.name}
-                  <ArrowRightIcon className="size-4 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-foreground" />
                 </span>
-                <span className="mt-2 text-[14px] leading-relaxed text-pretty text-muted-foreground">
+                <span className="mt-1.5 block text-[15px] leading-relaxed text-pretty text-muted-foreground">
                   {c.goodFor}
                 </span>
               </Link>
@@ -203,7 +189,7 @@ function ComparePage() {
 
       <Section inner="md:pb-28">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
-          <SectionIntro eyebrow="In Stroke" title="What it adds">
+          <SectionIntro title="What it adds">
             <p>Stated as what Stroke does, not as what others lack.</p>
           </SectionIntro>
           <StrokeExtras />

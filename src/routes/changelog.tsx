@@ -49,7 +49,6 @@ function ChangelogPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Changelog"
         title="What's new in Stroke"
         description="Every release, grouped by version. Stable is what most people run; Nightly gets each change first."
         actions={
@@ -73,7 +72,7 @@ function ChangelogPage() {
         <ChannelSwitch channel={channel} />
       </PageHeader>
 
-      <div className={cn(WRAP, "border-t border-border")}>
+      <div className={WRAP}>
         {channel === "nightly" && <NightlyBanner />}
 
         {minors?.map((m, i) => (
@@ -104,11 +103,7 @@ function ChangelogPage() {
 /** Stable / Nightly, as a segmented control that changes the URL. */
 function ChannelSwitch({ channel }: { channel: ReleaseChannel }) {
   return (
-    <div
-      role="tablist"
-      aria-label="Release channel"
-      className="mt-8 inline-flex rounded-[24px] bg-card p-1"
-    >
+    <div role="tablist" aria-label="Release channel" className="mt-8 inline-flex gap-0.5">
       {(["stable", "nightly"] as const).map((c) => (
         <Link
           key={c}
@@ -117,7 +112,7 @@ function ChannelSwitch({ channel }: { channel: ReleaseChannel }) {
           role="tab"
           aria-selected={channel === c}
           className={cn(
-            "rounded-md px-3.5 py-1.5 text-[13px] font-medium capitalize transition-colors",
+            "rounded-full px-3.5 py-1.5 text-[14px] font-medium capitalize transition-colors",
             channel === c
               ? "bg-ink/[0.08] text-foreground"
               : "text-muted-foreground hover:text-foreground",
@@ -133,7 +128,7 @@ function ChannelSwitch({ channel }: { channel: ReleaseChannel }) {
 function NightlyBanner() {
   const { data: n } = useQuery(nightlyReleaseQueryOptions());
   return (
-    <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[24px] bg-card px-5 py-4">
+    <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
       <span className="flex items-center gap-2 text-[13px] font-medium text-foreground">
         <span aria-hidden="true" className="size-1.5 rounded-full bg-amber-400" />
         Stroke Nightly

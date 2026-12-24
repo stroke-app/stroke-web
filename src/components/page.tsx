@@ -26,9 +26,9 @@ export const WRAP = cn(FRAME, GUTTER);
 export const SITE = "site min-h-screen bg-background text-foreground";
 
 /**
- * Buttons are pills, weight 500. Primary is Stroke amber with black text (the
- * one action per view); secondary is the card gray; ghost is text that fills
- * on hover; link is the amber-dark text link with a chevron, Apple style.
+ * Buttons are pills, weight 500. Primary is ink on paper, reversed in dark
+ * (the one action per view); secondary is a neutral gray; ghost is text that
+ * fills on hover.
  */
 export function siteButton({
   variant = "primary",
@@ -42,10 +42,9 @@ export function siteButton({
     size === "sm" && "h-8 px-3.5 text-[13px]",
     size === "md" && "h-10 px-4.5 text-[14.5px]",
     size === "lg" && "h-12 px-6 text-[16px]",
-    variant === "primary" &&
-      "bg-[var(--amber)] text-[var(--amber-ink)] shadow-[inset_0_1px_0_rgb(255_255_255/0.45),0_1px_2px_rgb(0_0_0/0.08)] hover:bg-[var(--amber-hover)]",
+    variant === "primary" && "bg-primary text-primary-foreground hover:bg-primary/85",
     variant === "dark" && "bg-primary text-primary-foreground hover:bg-primary/85",
-    variant === "secondary" && "bg-card text-foreground hover:bg-accent",
+    variant === "secondary" && "bg-secondary text-foreground hover:bg-accent",
     variant === "ghost" && "text-muted-foreground hover:bg-ink/[0.05] hover:text-foreground",
   );
 }
@@ -98,7 +97,7 @@ export function Lead({
   );
 }
 
-/** The amber-dark text link with a chevron that nudges on hover. */
+/** The text link with a chevron that nudges on hover. */
 export const LINK =
   "group inline-flex items-center gap-1 font-medium text-[var(--link)] transition-colors hover:underline hover:underline-offset-4";
 
@@ -238,51 +237,15 @@ export function SectionIntro({
   );
 }
 
-/** A grid of rounded warm-gray cards with gutters. Children should be `Cell`s. */
-export function CellGrid({
-  cols = 3,
-  className,
-  children,
-}: {
-  cols?: 2 | 3 | 4;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={cn(
-        "grid grid-cols-1 gap-4 md:gap-5",
-        cols === 2 && "md:grid-cols-2",
-        cols === 3 && "md:grid-cols-2 lg:grid-cols-3",
-        cols === 4 && "sm:grid-cols-2 lg:grid-cols-4",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}
-
-export function Cell({ className, children, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div {...props} className={cn("rounded-[28px] bg-card p-7 md:p-9", className)}>
-      {children}
-    </div>
-  );
-}
-
 /**
- * A product screen: the app's dark surface in a hairline frame with a faint
- * inner highlight. Screenshots and coded mockups sit inside one.
+ * A product screen: a screenshot or coded mockup cropped to the app's own
+ * dark surface, with nothing drawn around it.
  */
 export function Panel({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       {...props}
-      className={cn(
-        "keep-dark dark overflow-hidden rounded-2xl bg-[#0a0a0a] shadow-[var(--shadow-float)]",
-        className,
-      )}
+      className={cn("keep-dark dark overflow-hidden rounded-xl bg-[#0a0a0a]", className)}
     >
       {children}
     </div>
@@ -309,7 +272,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 
 /**
  * The title band at the top of every inner page, the homepage's hero at a
- * smaller size: the section name in amber, the headline (with an optional
+ * smaller size: an optional label, the headline (with an optional
  * gray second line), one paragraph, the actions. `align="start"` keeps it
  * left for reading pages (docs, legal) whose body starts at the left edge.
  */
@@ -392,7 +355,7 @@ export function PagePill({
   );
 }
 
-/** A screenshot of the app in a Mac-style device, as the homepage shows one. */
+/** A screenshot of the app, with nothing drawn around it. */
 export function ProductShot({
   src,
   alt,
@@ -410,21 +373,16 @@ export function ProductShot({
 }) {
   return (
     <figure className={cn("mx-auto w-full max-w-[68rem]", className)}>
-      <div className="device">
-        <div className="keep-dark overflow-hidden rounded-[12px] bg-[#0b0b0b]">
-          <img
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-            decoding="async"
-            className="block h-auto w-full"
-          />
-        </div>
-      </div>
-      <div className="device-base" aria-hidden="true" />
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        className="block h-auto w-full rounded-xl"
+      />
     </figure>
   );
 }

@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { KeyRoundIcon, LockIcon, PlugIcon, ShieldCheckIcon } from "lucide-react";
 
 import { LegalList, LegalPage, LegalSection, SUPPORT_EMAIL } from "#/components/legal";
 import { seo } from "#/lib/seo";
@@ -21,22 +20,18 @@ export const Route = createFileRoute("/security")({
 
 const HIGHLIGHTS = [
   {
-    icon: LockIcon,
     title: "Direct connections",
     body: "Stroke talks to your database from your machine. Nothing is proxied.",
   },
   {
-    icon: KeyRoundIcon,
     title: "Secrets in the keychain",
     body: "Passwords and tokens go to the OS keychain, not a file.",
   },
   {
-    icon: ShieldCheckIcon,
     title: "Encrypted sync",
     body: "End-to-end encrypted. Our servers hold ciphertext only.",
   },
   {
-    icon: PlugIcon,
     title: "Local-only MCP",
     body: "The agent server listens on 127.0.0.1 and needs a token.",
   },

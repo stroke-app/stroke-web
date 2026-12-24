@@ -40,7 +40,7 @@ export function Code({ files, label }: { files: { name: string; code: string }[]
     setTimeout(() => setCopied(false), 1500);
   };
   return (
-    <figure className="keep-dark dark overflow-hidden rounded-[24px] bg-[#0b0c0d] text-[#d7d7db]">
+    <figure className="keep-dark dark overflow-hidden rounded-xl bg-[#0b0c0d] text-[#d7d7db]">
       <figcaption className="flex h-12 items-center gap-1 pr-2.5 pl-3">
         {files.length === 1 ? (
           <span className="min-w-0 flex-1 truncate px-2 font-mono text-[12.5px] text-white/60">

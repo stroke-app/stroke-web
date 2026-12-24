@@ -5,7 +5,7 @@ import { ArrowRightIcon, TriangleAlertIcon } from "lucide-react";
 import { InstallCommand, SmartDownloadButton } from "#/components/download-button";
 import {
   BuildList,
-  CommandCard,
+  Command,
   DownloadHero,
   formatDate,
   OS_ROWS,
@@ -272,7 +272,7 @@ function OsDownloadPage() {
       />
 
       <Section id="builds">
-        <SectionIntro index="1.0" eyebrow="Builds" title={page.buildsTitle}>
+        <SectionIntro title={page.buildsTitle}>
           <p>{page.intro}</p>
         </SectionIntro>
         <div className="mt-16 grid grid-cols-1 gap-12 md:mt-24 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
@@ -298,17 +298,16 @@ function OsDownloadPage() {
       <Section>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16 lg:gap-24">
           <div>
-            <Eyebrow index="2.0">Install</Eyebrow>
-            <h2 className="mt-5 text-[2.5rem] leading-[1.04] font-[560] tracking-[-0.035em] text-balance sm:text-5xl md:text-[3.5rem]">
+            <h2 className="text-[2.5rem] leading-[1.04] font-[560] tracking-[-0.035em] text-balance sm:text-5xl md:text-[3.5rem]">
               Install Stroke on {page.name}
             </h2>
           </div>
-          <div className="md:pt-10">
-            <ol className="border-t border-border">
+          <div>
+            <ol>
               {page.steps.map((step, i) => (
                 <li
                   key={i}
-                  className="flex gap-5 border-b border-border py-4 text-[15px] leading-relaxed text-soft [&_strong]:font-medium [&_strong]:text-foreground"
+                  className="flex gap-5 py-2.5 text-[16px] leading-relaxed text-soft [&_strong]:font-medium [&_strong]:text-foreground"
                 >
                   <span className="pt-px font-mono text-[12px] text-faint tabular-nums">
                     {String(i + 1).padStart(2, "0")}
@@ -317,9 +316,9 @@ function OsDownloadPage() {
                 </li>
               ))}
             </ol>
-            <div className="mt-8 grid grid-cols-1 gap-4">
+            <div className="mt-8 grid grid-cols-1 gap-6">
               {page.commands(release).map((c) => (
-                <CommandCard key={c.label} label={c.label} command={c.command} />
+                <Command key={c.label} label={c.label} command={c.command} />
               ))}
             </div>
             {page.warning && (
@@ -333,12 +332,7 @@ function OsDownloadPage() {
       </Section>
 
       <Section inner="md:pb-28">
-        <SectionIntro
-          index="3.0"
-          eyebrow="Pricing"
-          title="Free, every feature"
-          link={{ to: "/pricing", label: "See pricing" }}
-        >
+        <SectionIntro title="Free, every feature" link={{ to: "/pricing", label: "See pricing" }}>
           <p>
             Download Stroke for {page.short} and use all of it, free. No trial, no license key, no
             telemetry. Sign in only if you want sync, cloud backups or shared links.

@@ -132,7 +132,7 @@ const PACKAGES: [string, string][] = [
   ["Arch", "yay -Syu stroke-bin"],
 ];
 
-const tile = "overflow-hidden rounded-[24px] bg-card";
+const tile = "overflow-hidden rounded-xl";
 const lead = "px-6 pt-6 text-[17px] leading-[1.45] text-pretty md:px-7 md:pt-7";
 
 function Picture({ t }: { t: PicTile }) {
@@ -264,7 +264,7 @@ function Stroke3Page() {
       <Section>
         <div className="mx-auto grid max-w-[69rem] gap-12 md:grid-cols-2 md:gap-16">
           <div>
-            <SectionIntro eyebrow="Also new" title="And a few more things" />
+            <SectionIntro title="And a few more things" />
             <ul className="mt-8 divide-y divide-border border-y border-border">
               {ALSO.map(([name, what]) => (
                 <li key={name} className="py-4">
@@ -275,7 +275,7 @@ function Stroke3Page() {
             </ul>
           </div>
           <div>
-            <SectionIntro eyebrow="Labs" title="Try it early in Labs">
+            <SectionIntro title="Try it early in Labs">
               These work today and may still change. Turn them on in Settings → Labs.
             </SectionIntro>
             <ul className="mt-8 divide-y divide-border border-y border-border">
@@ -300,7 +300,7 @@ function Stroke3Page() {
 
       <Section>
         <div className="mx-auto grid max-w-[69rem] gap-12 md:grid-cols-2 md:gap-16">
-          <SectionIntro eyebrow="Update" title="How to update">
+          <SectionIntro title="How to update">
             Open Stroke and it offers the update. Your connections, settings and saved queries carry
             over.
           </SectionIntro>
@@ -318,7 +318,7 @@ function Stroke3Page() {
                 </div>
               ))}
             </div>
-            <div className="rounded-[24px] bg-card bg-ink/[0.03] p-5">
+            <div className="py-3">
               <p className="text-[15px] font-medium">Stroke 3 asks you to sign in</p>
               <p className="mt-1.5 text-[14px] leading-[1.6] text-muted-foreground">
                 Sign in with Google or GitHub. If you bought a license, use the email you bought it

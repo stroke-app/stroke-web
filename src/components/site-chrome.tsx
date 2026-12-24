@@ -1,4 +1,3 @@
-import { SiGithub } from "@icons-pack/react-simple-icons";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -67,10 +66,7 @@ function ThemeSwitch({ className }: { className?: string }) {
     <div
       role="radiogroup"
       aria-label="Theme"
-      className={cn(
-        "flex items-center rounded-full p-0.5 shadow-[0_0_0_1px_var(--border)_inset]",
-        className,
-      )}
+      className={cn("flex items-center rounded-full", className)}
     >
       {THEMES.map(({ id, label, Icon }) => (
         <button
@@ -156,25 +152,77 @@ function formatStars(n: number) {
   return n >= 1000 ? `${(n / 1000).toFixed(n >= 10_000 ? 0 : 1)}k` : String(n);
 }
 
-function MenuItem({ item, onPick }: { item: MenuLink; onPick: () => void }) {
-  const inner = (
-    <>
-      <span className="block text-[15px] font-medium text-foreground">{item.label}</span>
-      <span className="mt-0.5 block text-[13.5px] leading-snug text-muted-foreground">
-        {item.body}
-      </span>
-    </>
-  );
-  const cls =
-    "block rounded-lg px-3 py-2 transition-colors duration-150 hover:bg-ink/[0.05] focus-visible:bg-ink/[0.05] focus-visible:outline-none";
+/** One entry of a menu: its name in large type. */
+function MenuItem({
+  item,
+  className,
+  onPick,
+  onPoint,
+}: {
+  item: MenuLink;
+  className?: string;
+  onPick: () => void;
+  onPoint?: () => void;
+}) {
+  const shared = {
+    className: cn(
+      "block font-semibold tracking-[-0.035em] outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-[6px]",
+      className,
+    ),
+    onClick: onPick,
+    onMouseEnter: onPoint,
+    onFocus: onPoint,
+  };
   return item.href ? (
-    <a href={item.href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onPick}>
-      {inner}
+    <a href={item.href} target="_blank" rel="noopener noreferrer" {...shared}>
+      {item.label}
     </a>
   ) : (
-    <Link to={item.to} className={cls} onClick={onPick}>
-      {inner}
+    <Link to={item.to} {...shared}>
+      {item.label}
     </Link>
+  );
+}
+
+/**
+ * An open menu: the bar grows into a sheet across the page. The names are
+ * large on the right; what the one under the pointer does is said on the left.
+ */
+function MenuSheet({ items, onPick }: { items: readonly MenuLink[]; onPick: () => void }) {
+  const [at, setAt] = useState<MenuLink | null>(null);
+  return (
+    <div
+      className={cn(
+        FRAME,
+        GUTTER,
+        "grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-12 pt-8 pb-12",
+      )}
+    >
+      <p
+        aria-live="off"
+        className="min-h-[4.5rem] max-w-[17rem] text-[19px] leading-[1.35] tracking-[-0.015em] text-pretty text-muted-foreground"
+      >
+        {(at ?? items[0]).body}.
+      </p>
+      <ul
+        className="grid auto-cols-fr grid-flow-col gap-x-10"
+        style={{ gridTemplateRows: `repeat(${Math.ceil(items.length / 2)}, auto)` }}
+      >
+        {items.map((item) => (
+          <li key={item.label}>
+            <MenuItem
+              item={item}
+              onPick={onPick}
+              onPoint={() => setAt(item)}
+              className={cn(
+                "py-1.5 text-[1.75rem] leading-[1.2] transition-colors duration-150",
+                item === (at ?? items[0]) ? "text-foreground" : "text-faint",
+              )}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -227,7 +275,7 @@ export function SiteHeader() {
     <>
       {/* The thin strip over the bar, as Apple-style sites carry: news on the
         left, GitHub and the theme on the right. It scrolls away. */}
-      <div className="relative z-50 border-b border-border bg-[var(--band)]">
+      <div className="relative z-50">
         <div
           className={cn(FRAME, GUTTER, "flex h-9 items-center justify-between gap-4 text-[12.5px]")}
         >
@@ -235,7 +283,6 @@ export function SiteHeader() {
             to="/changelog"
             className="group flex min-w-0 items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
           >
-            <span className="size-1.5 shrink-0 rounded-full bg-[var(--amber)]" aria-hidden="true" />
             <span className="truncate">See what's new in Stroke</span>
             <ArrowUpRightIcon className="size-3 shrink-0 opacity-60 transition-transform duration-150 group-hover:translate-x-px group-hover:-translate-y-px" />
           </Link>
@@ -244,16 +291,12 @@ export function SiteHeader() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={
-                stars && stars >= 1000 ? `Stroke on GitHub, ${stars} stars` : "Stroke on GitHub"
-              }
-              className="hidden items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+              className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
             >
-              <SiGithub className="size-3.5" />
-              GitHub
+              <StarIcon className="size-3.5" />
+              Star on GitHub
               {stars && stars >= 1000 ? (
                 <span className="flex items-center gap-1 font-medium text-foreground tabular-nums">
-                  <StarIcon className="size-3 fill-[var(--amber)] text-[var(--amber)]" />
                   {formatStars(stars)}
                 </span>
               ) : null}
@@ -264,10 +307,10 @@ export function SiteHeader() {
       </div>
       <header
         className={cn(
-          "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-200",
-          scrolled || menu || mobile
-            ? "border-border bg-background/80 backdrop-blur-xl backdrop-saturate-150"
-            : "border-transparent bg-background",
+          "sticky top-0 z-40",
+          scrolled && !menu && !mobile
+            ? "bg-background/80 backdrop-blur-xl backdrop-saturate-150"
+            : "bg-background",
         )}
         onMouseLeave={scheduleClose}
       >
@@ -345,28 +388,24 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Mega menu: one panel under the bar, its content swapped per menu.
-          Mounted only while open, so nothing invisible sits over the page,
-          one width for every menu so switching never jumps, and no backdrop
-          blur: the panel is opaque, and blurring the page under it made each
-          switch repaint the whole viewport. */}
+        {/* Mounted only while open, so nothing invisible sits over the page.
+          The page behind steps back under a plain veil, not a blur, which
+          would repaint the whole window on every switch. */}
         {menu && (
           <div
             id={panelId}
             onMouseEnter={() => closeTimer.current && clearTimeout(closeTimer.current)}
-            className="absolute inset-x-0 top-full hidden pt-2 md:block"
+            className="absolute inset-x-0 top-full hidden bg-background md:block"
           >
-            <div className={cn(FRAME, "flex justify-end px-4 lg:px-10")}>
-              <div className="w-full max-w-[34rem] animate-in rounded-2xl bg-popover shadow-[var(--shadow-float)] duration-200 fade-in-0 slide-in-from-top-1">
-                <ul className="grid grid-cols-2 gap-x-1 gap-y-0.5 p-2">
-                  {MENUS.find((m) => m.id === menu)!.items.map((item) => (
-                    <li key={item.label}>
-                      <MenuItem item={item} onPick={() => setMenu(null)} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            <MenuSheet
+              key={menu}
+              items={MENUS.find((m) => m.id === menu)!.items}
+              onPick={() => setMenu(null)}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-full h-screen bg-background/80"
+            />
           </div>
         )}
 
@@ -374,17 +413,22 @@ export function SiteHeader() {
           <nav
             id="mobile-nav"
             aria-label="Main"
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background px-6 pt-4 pb-8 md:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto bg-background px-6 pt-4 pb-8 md:hidden"
           >
             {MENUS.map((group) => (
-              <div key={group.id} className="-mx-3 mb-6">
-                <p className="mb-2 px-3 text-[13px] text-faint">{group.label}</p>
+              <div key={group.id} className="mb-9">
+                <p className="mb-2 text-[14px] text-faint">{group.label}</p>
                 {group.items.map((item) => (
-                  <MenuItem key={item.label} item={item} onPick={() => setMobile(false)} />
+                  <MenuItem
+                    key={item.label}
+                    item={item}
+                    onPick={() => setMobile(false)}
+                    className="py-1.5 text-[1.5rem] leading-[1.2]"
+                  />
                 ))}
               </div>
             ))}
-            <div className="flex flex-col gap-2 border-t border-border pt-6">
+            <div className="flex flex-col gap-2">
               <Link to="/pricing" className={siteButton({ variant: "secondary" })}>
                 Pricing
               </Link>
@@ -472,11 +516,20 @@ export function SiteFooter() {
             <DownloadIcon className="size-[18px]" strokeWidth={2.2} />
             Download Stroke
           </Link>
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={siteButton({ variant: "secondary", size: "lg" })}
+          >
+            <StarIcon className="size-4" />
+            Star on GitHub
+          </a>
           <SponsorButton variant="secondary" label="Sponsor" />
         </div>
       </div>
 
-      <div className="border-t border-border bg-[var(--band)]">
+      <div>
         <div
           className={cn(
             FRAME,
@@ -498,29 +551,17 @@ export function SiteFooter() {
               A native database client for every database you run. Made by one developer, in the
               open.
             </p>
-            <div className="mt-4 flex items-center gap-2">
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Stroke on GitHub"
-                className="flex size-8 items-center justify-center rounded-full bg-background text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <SiGithub className="size-3.5" />
-              </a>
-              <a
-                href="mailto:support@stroke.click"
-                aria-label="Email support"
-                className="flex h-8 items-center rounded-full bg-background px-3 text-[12.5px] text-muted-foreground transition-colors hover:text-foreground"
-              >
-                support@stroke.click
-              </a>
-            </div>
+            <a
+              href="mailto:support@stroke.click"
+              className={cn(FOOTER_LINK, "mt-3 inline-block text-[13px]")}
+            >
+              support@stroke.click
+            </a>
           </div>
           {FOOTER.map((col) => (
             <div key={col.title}>
-              <p className="text-[12px] font-semibold text-foreground">{col.title}</p>
-              <ul className="mt-3 space-y-2 text-[12.5px]">
+              <p className="text-[13px] font-medium text-foreground">{col.title}</p>
+              <ul className="mt-3 space-y-2 text-[13px]">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {l.href ? (
@@ -547,11 +588,11 @@ export function SiteFooter() {
           className={cn(
             FRAME,
             GUTTER,
-            "flex flex-wrap items-center justify-between gap-4 border-t border-border py-5 text-[12px] text-faint",
+            "flex flex-wrap items-center justify-between gap-4 py-6 text-[12.5px] text-faint",
           )}
         >
           <span>© {new Date().getFullYear()} Stroke. Your credentials stay on your computer.</span>
-          <ThemeSwitch className="inline-flex bg-background" />
+          <ThemeSwitch />
         </div>
       </div>
     </footer>
