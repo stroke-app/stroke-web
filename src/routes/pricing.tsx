@@ -28,7 +28,7 @@ export const Route = createFileRoute("/pricing")({
 function PricingPage() {
   return (
     <PageShell>
-      <Pricing as="h1" />
+      <Pricing />
       <Faq />
     </PageShell>
   );

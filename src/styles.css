@@ -294,23 +294,6 @@ html.dark body:has(.site) {
   color: var(--foreground);
 }
 
-/* A soft color wash in a card's top corner, from its `--tint`. Light and dark
-   both: the tint is mixed into whatever the card's own gray is. */
-.site .tinted {
-  background-image: radial-gradient(
-    120% 90% at 100% 0%,
-    color-mix(in oklab, var(--tint, var(--amber)) 16%, transparent),
-    transparent 62%
-  );
-}
-html.dark .site .tinted {
-  background-image: radial-gradient(
-    120% 90% at 100% 0%,
-    color-mix(in oklab, var(--tint, var(--amber)) 22%, transparent),
-    transparent 62%
-  );
-}
-
 /* Wires in the providers art: dashes run toward the databases. */
 @keyframes wire {
   to {
