@@ -28,7 +28,8 @@ export const SITE = "site min-h-screen bg-background text-foreground";
 /**
  * Buttons are pills, weight 500. Primary is ink on paper, reversed in dark
  * (the one action per view); secondary is a neutral gray; ghost is text that
- * fills on hover.
+ * fills on hover. The fills, the light on them and the icon motion are
+ * `.site-btn` in styles.css.
  */
 export function siteButton({
   variant = "primary",
@@ -38,13 +39,13 @@ export function siteButton({
   size?: "sm" | "md" | "lg";
 } = {}) {
   return cn(
-    "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,color,box-shadow,scale] duration-200 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
+    "site-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium tracking-[-0.012em] whitespace-nowrap outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
     size === "sm" && "h-8 px-3.5 text-[13px]",
     size === "md" && "h-10 px-4.5 text-[14.5px]",
     size === "lg" && "h-12 px-6 text-[16px]",
-    variant === "primary" && "bg-primary text-primary-foreground hover:bg-primary/85",
-    variant === "dark" && "bg-primary text-primary-foreground hover:bg-primary/85",
-    variant === "secondary" && "bg-secondary text-foreground hover:bg-accent",
+    variant === "primary" && "site-btn-primary",
+    variant === "dark" && "site-btn-primary",
+    variant === "secondary" && "site-btn-secondary",
     variant === "ghost" && "text-muted-foreground hover:bg-ink/[0.05] hover:text-foreground",
   );
 }

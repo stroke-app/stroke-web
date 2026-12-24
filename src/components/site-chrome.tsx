@@ -513,7 +513,7 @@ export function SiteFooter() {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link to="/download" className={siteButton({ size: "lg" })}>
-            <DownloadIcon className="size-[18px]" strokeWidth={2.2} />
+            <DownloadIcon className="-ml-0.5 size-[18px]" strokeWidth={2} />
             Download Stroke
           </Link>
           <a
@@ -522,7 +522,7 @@ export function SiteFooter() {
             rel="noopener noreferrer"
             className={siteButton({ variant: "secondary", size: "lg" })}
           >
-            <StarIcon className="size-4" />
+            <StarIcon className="-ml-0.5 size-[18px]" strokeWidth={2} />
             Star on GitHub
           </a>
           <SponsorButton variant="secondary" label="Sponsor" />
