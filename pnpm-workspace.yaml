@@ -4,3 +4,7 @@ allowBuilds:
   msw: false
   sharp: false
   workerd: true
+patchedDependencies:
+  "@tanstack/react-router@1.170.11": patches/@tanstack__react-router@1.170.11.patch
+  "@tanstack/router-core@1.171.9": patches/@tanstack__router-core@1.171.9.patch
+  "@tanstack/start-server-core@1.169.9": patches/@tanstack__start-server-core@1.169.9.patch
