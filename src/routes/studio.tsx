@@ -1,13 +1,20 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { AppWindowIcon, GlobeIcon, LockIcon } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
 
-import { SmartDownloadButton } from "#/components/download-button";
-import { CommandCard } from "#/components/download-targets";
-import { PageHeader, PageShell, WRAP } from "#/components/page";
+import {
+  GUTTER,
+  Lead,
+  LINK,
+  PageHeader,
+  PageShell,
+  Section,
+  SectionIntro,
+  siteButton,
+} from "#/components/page";
+import { Code } from "#/components/sdk/code";
+import { LiveStudio } from "#/components/sdk/live-studio";
 import { seo } from "#/lib/seo";
 import { forgetSession, takeSession, type Session } from "#/lib/studio-bridge";
-import { cn } from "#/lib/utils";
 
 // Most visits are to read the page below; the studio itself loads with a session.
 const Studio = lazy(() =>
@@ -19,7 +26,7 @@ export const Route = createFileRoute("/studio")({
     seo({
       title: "Studio · Open your project's database with npx strokedb",
       description:
-        "Run npx strokedb in your project. Your database opens in the Stroke app if you have it, or right here in the browser: tables, rows and a SQL console for PostgreSQL, MySQL and SQLite.",
+        "Run npx strokedb in your project. Your database opens in the Stroke app if you have it, or right here in the browser: rows, edits, SQL and a diagram for PostgreSQL, MySQL and SQLite.",
       path: "/studio",
       breadcrumbs: [{ name: "Studio", path: "/studio" }],
     }),
@@ -48,22 +55,16 @@ function StudioPage() {
   return <StudioLanding />;
 }
 
-const STEPS = [
-  {
-    icon: AppWindowIcon,
-    title: "Stroke installed? It opens there",
-    body: "The app opens a New Connection form filled in from your project. Check it and press Connect.",
-  },
-  {
-    icon: GlobeIcon,
-    title: "No app? It opens here",
-    body: "You get tables, rows, sorting and a SQL console in the browser, for PostgreSQL, MySQL and SQLite. Shared from the Stroke app, it opens any SQL database the app does, from SQL Server and Oracle to Snowflake and BigQuery.",
-  },
-  {
-    icon: LockIcon,
-    title: "Your database stays on your machine",
-    body: "This page talks to a bridge in your terminal on 127.0.0.1. Only the tab it opens can use it, and Ctrl+C ends it. Queries never go through stroke.click.",
-  },
+const RUN = [
+  { name: "In your project", code: "npx strokedb" },
+  { name: "Name a database", code: "npx strokedb postgres://user:pass@localhost:5432/app" },
+  { name: "Open a file", code: "npx strokedb ./dev.db" },
+  { name: "Share a link", code: "npx strokedb --share" },
+];
+
+const AGENT = [
+  { name: "Claude Code", code: "claude mcp add strokedb -- npx -y strokedb mcp" },
+  { name: "Codex", code: "codex mcp add strokedb -- npx -y strokedb mcp" },
 ];
 
 function StudioLanding() {
@@ -72,66 +73,85 @@ function StudioLanding() {
       <PageHeader
         eyebrow="Studio"
         title="Your project's database, one command away"
-        description={
+        description="Run npx strokedb in your project. It finds the database, and the studio opens in your browser: rows, edits, SQL and a diagram."
+        actions={
           <>
-            Run <code className="font-mono text-[0.9em] text-foreground">npx strokedb</code> in your
-            project. It finds the connection in{" "}
-            <code className="font-mono text-[0.9em]">DATABASE_URL</code>, your{" "}
-            <code className="font-mono text-[0.9em]">.env</code> files, or a SQLite file in the
-            folder.
+            <a href="#run" className={siteButton({ size: "lg" })}>
+              Open your database
+            </a>
+            <Link to="/sdk" className={siteButton({ size: "lg", variant: "secondary" })}>
+              Put it in your app
+            </Link>
           </>
         }
-      >
-        <div className="mt-9 grid max-w-2xl gap-3">
-          <CommandCard label="In your project" command="npx strokedb" />
-          <CommandCard
-            label="Or name the database"
-            command="npx strokedb postgres://user:pass@localhost:5432/app"
-          />
-        </div>
-      </PageHeader>
+        note="PostgreSQL, MySQL, MariaDB and SQLite. Free and open source."
+      />
+      <div className={GUTTER}>
+        <LiveStudio />
+      </div>
 
-      <section className={cn(WRAP, "grid gap-4 pb-16 md:grid-cols-3")}>
-        {STEPS.map(({ icon: Icon, title, body }) => (
-          <div key={title} className="rounded-xl border border-border bg-card p-5">
-            <Icon className="size-4 text-muted-foreground" />
-            <h2 className="mt-4 text-[15px] font-[510]">{title}</h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{body}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className={cn(WRAP, "pb-16")}>
-        <div className="rounded-xl border border-border bg-card p-6">
-          <h2 className="text-[17px] font-[510]">Let your AI agent show you the data</h2>
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-pretty text-muted-foreground">
-            Claude Code, Codex or any MCP client can read the database and open a table for you,
-            even from a cloud box. Ask it to show you the users table: you get a link that opens it
-            here or in the Stroke app, and later asks switch the open studio to the next table.
-            Read-only, end-to-end encrypted.
+      <Section id="run">
+        <SectionIntro title="One command." sub="Nothing to set up.">
+          <p>
+            It reads the address from <code>DATABASE_URL</code>, your <code>.env</code> files, or a
+            SQLite file in the folder. If the Stroke app is installed, it opens there.
           </p>
-          <div className="mt-5 grid max-w-2xl gap-3">
-            <CommandCard
-              label="Add it to Claude Code"
-              command="claude mcp add strokedb -- npx -y strokedb mcp"
-            />
+        </SectionIntro>
+        <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <Code label="Command" files={RUN} />
+          <div className="space-y-5 text-[16px] leading-[1.55]">
+            <Lead lead="It stays on your computer.">
+              The page talks to the command in your terminal, on 127.0.0.1. Only the tab it opens
+              can use it, and Ctrl+C ends it. Queries never go through stroke.click.
+            </Lead>
+            <Lead lead="Share it when you want.">
+              A shared link opens the studio on any device, end-to-end encrypted. It is read-only
+              unless you add <code className="font-mono text-[0.9em]">--write</code>, and it stops
+              when the command does.
+            </Lead>
+            <Lead lead="Use Chrome, Edge or Firefox.">
+              Safari doesn't let a secure page talk to a program on your own computer.
+            </Lead>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className={cn(WRAP, "pb-24")}>
-        <div className="flex flex-col items-start gap-5 rounded-xl border border-border bg-card p-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-[17px] font-[510]">Want more than browsing?</h2>
-            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted-foreground">
-              The desktop app works with 20+ databases and adds editing, ER diagrams, AI chat and
-              the MCP server. With it installed, <code className="font-mono">npx strokedb</code>{" "}
-              opens there.
-            </p>
-          </div>
-          <SmartDownloadButton />
+      <Section inner="pt-0 md:pt-0">
+        <SectionIntro title="Let your agent show you the data.">
+          <p>
+            Ask it to show you the users table and you get a link that opens it here. It can read
+            the database and can't change it.
+          </p>
+        </SectionIntro>
+        <div className="mt-10 max-w-[44rem]">
+          <Code label="Agent" files={AGENT} />
         </div>
-      </section>
+      </Section>
+
+      <Section inner="pt-0 md:pt-0">
+        <SectionIntro
+          title="One studio in three places."
+          sub="The database behind it decides what it can do."
+        />
+        <div className="mt-10 grid gap-x-10 gap-y-7 text-[16px] leading-[1.55] md:grid-cols-3">
+          <Lead lead="In the browser.">
+            Run <code className="font-mono text-[0.9em]">npx strokedb</code> for the project in
+            front of you.
+          </Lead>
+          <Lead lead="In your app.">
+            <Link to="/sdk" className={LINK}>
+              The SDK
+            </Link>{" "}
+            puts it on a route of your backend, behind your own sign-in.
+          </Lead>
+          <Lead lead="Shared from the desktop app.">
+            <Link to="/download" className={LINK}>
+              The app
+            </Link>{" "}
+            can share any SQL database it has open, from SQL Server to Snowflake.
+          </Lead>
+        </div>
+      </Section>
     </PageShell>
   );
 }
