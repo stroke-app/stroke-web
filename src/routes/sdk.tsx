@@ -11,7 +11,7 @@ import {
 } from "#/components/page";
 import { Code } from "#/components/sdk/code";
 import { LiveStudio } from "#/components/sdk/live-studio";
-import { seo } from "#/lib/seo";
+import { ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 const REPO = "https://github.com/stroke-app/stroke/tree/nightly/sdk";
@@ -19,11 +19,27 @@ const REPO = "https://github.com/stroke-app/stroke/tree/nightly/sdk";
 export const Route = createFileRoute("/sdk")({
   head: () =>
     seo({
-      title: "Studio SDK · A database studio on a route of your own backend",
+      title: "Embed a database studio in your app: the Studio SDK · Stroke",
       description:
         "stroke-studio adds a database studio to Next.js, Hono, Express, Fastify, SvelteKit, Nuxt, Astro, Bun, Deno or Cloudflare Workers: rows, edits, SQL and a diagram, behind your own sign-in. No dependencies.",
       path: "/sdk",
       breadcrumbs: [{ name: "Studio SDK", path: "/sdk" }],
+      schema: [
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": `${SITE_URL}/sdk#code`,
+          name: "stroke-studio",
+          description:
+            "An npm package that puts a database studio, a reference and an MCP server on a route of your own backend.",
+          url: `${SITE_URL}/sdk`,
+          codeRepository: REPO,
+          programmingLanguage: "TypeScript",
+          runtimePlatform: ["Node.js", "Bun", "Deno", "Cloudflare Workers"],
+          license: "https://www.apache.org/licenses/LICENSE-2.0",
+          author: { "@id": `${SITE_URL}/#organization` },
+        },
+        ORGANIZATION,
+      ],
     }),
   component: SdkPage,
 });

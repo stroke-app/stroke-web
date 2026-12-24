@@ -2,6 +2,7 @@
 title: A local Postgres, MySQL or MongoDB in one click
 description: Skip the install guides. Start a database in Docker from Stroke's command palette and land in it, connected.
 date: 2026-11-14
+topic: How-to
 tags: Docker, PostgreSQL, Guides
 ---
 

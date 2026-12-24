@@ -17,9 +17,9 @@ import { cn } from "#/lib/utils";
 export const Route = createFileRoute("/compare/")({
   head: () =>
     seo({
-      title: "Compare database clients · Stroke vs TablePlus, DBeaver, DataGrip, Beekeeper Studio",
+      title: "Database clients compared: TablePlus, DBeaver, DataGrip, pgAdmin and Stroke",
       description:
-        "How Stroke compares with TablePlus, DBeaver, DataGrip, Beekeeper Studio, Prisma Studio and Drizzle Studio: what each is built on, where it runs and what it costs.",
+        "Fourteen database clients side by side: what each is built on, where it runs, what it costs and what it needs. TablePlus, DBeaver, DataGrip, Beekeeper Studio, DbGate, pgAdmin, Postico and more.",
       path: "/compare",
       breadcrumbs: [{ name: "Compare", path: "/compare" }],
     }),
@@ -36,7 +36,7 @@ const ROWS: { label: string; key: "runtime" | "platforms" | "pricing" | "needs" 
 export function CompareNote() {
   return (
     <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-      From each vendor's own site as of November 2026; products change, so check theirs before
+      From each vendor's own site as of December 2026; products change, so check theirs before
       deciding. Something wrong?{" "}
       <a
         href={`mailto:${SUPPORT_EMAIL}?subject=Comparison%20correction`}

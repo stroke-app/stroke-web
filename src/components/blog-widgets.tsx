@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, CopyIcon } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 
 import { COMPETITORS, STROKE_FACTS } from "#/lib/competitors";
@@ -37,21 +37,19 @@ export function BlogWidget({ name }: { name: string }) {
   }
 }
 
-const FRAME =
-  "my-8 rounded-xl bg-ink/[0.02] p-5 shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)] md:p-6";
-
 // ── Client picker ────────────────────────────────────────────────────────────
 
 type Os = "macOS" | "Windows" | "Linux";
-type Pay = "free" | "once" | "any";
-type Runtime = "native" | "any";
+type Price = "free" | "any";
+type Opens = "any" | "PostgreSQL" | "MySQL" | "MongoDB" | "Redis";
 
 interface Row {
   name: string;
-  href?: { to: "/compare/$slug"; slug: string } | { to: "/download" };
+  slug?: string;
   os: Os[];
-  pays: Pay[];
-  native: boolean;
+  free: boolean;
+  /** Where a client opens only some databases. Unset: a general one. */
+  opens?: string;
   needsProject: boolean;
   note: string;
 }
@@ -60,32 +58,47 @@ interface Row {
 const ROWS: Row[] = [
   {
     name: "Stroke",
-    href: { to: "/download" },
     os: ["macOS", "Windows", "Linux"],
-    pays: ["once"],
-    native: true,
+    free: true,
     needsProject: false,
     note: STROKE_FACTS.pricing,
   },
   ...COMPETITORS.map(
     (c): Row => ({
       name: c.name,
-      href: { to: "/compare/$slug", slug: c.slug },
+      slug: c.slug,
       os: (["macOS", "Windows", "Linux"] as Os[]).filter(
         (o) => c.platforms.includes(o) || c.platforms.startsWith("Anywhere"),
       ),
-      pays: [
-        ...(/free/i.test(c.pricing) ? (["free"] as Pay[]) : []),
-        ...(/one-time|once/i.test(c.pricing) ? (["once"] as Pay[]) : []),
-      ],
-      native: /^Native/.test(c.runtime),
-      needsProject: /project|config/i.test(c.needs),
+      free: /^free|edition free/i.test(c.pricing),
+      opens: c.opens,
+      needsProject: /project/i.test(c.needs),
       note: c.pricing,
     }),
   ),
 ];
 
-function Choice<T extends string>({
+/** General clients that also open these, from each vendor's list. "paid": not in the free edition. */
+const NOSQL: Record<string, { MongoDB: "yes" | "paid"; Redis: "yes" | "paid" }> = {
+  tableplus: { MongoDB: "yes", Redis: "yes" },
+  datagrip: { MongoDB: "yes", Redis: "yes" },
+  dbgate: { MongoDB: "yes", Redis: "yes" },
+  dbeaver: { MongoDB: "paid", Redis: "paid" },
+  "beekeeper-studio": { MongoDB: "paid", Redis: "yes" },
+};
+
+/** Whether a client opens a database at the price asked for. */
+function opens(row: Row, db: Opens, price: Price) {
+  if (db === "any" || row.name === "Stroke") return true;
+  if (db === "MongoDB" || db === "Redis") {
+    const has = row.slug ? NOSQL[row.slug]?.[db] : undefined;
+    return has ? has === "yes" || price === "any" : row.opens === db;
+  }
+  return !row.opens || row.slug === "dbgate" || row.opens.includes(db);
+}
+
+/** A choice inside a sentence: a native select drawn as an underlined word. */
+function Pick<T extends string>({
   label,
   value,
   options,
@@ -93,124 +106,97 @@ function Choice<T extends string>({
 }: {
   label: string;
   value: T;
-  options: { id: T; label: string }[];
+  options: [T, string][];
   onChange: (v: T) => void;
 }) {
   return (
-    <fieldset className="flex flex-col gap-2">
-      <legend className="text-[13px] font-medium text-foreground">{label}</legend>
-      <div className="flex flex-wrap gap-1.5">
-        {options.map((o) => (
-          <button
-            key={o.id}
-            type="button"
-            aria-pressed={value === o.id}
-            onClick={() => onChange(o.id)}
-            className={cn(
-              "h-8 rounded-full px-3 text-[13px] transition-[background-color,color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97]",
-              value === o.id
-                ? "bg-ink/[0.12] text-foreground"
-                : "bg-ink/[0.03] text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {o.label}
-          </button>
+    <span className="relative inline-flex items-baseline">
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value as T)}
+        className="field-sizing-content cursor-pointer appearance-none bg-transparent pr-5 text-foreground underline decoration-ink/30 decoration-1 underline-offset-[6px] transition-colors duration-150 outline-none hover:decoration-ink focus-visible:decoration-ink focus-visible:decoration-2 [&>option]:bg-background [&>option]:text-base"
+      >
+        {options.map(([id, text]) => (
+          <option key={id} value={id}>
+            {text}
+          </option>
         ))}
-      </div>
-    </fieldset>
+      </select>
+      <ChevronDownIcon
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 bottom-[0.3em] size-4 text-faint"
+      />
+    </span>
   );
 }
 
 export function ClientPicker() {
   const [os, setOs] = useState<Os>("macOS");
-  const [pay, setPay] = useState<Pay>("any");
-  const [runtime, setRuntime] = useState<Runtime>("any");
-  const [standalone, setStandalone] = useState<"yes" | "no">("yes");
-
+  const [db, setDb] = useState<Opens>("any");
+  const [price, setPrice] = useState<Price>("any");
   const fits = ROWS.filter(
     (r) =>
-      r.os.includes(os) &&
-      (pay === "any" || r.pays.includes(pay)) &&
-      (runtime === "any" || r.native) &&
-      (standalone === "no" || !r.needsProject),
+      r.os.includes(os) && opens(r, db, price) && (price === "any" || r.free) && !r.needsProject,
   );
 
   return (
-    <div className={FRAME} role="group" aria-label="Find a database client">
-      <p className="text-[15px] font-medium text-foreground">Find a client for how you work</p>
-      <div className="mt-5 grid gap-5 sm:grid-cols-2">
-        <Choice
+    <div className="my-12" role="group" aria-label="Find a database client">
+      <p className="text-[1.5rem] leading-[1.6] font-medium tracking-[-0.025em] text-muted-foreground md:text-[1.75rem]">
+        I&rsquo;m on{" "}
+        <Pick
           label="Your computer"
           value={os}
           onChange={setOs}
           options={[
-            { id: "macOS", label: "Mac" },
-            { id: "Windows", label: "Windows" },
-            { id: "Linux", label: "Linux" },
+            ["macOS", "a Mac"],
+            ["Windows", "Windows"],
+            ["Linux", "Linux"],
           ]}
-        />
-        <Choice
-          label="How you want to pay"
-          value={pay}
-          onChange={setPay}
+        />{" "}
+        and I work with{" "}
+        <Pick
+          label="Your database"
+          value={db}
+          onChange={setDb}
           options={[
-            { id: "any", label: "Either" },
-            { id: "free", label: "Free" },
-            { id: "once", label: "Once, no subscription" },
+            ["any", "any database"],
+            ["PostgreSQL", "PostgreSQL"],
+            ["MySQL", "MySQL"],
+            ["MongoDB", "MongoDB"],
+            ["Redis", "Redis"],
           ]}
         />
-        <Choice
-          label="App runtime"
-          value={runtime}
-          onChange={setRuntime}
+        . I&rsquo;ll take{" "}
+        <Pick
+          label="Price"
+          value={price}
+          onChange={setPrice}
           options={[
-            { id: "any", label: "Any" },
-            { id: "native", label: "Native only" },
+            ["any", "free or paid"],
+            ["free", "free only"],
           ]}
         />
-        <Choice
-          label="Works without a project"
-          value={standalone}
-          onChange={setStandalone}
-          options={[
-            { id: "yes", label: "Yes" },
-            { id: "no", label: "Doesn't matter" },
-          ]}
-        />
-      </div>
-      <ul className="mt-6 flex flex-col border-t border-ink/[0.06]" aria-live="polite">
-        {fits.length === 0 && (
-          <li className="py-3 text-[14px] text-muted-foreground">
-            Nothing matches all four. Loosen one.
-          </li>
-        )}
+        .
+      </p>
+      <ul className="mt-8 space-y-4" aria-live="polite">
         {fits.map((r) => (
-          <li
-            key={r.name}
-            className="flex flex-col gap-0.5 border-b border-ink/[0.06] py-3 sm:flex-row sm:items-baseline sm:gap-4"
-          >
-            <span className="w-40 shrink-0 text-[14px] font-medium text-foreground">
-              {r.href?.to === "/compare/$slug" ? (
-                <Link
-                  to="/compare/$slug"
-                  params={{ slug: r.href.slug }}
-                  className="underline-offset-4 hover:underline"
-                >
-                  {r.name}
-                </Link>
-              ) : (
-                <Link to="/download" className="underline-offset-4 hover:underline">
-                  {r.name}
-                </Link>
-              )}
+          <li key={r.name} className="grid gap-x-8 sm:grid-cols-[11rem_minmax(0,1fr)]">
+            <Link
+              {...(r.slug
+                ? { to: "/compare/$slug" as const, params: { slug: r.slug } }
+                : { to: "/download" as const })}
+              className="text-[17px] font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              {r.name}
+            </Link>
+            <span className="text-[16px] text-muted-foreground">
+              {r.note}
+              {r.opens && r.opens.length < 20 && `. Opens ${r.opens}.`}
             </span>
-            <span className="text-[13px] text-muted-foreground">{r.note}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[12px] text-faint">
-        From each vendor's published platforms and pricing. Corrections welcome on GitHub.
-      </p>
     </div>
   );
 }
@@ -220,12 +206,12 @@ export function ClientPicker() {
 export function CompareTable() {
   const rows = [{ name: "Stroke", ...STROKE_FACTS }, ...COMPETITORS];
   return (
-    <div className="my-8 overflow-x-auto rounded-xl shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)]">
-      <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
+    <div className="my-10 overflow-x-auto">
+      <table className="w-full min-w-[640px] border-collapse text-left text-[15px] leading-[1.5]">
         <thead>
-          <tr className="text-faint">
-            {["Client", "Built on", "Runs on", "Pricing", "Needs"].map((h) => (
-              <th key={h} scope="col" className="border-b border-ink/[0.06] px-4 py-3 font-medium">
+          <tr className="text-[14px] text-faint">
+            {["Client", "Built on", "Runs on", "Price"].map((h) => (
+              <th key={h} scope="col" className="pr-6 pb-3 font-normal last:pr-0">
                 {h}
               </th>
             ))}
@@ -233,25 +219,13 @@ export function CompareTable() {
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.name} className={cn(r.name === "Stroke" && "bg-ink/[0.03]")}>
-              <th
-                scope="row"
-                className="border-b border-ink/[0.06] px-4 py-3 font-medium text-foreground"
-              >
+            <tr key={r.name} className="border-t border-border align-top text-muted-foreground">
+              <th scope="row" className="py-3 pr-6 font-medium text-foreground">
                 {r.name}
               </th>
-              <td className="border-b border-ink/[0.06] px-4 py-3 text-muted-foreground">
-                {r.runtime}
-              </td>
-              <td className="border-b border-ink/[0.06] px-4 py-3 text-muted-foreground">
-                {r.platforms}
-              </td>
-              <td className="border-b border-ink/[0.06] px-4 py-3 text-muted-foreground">
-                {r.pricing}
-              </td>
-              <td className="border-b border-ink/[0.06] px-4 py-3 text-muted-foreground">
-                {r.needs}
-              </td>
+              <td className="py-3 pr-6">{r.runtime}</td>
+              <td className="py-3 pr-6">{r.platforms}</td>
+              <td className="py-3">{r.pricing}</td>
             </tr>
           ))}
         </tbody>
@@ -264,15 +238,15 @@ export function CompareTable() {
 
 export function EngineGrid() {
   return (
-    <ul className="my-8 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+    <ul className="my-10 grid grid-cols-2 gap-x-6 gap-y-3.5 sm:grid-cols-3">
       {SHIPPED_ENGINES.map((e) => (
         <li key={e.slug}>
           <Link
             to="/databases/$engine"
             params={{ engine: e.slug }}
-            className="flex h-10 items-center gap-2.5 rounded-lg bg-ink/[0.02] px-3 text-[13px] text-muted-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_6%,transparent)] transition-[background-color,color,scale] duration-150 ease-out hover:bg-ink/[0.05] hover:text-foreground active:scale-[0.97]"
+            className="flex items-center gap-2.5 text-[16px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
           >
-            <e.Icon className="size-4 shrink-0" color={e.color} />
+            <e.Icon className="size-[18px] shrink-0" color={e.color} />
             {e.name}
           </Link>
         </li>
@@ -328,12 +302,8 @@ export function McpConfig() {
   }, [copied]);
   const c = MCP_CLIENTS[active];
   return (
-    <div className="my-8 overflow-hidden rounded-xl shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_8%,transparent)]">
-      <div
-        className="flex items-center gap-1 border-b border-ink/[0.06] px-2 py-1.5"
-        role="tablist"
-        aria-label="MCP client"
-      >
+    <div className="my-10">
+      <div className="-ml-3 flex items-center gap-0.5 pb-3" role="tablist" aria-label="MCP client">
         {MCP_CLIENTS.map((m, i) => (
           <button
             key={m.id}
@@ -342,7 +312,7 @@ export function McpConfig() {
             aria-selected={i === active}
             onClick={() => setActive(i)}
             className={cn(
-              "h-7 rounded-md px-2.5 text-[13px] transition-[background-color,color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97]",
+              "h-8 rounded-full px-2.5 text-[14px] whitespace-nowrap transition-[background-color,color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] sm:px-3",
               i === active
                 ? "bg-ink/[0.08] text-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -361,10 +331,10 @@ export function McpConfig() {
           {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
         </button>
       </div>
-      <pre className="overflow-x-auto bg-ink/[0.03] p-4 font-mono text-[12.5px] leading-5 text-soft">
+      <pre className="overflow-x-auto rounded-xl bg-card px-5 py-4 font-mono text-[13.5px] leading-[1.7] text-foreground">
         <code>{c.text}</code>
       </pre>
-      <p className="border-t border-ink/[0.06] px-4 py-2.5 text-[12px] text-faint">
+      <p className="mt-3 text-[14px] text-faint">
         Stroke's MCP panel shows these with your token filled in, and has one-click install for
         Cursor and VS Code.
       </p>

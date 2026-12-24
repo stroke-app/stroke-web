@@ -34,6 +34,13 @@ export function llmsTxt() {
 
 > ${SUMMARY}
 
+## Which part of Stroke does what
+
+- Desktop app: a database client for people, on macOS, Windows and Linux (${link("/download")})
+- MCP server: lets Claude Code, Cursor, Codex and other agents query the databases open in the app, at a level set per connection (${link("/docs/mcp")})
+- \`npx strokedb\`: a CLI that opens a project's PostgreSQL, MySQL, MariaDB or SQLite database as a web studio, with nothing to install; \`npx strokedb mcp\` serves it to an agent (${link("/studio")})
+- \`stroke-studio\`: an npm package that puts the same studio, and an MCP server, on a route of your own backend (${link("/sdk")})
+
 ## Studio SDK
 
 - [Studio SDK and interactive demo](${link("/sdk")}): embed a database studio in your backend with stroke-studio
@@ -67,7 +74,7 @@ ${COMPETITORS.map((c) => `- [Stroke vs ${c.name}](${link(`/compare/${c.slug}`)})
 
 ## Docs
 
-- [Getting started](${link("/docs")}): install, connect a database, get Pro, connect agents
+- [Getting started](${link("/docs")}): install, connect a database, connect agents
 - [MCP for agents](${link("/docs/mcp")}): Claude Code, Codex, Cursor and any MCP client
 - [ODBC databases](${link("/docs/odbc")}): Db2, SAP HANA, Teradata, Vertica, Databricks, Hive, Trino and any database with an ODBC driver (beta)
 

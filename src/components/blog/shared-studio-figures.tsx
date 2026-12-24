@@ -34,9 +34,7 @@ function node(
 ) {
   g.rect(c[0] - w / 2, c[1] - h / 2, w, h, {
     r: 8,
-    fill: g.rgba(color, lit ? 0.22 : 0.1),
-    stroke: color,
-    width: lit ? 2.5 : 1.5,
+    fill: g.rgba(color, lit ? 0.34 : 0.2),
   });
   g.text(title, [c[0], c[1] - (sub ? 7 : 0)], {
     size: 13,
@@ -126,9 +124,7 @@ const reach: Spec = {
     // your network
     g.rect(routerX - 6, g.h * 0.42, g.w - routerX - 2, g.h * 0.54, {
       r: 10,
-      stroke: "green",
-      dash: [5, 5],
-      width: 1,
+      fill: g.rgba("green", 0.07),
     });
     g.label("your network", [routerX + 14, g.h * 0.47], { color: "green", align: "left" });
     g.line([routerX, g.h * 0.44], [routerX, g.h * 0.94], { stroke: "ink", width: 4 });

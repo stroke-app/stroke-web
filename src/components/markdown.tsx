@@ -30,7 +30,7 @@ export function Markdown({
 // A commit id must mix digits and letters, so ordinary words like "decade"
 // or numbers like "2026091" are left alone.
 const INLINE_RE =
-  /(`[^`]+`)|(\*\*[^*]+\*\*)|!\[([^\]]*)\]\(((?:https?:\/\/|\/)[^\s)]+)\)|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\b((?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40})\b|(?<![\w/&])#(\d+)\b/g;
+  /(`[^`]+`)|(\*\*[^*]+\*\*)|!\[([^\]]*)\]\(((?:https?:\/\/|\/)[^\s)]+)\)|\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)|\b((?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40})\b|(?<![\w/&])#(\d+)\b/g;
 
 // A line that is only an image becomes a full-width figure.
 const BLOCK_IMAGE_RE = /^!\[([^\]]*)\]\(((?:https?:\/\/|\/)[^\s)]+)\)\s*$/;
@@ -52,7 +52,7 @@ function renderInline(text: string, repoUrl?: string): ReactNode[] {
       nodes.push(
         <code
           key={key++}
-          className="rounded-[5px] border border-ink/[0.07] bg-ink/[0.045] px-[0.35em] py-px font-mono text-[0.84em] text-foreground"
+          className="rounded-[5px] bg-ink/[0.07] px-[0.35em] py-px font-mono text-[0.84em] text-foreground"
         >
           {m[1].slice(1, -1)}
         </code>,
@@ -71,12 +71,18 @@ function renderInline(text: string, repoUrl?: string): ReactNode[] {
           alt={m[3] ?? ""}
           loading="lazy"
           decoding="async"
-          className="inline-block max-w-full rounded-md border border-border align-middle"
+          className="inline-block max-w-full rounded-md align-middle"
         />,
       );
     } else if (m[5] && m[6]) {
       nodes.push(
-        <a key={key++} href={m[6]} target="_blank" rel="noopener noreferrer" className={LINK}>
+        <a
+          key={key++}
+          href={m[6]}
+          // A link within the site stays in this tab.
+          {...(m[6].startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+          className={LINK}
+        >
           {m[5]}
         </a>,
       );
@@ -164,7 +170,7 @@ function parseBlocks(text: string, repoUrl?: string): ReactNode[] {
         <pre
           key={key++}
           className={cn(
-            "overflow-x-auto rounded-lg border border-border bg-raised px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-soft shadow-[0_1px_0_0_color-mix(in_srgb,var(--ink)_4%,transparent)_inset]",
+            "overflow-x-auto rounded-xl bg-card px-5 py-4 font-mono text-[13.5px] leading-[1.7] text-foreground",
             gap,
           )}
         >
@@ -191,15 +197,15 @@ function parseBlocks(text: string, repoUrl?: string): ReactNode[] {
         i++;
       }
       push("text", (gap) => (
-        <div key={key++} className={cn("overflow-x-auto rounded-lg border border-border", gap)}>
-          <table className="w-full border-collapse text-left text-[14px]">
+        <div key={key++} className={cn("overflow-x-auto py-3", gap)}>
+          <table className="w-full border-collapse text-left text-[15px] leading-[1.5]">
             <thead>
               <tr>
                 {head.map((h, c) => (
                   <th
                     key={c}
                     scope="col"
-                    className="border-b border-border px-4 py-2.5 text-[13px] font-medium text-faint"
+                    className="pr-6 pb-3 text-[14px] font-normal text-faint last:pr-0"
                   >
                     {renderInline(h, repoUrl)}
                   </th>
@@ -213,9 +219,8 @@ function parseBlocks(text: string, repoUrl?: string): ReactNode[] {
                     <td
                       key={c}
                       className={cn(
-                        "px-4 py-2.5 align-top",
-                        ri < body.length - 1 && "border-b border-border",
-                        c === 0 ? "font-medium whitespace-nowrap text-foreground" : "text-soft",
+                        "border-t border-border py-3 pr-6 align-top last:pr-0",
+                        c === 0 ? "font-medium text-foreground" : "text-muted-foreground",
                       )}
                     >
                       {renderInline(v, repoUrl)}
@@ -244,7 +249,7 @@ function parseBlocks(text: string, repoUrl?: string): ReactNode[] {
     if (heading) {
       const level = heading[1].length;
       if (level <= 3) {
-        const content = renderInline(sentenceCase(heading[2]), repoUrl);
+        const content = renderInline(repoUrl ? sentenceCase(heading[2]) : heading[2], repoUrl);
         push("section", (gap) => (
           <h3
             key={key++}
@@ -281,7 +286,7 @@ function parseBlocks(text: string, repoUrl?: string): ReactNode[] {
           alt={image[1]}
           loading="lazy"
           decoding="async"
-          className={cn("w-full rounded-xl border border-border bg-card", gap)}
+          className={cn("w-full rounded-xl bg-card", gap)}
         />
       ));
       i++;

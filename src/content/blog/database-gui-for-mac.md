@@ -2,6 +2,7 @@
 title: A database GUI for Mac that feels like a Mac app
 description: What to look for in a macOS database client, and how to browse, edit and query Postgres, MySQL, SQLite and MongoDB on a Mac without a Java runtime.
 date: 2026-11-14
+topic: Choosing a client
 tags: macOS, Database client, GUI
 ---
 

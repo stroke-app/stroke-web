@@ -21,7 +21,7 @@ import { cn } from "#/lib/utils";
 export const Route = createFileRoute("/features")({
   head: () =>
     seo({
-      title: "Features · Stroke database client",
+      title: "Database client features: SQL editor, AI chat, MCP, ER diagrams · Stroke",
       description:
         "Every feature in Stroke, the native database client: a data grid for millions of rows, a SQL editor with EXPLAIN plans, ER diagrams, schema timeline, data diff, backup and restore, an AI chat, and a built-in MCP server.",
       path: "/features",

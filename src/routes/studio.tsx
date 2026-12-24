@@ -13,7 +13,7 @@ import {
 } from "#/components/page";
 import { Code } from "#/components/sdk/code";
 import { LiveStudio } from "#/components/sdk/live-studio";
-import { seo } from "#/lib/seo";
+import { ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
 import { forgetSession, takeSession, type Session } from "#/lib/studio-bridge";
 
 // Most visits are to read the page below; the studio itself loads with a session.
@@ -24,11 +24,29 @@ const Studio = lazy(() =>
 export const Route = createFileRoute("/studio")({
   head: () =>
     seo({
-      title: "Studio · Open your project's database with npx strokedb",
+      title: "Web database studio and CLI: npx strokedb · Stroke",
       description:
-        "Run npx strokedb in your project. Your database opens in the Stroke app if you have it, or right here in the browser: rows, edits, SQL and a diagram for PostgreSQL, MySQL and SQLite.",
+        "A database studio in your browser from one command. npx strokedb finds your project's PostgreSQL, MySQL, MariaDB or SQLite database and opens it: rows, edits, SQL and a diagram. Free and open source.",
       path: "/studio",
       breadcrumbs: [{ name: "Studio", path: "/studio" }],
+      schema: [
+        {
+          "@type": "SoftwareApplication",
+          "@id": `${SITE_URL}/studio#app`,
+          name: "strokedb",
+          alternateName: ["Stroke web studio", "strokedb CLI"],
+          description:
+            "A command that opens a project's PostgreSQL, MySQL, MariaDB or SQLite database as a web studio, and an MCP server for AI agents.",
+          url: `${SITE_URL}/studio`,
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "macOS, Windows, Linux",
+          softwareRequirements: "Node.js",
+          installUrl: "https://www.npmjs.com/package/strokedb",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+        ORGANIZATION,
+      ],
     }),
   component: StudioPage,
 });
@@ -135,7 +153,15 @@ function StudioLanding() {
         <div className="mt-10 grid gap-x-10 gap-y-7 text-[16px] leading-[1.55] md:grid-cols-3">
           <Lead lead="In the browser.">
             Run <code className="font-mono text-[0.9em]">npx strokedb</code> for the project in
-            front of you.
+            front of you.{" "}
+            <Link
+              to="/blog/$slug"
+              params={{ slug: "open-a-database-in-the-browser" }}
+              className={LINK}
+            >
+              How it works
+            </Link>
+            .
           </Lead>
           <Lead lead="In your app.">
             <Link to="/sdk" className={LINK}>

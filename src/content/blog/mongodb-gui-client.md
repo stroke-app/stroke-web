@@ -2,6 +2,7 @@
 title: A MongoDB GUI in the same app as your SQL databases
 description: Browse collections, edit documents and run queries on MongoDB next to PostgreSQL and MySQL, with mongosh one tab away.
 date: 2026-11-14
+topic: Choosing a client
 tags: MongoDB, NoSQL, Database client
 ---
 

@@ -7,7 +7,7 @@ export const REPO_URL = "https://github.com/stroke-app/stroke";
 
 /** Every engine Stroke connects to today, for copy and structured data. */
 export const ENGINES =
-  "PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, SQL Server, ClickHouse, CockroachDB, Turso / LibSQL, and Cloudflare D1";
+  "28 databases, among them PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, MongoDB, Redis, ClickHouse, DuckDB, DynamoDB, Snowflake, Turso and Cloudflare D1";
 
 export const ORGANIZATION = {
   "@type": "Organization",

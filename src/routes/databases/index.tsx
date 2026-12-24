@@ -10,7 +10,7 @@ import { cn } from "#/lib/utils";
 export const Route = createFileRoute("/databases/")({
   head: () =>
     seo({
-      title: "Supported databases · Stroke database client",
+      title: "One client for PostgreSQL, MySQL, MongoDB, Redis and 24 more databases · Stroke",
       description: `Stroke opens ${SHIPPED_ENGINES.length} databases from one native app: PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB, Redis, ClickHouse, DynamoDB and more, on Mac, Windows and Linux.`,
       path: "/databases",
       breadcrumbs: [{ name: "Databases", path: "/databases" }],
