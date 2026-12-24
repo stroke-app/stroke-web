@@ -1,0 +1,25 @@
+diff --git a/dist/esm/lazyRouteComponent.js b/dist/esm/lazyRouteComponent.js
+index 316d784870d70fb435da645a0dc76e2a4b6e2397..2f4421d74d882666527b68a57151fa651fde51b0 100644
+--- a/dist/esm/lazyRouteComponent.js
++++ b/dist/esm/lazyRouteComponent.js
+@@ -17,7 +17,8 @@ function lazyRouteComponent(importer, exportName) {
+ 	let error;
+ 	let reload;
+ 	const load = () => {
+-		if (!loadPromise) loadPromise = importer().then((res) => {
++		if (loadPromise) return loadPromise;
++		const promise = importer().then((res) => {
+ 			loadPromise = void 0;
+ 			comp = res[exportName ?? "default"];
+ 		}).catch((err) => {
+@@ -32,7 +33,9 @@ function lazyRouteComponent(importer, exportName) {
+ 				}
+ 			}
+ 		});
+-		return loadPromise;
++		// On Workers a promise dies with the request that made it, so the server never shares one.
++		if (typeof window !== "undefined") loadPromise = promise;
++		return promise;
+ 	};
+ 	const lazyComp = function Lazy(props) {
+ 		if (reload) {

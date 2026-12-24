@@ -1,0 +1,45 @@
+diff --git a/dist/esm/load-matches.js b/dist/esm/load-matches.js
+index bcea2e0d88d037a01b93bf36dd6e643f98028e83..fda61a1688a4d76666bdc665011ec794f86ec175 100644
+--- a/dist/esm/load-matches.js
++++ b/dist/esm/load-matches.js
+@@ -354,7 +354,9 @@ const runLoader = async (inner, matchPromises, matchId, index, route) => {
+ 	try {
+ 		const match = inner.router.getMatch(matchId);
+ 		try {
+-			if (!(isServer ?? inner.router.isServer) || match.ssr === true) loadRouteChunk(route);
++			const onServer = isServer ?? inner.router.isServer;
++			const chunk = onServer && match.ssr === true ? loadRouteChunkOnServer(route) : void 0;
++			if (!onServer) loadRouteChunk(route);
+ 			const routeLoader = route.options.loader;
+ 			const loader = typeof routeLoader === "function" ? routeLoader : routeLoader?.handler;
+ 			const loaderResult = loader?.(getLoaderContext(inner, matchPromises, matchId, index, route));
+@@ -371,6 +373,7 @@ const runLoader = async (inner, matchPromises, matchId, index, route) => {
+ 					loaderData
+ 				}));
+ 			}
++			if (chunk) await chunk;
+ 			if (route._lazyPromise) await route._lazyPromise;
+ 			const pendingPromise = match._nonReactive.minPendingPromise;
+ 			if (pendingPromise) await pendingPromise;
+@@ -609,7 +612,21 @@ function preloadRouteComponents(route, componentTypesToLoad) {
+ 	if (preloads.length === 0) return void 0;
+ 	return Promise.all(preloads);
+ }
++// On Workers a promise dies with the request that made it, so a load is never shared between requests, only what it gave.
++function loadRouteChunkOnServer(route, componentTypesToLoad = componentTypes) {
++	if (route._componentsLoaded) return;
++	return (async () => {
++		if (!route._lazyLoaded && route.lazyFn) {
++			const { id: _id, ...options } = (await route.lazyFn()).options;
++			Object.assign(route.options, options);
++		}
++		route._lazyLoaded = true;
++		await preloadRouteComponents(route, componentTypesToLoad);
++		if (componentTypesToLoad === componentTypes) route._componentsLoaded = true;
++	})();
++}
+ function loadRouteChunk(route, componentTypesToLoad = componentTypes) {
++	if (isServer) return loadRouteChunkOnServer(route, componentTypesToLoad);
+ 	if (!route._lazyLoaded && route._lazyPromise === void 0) if (route.lazyFn) route._lazyPromise = route.lazyFn().then((lazyRoute) => {
+ 		const { id: _id, ...options } = lazyRoute.options;
+ 		Object.assign(route.options, options);
