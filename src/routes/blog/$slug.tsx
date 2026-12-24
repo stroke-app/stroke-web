@@ -4,6 +4,7 @@ import { BlogWidget } from "#/components/blog-widgets";
 import { PostLink } from "#/components/blog/post-link";
 import { Markdown } from "#/components/markdown";
 import { GUTTER, PageShell } from "#/components/page";
+import { MEASURE, SPLIT, SplitHeading } from "#/components/rows";
 import { POSTS, postBySlug } from "#/lib/blog";
 import { formatReleaseDate } from "#/lib/releases";
 import { ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
@@ -58,50 +59,53 @@ function PostPage() {
     .slice(0, 3);
   return (
     <PageShell>
-      <article className={cn(GUTTER, "mx-auto w-full max-w-[52rem] pt-16 pb-12 md:pt-24")}>
-        <Link
-          to="/blog"
-          className="text-[15px] text-faint transition-colors duration-150 hover:text-foreground"
-        >
-          {p.topic}
-        </Link>
-        <h1 className="mt-4 text-[2.5rem] leading-[1.05] tracking-[-0.045em] text-balance md:text-[3.75rem]">
+      <article className={cn(GUTTER, "pt-14 pb-16 md:pt-20")}>
+        <h1 className="max-w-[18ch] text-[2.5rem] leading-[1.05] tracking-[-0.045em] text-balance md:text-[4rem]">
           {p.title}
         </h1>
-        <p className="mt-6 text-[20px] leading-[1.5] text-pretty text-muted-foreground md:text-[22px]">
+        <p className="mt-6 max-w-[42rem] text-[19px] leading-[1.5] text-pretty text-muted-foreground md:text-[21px]">
           {p.description}
         </p>
-        <p className="mt-6 text-[15px] text-faint tabular-nums">
-          broisnees,{" "}
-          <time dateTime={p.updated ?? p.date}>
-            {p.updated ? "updated " : ""}
-            {formatReleaseDate(p.updated ?? p.date)}
-          </time>
-          . {p.minutes} min read.
-        </p>
-        <div className="mt-14 md:mt-16">
-          {/* A line holding only {{name}} places an interactive widget. */}
-          {p.body
-            .split(/^\{\{([a-z-]+)\}\}$/m)
-            .map((part, i) =>
-              i % 2 ? (
-                <BlogWidget key={i} name={part} />
-              ) : part.trim() ? (
-                <Markdown key={i} text={part} className={ARTICLE} />
-              ) : null,
-            )}
+        <div className={cn(SPLIT, "mt-12 md:mt-16")}>
+          <div className="flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-faint tabular-nums lg:sticky lg:top-28 lg:block lg:space-y-1 lg:self-start lg:pt-1">
+            <p>
+              <Link
+                to="/blog"
+                className="text-foreground underline-offset-4 transition-colors duration-150 hover:underline"
+              >
+                {p.topic}
+              </Link>
+            </p>
+            <p>
+              <time dateTime={p.updated ?? p.date}>
+                {p.updated ? "Updated " : ""}
+                {formatReleaseDate(p.updated ?? p.date)}
+              </time>
+            </p>
+            <p>{p.minutes} min read</p>
+            <p>broisnees</p>
+          </div>
+          <div className={cn(MEASURE, "[&>:first-child]:mt-0")}>
+            {/* A line holding only {{name}} places an interactive widget. */}
+            {p.body
+              .split(/^\{\{([a-z-]+)\}\}$/m)
+              .map((part, i) =>
+                i % 2 ? (
+                  <BlogWidget key={i} name={part} />
+                ) : part.trim() ? (
+                  <Markdown key={i} text={part} className={ARTICLE} />
+                ) : null,
+              )}
+          </div>
         </div>
       </article>
 
       {more.length > 0 && (
-        <section
-          aria-labelledby="more-title"
-          className={cn(GUTTER, "mx-auto w-full max-w-[52rem] pt-8 pb-28")}
-        >
-          <h2 id="more-title" className="text-[1.625rem] tracking-[-0.035em]">
-            Read next
-          </h2>
-          <ul className="mt-6 space-y-6">
+        <section aria-labelledby="more-title" className={cn(GUTTER, SPLIT, "pt-8 pb-28")}>
+          <SplitHeading>
+            <span id="more-title">Read next</span>
+          </SplitHeading>
+          <ul className={cn(MEASURE, "space-y-8")}>
             {more.map((m) => (
               <li key={m.slug}>
                 <PostLink post={m} />

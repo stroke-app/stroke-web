@@ -547,10 +547,9 @@ html.dark .site {
   outline-offset: 0;
 }
 
-/* Buttons on the site. Each is lit from above: the fill falls from a lighter
-   top to a darker foot, with a hair of light on the top edge and a short
-   shadow under it. Registered colors let the fill ease between states, which
-   a plain gradient can't. */
+/* Buttons on the site: one calm fill, a shade lighter at the top so it doesn't
+   read as a flat sticker. No line, no shine. Registered colors let the fill
+   ease between states, which a plain gradient can't. */
 @property --btn-top {
   syntax: "<color>";
   inherits: false;
@@ -568,7 +567,6 @@ html.dark .site {
     --btn-foot 180ms ease-out,
     background-color 180ms ease-out,
     color 180ms ease-out,
-    box-shadow 180ms ease-out,
     scale 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .site .site-btn:active {
@@ -576,59 +574,48 @@ html.dark .site {
 }
 
 .site .site-btn-primary {
-  --btn-top: #3b3b3b;
-  --btn-foot: #101010;
+  --btn-top: #262626;
+  --btn-foot: #161616;
   color: #ffffff;
   background: linear-gradient(to bottom, var(--btn-top), var(--btn-foot));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    0 1px 2px rgb(0 0 0 / 0.2),
-    0 8px 16px -8px rgb(0 0 0 / 0.35);
 }
 .site .site-btn-secondary {
-  --btn-top: #f8f8f8;
-  --btn-foot: #ebebeb;
+  --btn-top: #f4f4f4;
+  --btn-foot: #f0f0f0;
   color: #111111;
   background: linear-gradient(to bottom, var(--btn-top), var(--btn-foot));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 1px 2px rgb(0 0 0 / 0.1);
 }
 .dark .site .site-btn-primary,
 .dark.site .site-btn-primary {
   --btn-top: #ffffff;
-  --btn-foot: #dadada;
+  --btn-foot: #f0f0f0;
   color: #0a0a0a;
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgb(0 0 0 / 0.1);
 }
 .dark .site .site-btn-secondary,
 .dark.site .site-btn-secondary {
-  --btn-top: #2b2b2b;
-  --btn-foot: #1a1a1a;
+  --btn-top: #1f1f1f;
+  --btn-foot: #1b1b1b;
   color: #f5f5f5;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .site .site-btn-primary:hover {
-    --btn-top: #4d4d4d;
-    --btn-foot: #202020;
+    --btn-top: #3a3a3a;
+    --btn-foot: #2c2c2c;
   }
   .site .site-btn-secondary:hover {
-    --btn-top: #f1f1f1;
-    --btn-foot: #e0e0e0;
+    --btn-top: #eaeaea;
+    --btn-foot: #e6e6e6;
   }
   .dark .site .site-btn-primary:hover,
   .dark.site .site-btn-primary:hover {
-    --btn-top: #ffffff;
-    --btn-foot: #f2f2f2;
+    --btn-top: #e2e2e2;
+    --btn-foot: #dadada;
   }
   .dark .site .site-btn-secondary:hover,
   .dark.site .site-btn-secondary:hover {
-    --btn-top: #383838;
-    --btn-foot: #262626;
+    --btn-top: #2c2c2c;
+    --btn-foot: #282828;
   }
 
   /* The icon answers: a star and a heart fill in. */
@@ -652,4 +639,33 @@ html.dark .site {
   .site .site-btn:hover .lucide-download path:not([d^="M21"]) {
     translate: 0 2px;
   }
+}
+
+/* Code: one soft surface, lit from above like the buttons. */
+.site {
+  --code-top: #f7f7f7;
+  --code-foot: #f2f2f2;
+  --code-comment: #6e6e6e;
+  --code-string: #7a5300;
+  --code-word: #3a4fb8;
+  --code-number: #a8430f;
+  --code-call: #0f6684;
+}
+.dark .site,
+.dark.site {
+  --code-top: #171717;
+  --code-foot: #111111;
+  --code-comment: #8a8a8a;
+  --code-string: #e5c890;
+  --code-word: #9fb2f5;
+  --code-number: #ef9f76;
+  --code-call: #a6d1e6;
+}
+.site .site-code {
+  border-radius: 20px;
+  background: linear-gradient(to bottom, var(--code-top), var(--code-foot) 72px);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.75;
 }

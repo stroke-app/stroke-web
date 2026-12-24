@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { SmartDownloadButton } from "#/components/download-button";
 import {
   GUTTER,
+  LINK,
   PageHeader,
   PageShell,
   ProductShot,
@@ -15,6 +16,7 @@ import {
 } from "#/components/page";
 import { clip, shot as tileShot, TileGrid, type Media, type Tile } from "#/components/showcase";
 import { SHIPPED_ENGINES } from "#/lib/engines";
+import { MOBILE_REPO_URL } from "#/lib/mobile/links";
 import { seo } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
@@ -797,6 +799,23 @@ function FeaturesPage() {
           <FeatureGrid features={group.grid.filter((f) => !f.media)} className="mt-20 md:mt-28" />
         </Section>
       ))}
+
+      <Section id="mobile">
+        <SectionIntro title="Stroke on your phone." sub="Not released yet.">
+          <p>
+            I'm building Stroke for iOS and Android. Pair it with your computer or a server by
+            scanning a code, then browse tables and run read-only SQL from anywhere. The link is
+            encrypted end to end.
+          </p>
+          <p>
+            It isn't in the App Store or Google Play. The code and an early Android build are{" "}
+            <a href={MOBILE_REPO_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
+              on GitHub
+            </a>
+            .
+          </p>
+        </SectionIntro>
+      </Section>
     </PageShell>
   );
 }

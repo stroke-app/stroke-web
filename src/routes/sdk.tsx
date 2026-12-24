@@ -400,7 +400,7 @@ function SdkPage() {
             instructions to mount the route, then open <code>/studio</code> in your app.
           </p>
         </SectionIntro>
-        <div className="mt-10 grid gap-4">
+        <div className="mt-10 grid gap-10">
           <Code
             label="Package manager"
             files={[
