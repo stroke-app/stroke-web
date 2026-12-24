@@ -8,7 +8,7 @@ import { seo } from "#/lib/seo";
 export const Route = createFileRoute("/docs/mcp")({
   head: () =>
     seo({
-      title: "MCP for agents · Stroke docs",
+      title: "Database MCP server for Claude Code, Cursor and Codex · Stroke docs",
       description:
         "Connect the Stroke database client's built-in MCP server to Claude, Cursor, and other agents so they can read your schema and run queries, with your database credentials staying on your machine.",
       path: "/docs/mcp",
@@ -241,6 +241,9 @@ function McpPage() {
         <div className="max-w-[42rem]">
           <NextLinks>
             <Link to="/docs">← Getting started</Link>
+            <Link to="/blog/$slug" params={{ slug: "give-ai-agents-database-access" }}>
+              Giving an agent access safely →
+            </Link>
             <Link to="/features">All features →</Link>
             <Link to="/download">Download →</Link>
           </NextLinks>

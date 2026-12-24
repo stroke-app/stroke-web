@@ -2,6 +2,7 @@
 title: Letting AI agents query your database safely
 description: Give Claude Code, Cursor or any MCP client access to your database, with the access level you choose.
 date: 2026-11-14
+topic: Agents
 tags: AI, MCP, Security
 ---
 

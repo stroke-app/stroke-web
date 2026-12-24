@@ -14,6 +14,8 @@ export interface Competitor {
   pricing: string;
   /** What it needs before it opens a database, if anything. */
   needs: string;
+  /** The databases it opens, where the vendor lists them plainly. */
+  opens?: string;
   /** One honest line on who it suits. */
   goodFor: string;
   /** Searches this page should answer. */
@@ -25,6 +27,8 @@ export const STROKE_FACTS = {
   platforms: "macOS, Windows, Linux",
   pricing: "Free and open source (Apache-2.0), every feature, no account needed",
   needs: "Nothing: paste a URL, open a file, or sign in to a provider",
+  opens:
+    "28 databases, among them PostgreSQL, MySQL, SQLite, SQL Server, Oracle, MongoDB, Redis and DynamoDB",
 };
 
 /** Things Stroke does, stated as Stroke's, not as others' gaps. */
@@ -98,6 +102,83 @@ export const COMPETITORS: Competitor[] = [
     needs: "A Drizzle project and config",
     goodFor: "Drizzle users who want a quick view of their tables during development.",
     searchTitle: "Drizzle Studio alternative",
+  },
+  {
+    slug: "pgadmin",
+    name: "pgAdmin",
+    runtime: "Python web app in a desktop window, or on a server",
+    platforms: "macOS, Windows, Linux",
+    pricing: "Free and open source",
+    needs: "Nothing",
+    opens: "PostgreSQL",
+    goodFor: "People who administer PostgreSQL servers and want every server feature in reach.",
+    searchTitle: "pgAdmin alternative",
+  },
+  {
+    slug: "dbgate",
+    name: "DbGate",
+    runtime: "Electron, or a web server",
+    platforms: "macOS, Windows, Linux",
+    pricing: "Community edition free and open source; a paid Premium edition",
+    needs: "Nothing",
+    opens: "SQL and NoSQL databases; some, such as DynamoDB and Firestore, in Premium",
+    goodFor: "Teams that want one client on the desktop and in the browser from their own server.",
+    searchTitle: "DbGate alternative",
+  },
+  {
+    slug: "heidisql",
+    name: "HeidiSQL",
+    runtime: "Native app (Free Pascal)",
+    platforms: "Windows, Linux, macOS",
+    pricing: "Free and open source",
+    needs: "Nothing",
+    opens: "MariaDB, MySQL, PostgreSQL, SQL Server, SQLite, Firebird, ClickHouse and Redshift",
+    goodFor: "MySQL and MariaDB users who want a small, quick client.",
+    searchTitle: "HeidiSQL alternative",
+  },
+  {
+    slug: "phpmyadmin",
+    name: "phpMyAdmin",
+    runtime: "PHP, in the browser",
+    platforms: "Anywhere a web server with PHP runs",
+    pricing: "Free and open source",
+    needs: "A web server with PHP",
+    opens: "MySQL and MariaDB",
+    goodFor: "People with MySQL on a web host, where it is often installed already.",
+    searchTitle: "phpMyAdmin alternative",
+  },
+  {
+    slug: "postico",
+    name: "Postico",
+    runtime: "Native app",
+    platforms: "macOS",
+    pricing: "Paid; a free evaluation with some features off",
+    needs: "Nothing",
+    opens: "PostgreSQL, and databases that speak its protocol such as Redshift and CockroachDB",
+    goodFor: "Mac users who only work with Postgres and want an app made for it.",
+    searchTitle: "Postico alternative",
+  },
+  {
+    slug: "mongodb-compass",
+    name: "MongoDB Compass",
+    runtime: "Electron",
+    platforms: "macOS, Windows, Linux",
+    pricing: "Free; source available under the SSPL",
+    needs: "Nothing",
+    opens: "MongoDB",
+    goodFor: "People who only use MongoDB and want its maker's own app.",
+    searchTitle: "MongoDB Compass alternative",
+  },
+  {
+    slug: "redis-insight",
+    name: "Redis Insight",
+    runtime: "Electron, or Docker",
+    platforms: "macOS, Windows, Linux",
+    pricing: "Free; source available under the SSPL",
+    needs: "Nothing",
+    opens: "Redis",
+    goodFor: "People who only use Redis and want its maker's own app.",
+    searchTitle: "Redis Insight alternative",
   },
 ];
 

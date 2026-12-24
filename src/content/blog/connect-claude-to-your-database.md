@@ -2,6 +2,7 @@
 title: Connect Claude to your database with MCP
 description: Give Claude Code, Claude Desktop, Cursor or VS Code access to your PostgreSQL, MySQL or MongoDB database through Stroke's built-in MCP server, with the access level you choose.
 date: 2026-11-14
+topic: Agents
 tags: AI, MCP, Claude
 ---
 

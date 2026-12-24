@@ -1,12 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeftIcon } from "lucide-react";
 
 import { BlogWidget } from "#/components/blog-widgets";
+import { PostLink } from "#/components/blog/post-link";
 import { Markdown } from "#/components/markdown";
 import { GUTTER, PageShell } from "#/components/page";
 import { POSTS, postBySlug } from "#/lib/blog";
 import { formatReleaseDate } from "#/lib/releases";
-import { seo, SITE_URL } from "#/lib/seo";
+import { ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -31,100 +31,80 @@ export const Route = createFileRoute("/blog/$slug")({
           headline: p.title,
           description: p.description,
           datePublished: p.date,
+          dateModified: p.updated ?? p.date,
+          keywords: p.tags.join(", "),
+          mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
+          publisher: { "@id": `${SITE_URL}/#organization` },
           url: `${SITE_URL}/blog/${p.slug}`,
           author: { "@type": "Person", name: "broisnees", url: "https://github.com/broisnees" },
         },
+        ORGANIZATION,
       ],
     });
   },
   component: PostPage,
 });
 
-/** Reading type for posts: larger body, real section headings. */
+/** Reading type for posts: one column, larger body, real section headings. */
 const ARTICLE =
-  "text-[17px] leading-[1.75] [&_h3]:pt-6 [&_h3]:text-[1.375rem] [&_h3]:leading-tight [&_h3]:font-semibold [&_h3]:tracking-[-0.02em] [&_h3]:text-foreground [&_h3]:after:hidden [&_h4]:text-[17px]";
+  "text-[18px] leading-[1.7] text-muted-foreground [&_h3]:pt-8 [&_h3]:text-[1.625rem] [&_h3]:leading-[1.2] [&_h3]:font-semibold [&_h3]:tracking-[-0.035em] [&_h3]:text-foreground [&_h3]:after:hidden [&_h4]:text-[18px] [&_strong]:text-foreground";
 
 function PostPage() {
   const { slug } = Route.useLoaderData();
   const p = postBySlug(slug)!;
-  const more = POSTS.filter((x) => x.slug !== p.slug).slice(0, 3);
+  // The same topic first, then the newest of the rest.
+  const more = POSTS.filter((x) => x.slug !== p.slug)
+    .sort((a, b) => Number(b.topic === p.topic) - Number(a.topic === p.topic))
+    .slice(0, 3);
   return (
     <PageShell>
-      <article>
-        <header className={cn(GUTTER, "pt-14 pb-12 md:pt-20 md:pb-14")}>
-          <div className="mx-auto max-w-[44rem]">
-            <Link
-              to="/blog"
-              className="group inline-flex items-center gap-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <ArrowLeftIcon className="size-3.5 transition-transform duration-150 group-hover:-translate-x-0.5" />
-              Blog
-            </Link>
-            <h1 className="mt-6 text-[2.25rem] text-balance md:text-[3rem]">{p.title}</h1>
-            <p className="mt-5 text-[18px] leading-[1.55] text-pretty text-muted-foreground">
-              {p.description}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-[13px] text-muted-foreground tabular-nums">
-              <img
-                src="https://github.com/broisnees.png?size=64"
-                alt=""
-                width={28}
-                height={28}
-                className="size-7 rounded-full bg-muted"
-              />
-              <span className="text-foreground">broisnees</span>
-              <span aria-hidden="true" className="text-faint">
-                ·
-              </span>
-              <time dateTime={p.date}>{formatReleaseDate(p.date)}</time>
-              <span aria-hidden="true" className="text-faint">
-                ·
-              </span>
-              {p.minutes} min read
-            </div>
-          </div>
-        </header>
-        <div className={cn(GUTTER, "border-t border-border py-12 md:py-16")}>
-          <div className="mx-auto max-w-[44rem]">
-            {/* A line holding only {{name}} places an interactive widget. */}
-            {p.body
-              .split(/^\{\{([a-z-]+)\}\}$/m)
-              .map((part, i) =>
-                i % 2 ? (
-                  <BlogWidget key={i} name={part} />
-                ) : part.trim() ? (
-                  <Markdown key={i} text={part} className={ARTICLE} />
-                ) : null,
-              )}
-          </div>
+      <article className={cn(GUTTER, "mx-auto w-full max-w-[52rem] pt-16 pb-12 md:pt-24")}>
+        <Link
+          to="/blog"
+          className="text-[15px] text-faint transition-colors duration-150 hover:text-foreground"
+        >
+          {p.topic}
+        </Link>
+        <h1 className="mt-4 text-[2.5rem] leading-[1.05] tracking-[-0.045em] text-balance md:text-[3.75rem]">
+          {p.title}
+        </h1>
+        <p className="mt-6 text-[20px] leading-[1.5] text-pretty text-muted-foreground md:text-[22px]">
+          {p.description}
+        </p>
+        <p className="mt-6 text-[15px] text-faint tabular-nums">
+          broisnees,{" "}
+          <time dateTime={p.updated ?? p.date}>
+            {p.updated ? "updated " : ""}
+            {formatReleaseDate(p.updated ?? p.date)}
+          </time>
+          . {p.minutes} min read.
+        </p>
+        <div className="mt-14 md:mt-16">
+          {/* A line holding only {{name}} places an interactive widget. */}
+          {p.body
+            .split(/^\{\{([a-z-]+)\}\}$/m)
+            .map((part, i) =>
+              i % 2 ? (
+                <BlogWidget key={i} name={part} />
+              ) : part.trim() ? (
+                <Markdown key={i} text={part} className={ARTICLE} />
+              ) : null,
+            )}
         </div>
       </article>
 
       {more.length > 0 && (
-        <section aria-labelledby="more-title" className="border-t border-border">
-          <h2
-            id="more-title"
-            className={cn(
-              GUTTER,
-              "pt-12 pb-6 text-[15px] font-medium tracking-normal text-muted-foreground",
-            )}
-          >
-            More from the blog
+        <section
+          aria-labelledby="more-title"
+          className={cn(GUTTER, "mx-auto w-full max-w-[52rem] pt-8 pb-28")}
+        >
+          <h2 id="more-title" className="text-[1.625rem] tracking-[-0.035em]">
+            Read next
           </h2>
-          <ul className={cn(GUTTER, "grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-3")}>
+          <ul className="mt-6 space-y-6">
             {more.map((m) => (
               <li key={m.slug}>
-                <Link to="/blog/$slug" params={{ slug: m.slug }} className="group block">
-                  <h3 className="text-[1.125rem] leading-snug tracking-[-0.02em] text-balance underline-offset-4 group-hover:underline">
-                    {m.title}
-                  </h3>
-                  <time
-                    dateTime={m.date}
-                    className="mt-2 block text-[13px] text-muted-foreground tabular-nums"
-                  >
-                    {formatReleaseDate(m.date)}
-                  </time>
-                </Link>
+                <PostLink post={m} />
               </li>
             ))}
           </ul>

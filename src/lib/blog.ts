@@ -7,6 +7,10 @@ export interface Post {
   title: string;
   description: string;
   date: string;
+  /** The day it was last brought up to date, if it was. */
+  updated?: string;
+  /** The heading it sits under on /blog. */
+  topic: string;
   tags: string[];
   body: string;
   /** Minutes to read, at 230 words a minute. */
@@ -33,6 +37,8 @@ function parse(path: string, raw: string): Post {
     title: meta.title ?? slug,
     description: meta.description ?? "",
     date: meta.date ?? "",
+    updated: meta.updated,
+    topic: meta.topic ?? "How-to",
     tags: (meta.tags ?? "")
       .split(",")
       .map((t) => t.trim())

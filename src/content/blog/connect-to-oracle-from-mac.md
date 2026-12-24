@@ -2,6 +2,7 @@
 title: How to connect to Oracle from a Mac
 description: Oracle Database on macOS, from a local container to a remote server, with the one setting that trips everyone up.
 date: 2026-11-14
+topic: How-to
 tags: Oracle, macOS, Guides
 ---
 

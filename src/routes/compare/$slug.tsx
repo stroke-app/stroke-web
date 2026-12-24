@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
 
 import { NextLinks, PageBody, PageHeader, PageShell, siteButton } from "#/components/page";
-import { competitorBySlug, STROKE_FACTS } from "#/lib/competitors";
+import { competitorBySlug, type Competitor, STROKE_FACTS } from "#/lib/competitors";
 import { faqPage, seo } from "#/lib/seo";
 
 import { CompareNav, CompareNote, StrokeExtras } from "./index";
@@ -16,39 +16,44 @@ export const Route = createFileRoute("/compare/$slug")({
     const c = competitorBySlug(params.slug);
     if (!c) return {};
     return seo({
-      title: `Stroke vs ${c.name}: a ${c.searchTitle} · Stroke`,
-      description: `Stroke and ${c.name} side by side: what each is built on, where it runs and what it costs, and what Stroke adds, from AI and MCP to Docker and encrypted sync.`,
+      title: `${c.searchTitle}: ${c.name} vs Stroke, compared`,
+      description: `Stroke is a free, open source ${c.searchTitle} for macOS, Windows and Linux, with an AI agent and an MCP server. What each is built on, where it runs, what it costs, and when ${c.name} fits better.`,
       path: `/compare/${c.slug}`,
       breadcrumbs: [
         { name: "Compare", path: "/compare" },
         { name: `Stroke vs ${c.name}`, path: `/compare/${c.slug}` },
       ],
-      schema: [
-        faqPage([
-          {
-            q: `Is Stroke a good ${c.name} alternative?`,
-            a: `Stroke: ${STROKE_FACTS.runtime}, on ${STROKE_FACTS.platforms}, with an AI agent and a built-in MCP server. ${c.name}: ${c.runtime}, on ${c.platforms}. ${c.name} suits ${c.goodFor.charAt(0).toLowerCase()}${c.goodFor.slice(1)}`,
-          },
-          {
-            q: `How much does Stroke cost compared with ${c.name}?`,
-            a: `Stroke: ${STROKE_FACTS.pricing}. ${c.name}: ${c.pricing}.`,
-          },
-          {
-            q: `What does ${c.name} need before it opens a database, and what does Stroke need?`,
-            a: `${c.name}: ${c.needs}. Stroke: ${STROKE_FACTS.needs}.`,
-          },
-        ]),
-      ],
+      schema: [faqPage(questions(c))],
     });
   },
   component: VsPage,
 });
+
+/** Asked about every client. On the page and in its FAQ schema, from the same facts. */
+function questions(c: Competitor) {
+  const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+  return [
+    {
+      q: `Is Stroke a good ${c.name} alternative?`,
+      a: `Yes, if you want a free, open source client with an AI agent and an MCP server, on macOS, Windows or Linux. It opens ${STROKE_FACTS.opens}. ${c.name} suits ${lower(c.goodFor)}`,
+    },
+    {
+      q: `How much does Stroke cost compared with ${c.name}?`,
+      a: `Stroke: ${lower(STROKE_FACTS.pricing)}. ${c.name}: ${lower(c.pricing)}.`,
+    },
+    {
+      q: `Can an AI agent use my database through Stroke?`,
+      a: "Yes. Stroke has an agent of its own, and it runs an MCP server that Claude Code, Cursor and Codex can connect to. You set what an agent may do on each connection.",
+    },
+  ];
+}
 
 const ROWS = [
   { label: "Built on", key: "runtime" },
   { label: "Runs on", key: "platforms" },
   { label: "Price", key: "pricing" },
   { label: "Needs first", key: "needs" },
+  { label: "Opens", key: "opens" },
 ] as const;
 
 function VsPage() {
@@ -81,7 +86,7 @@ function VsPage() {
               </tr>
             </thead>
             <tbody>
-              {ROWS.map((r) => (
+              {ROWS.filter((r) => c[r.key]).map((r) => (
                 <tr key={r.key} className="border-b border-border align-top last:border-0">
                   <th scope="row" className="px-4 py-3 font-medium text-muted-foreground">
                     {r.label}
@@ -109,6 +114,20 @@ function VsPage() {
           <p className="mt-4 text-[15px] leading-relaxed text-pretty text-foreground/90">
             {c.goodFor}
           </p>
+        </section>
+
+        <section aria-labelledby="questions" className="mt-14">
+          <h2 id="questions" className="text-xl font-semibold tracking-[-0.01em]">
+            Questions
+          </h2>
+          <dl className="mt-5 space-y-6 text-[15px] leading-relaxed text-pretty">
+            {questions(c).map((item) => (
+              <div key={item.q}>
+                <dt className="font-medium">{item.q}</dt>
+                <dd className="mt-1 text-muted-foreground">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <NextLinks>

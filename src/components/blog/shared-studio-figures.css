@@ -2,3 +2,13 @@
 article:has(figure.safis) {
   counter-reset: figure;
 }
+
+/* The figures speak in the site's type. */
+article figure.safis,
+article figure.safis :is(.panel, .side, .controls, .ctl, .segmented, button, figcaption) {
+  font-family: inherit;
+}
+article figure.safis .segmented {
+  border: 0;
+  box-shadow: none;
+}

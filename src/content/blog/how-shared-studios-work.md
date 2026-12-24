@@ -2,6 +2,7 @@
 title: How Stroke shares a database without putting it online
 description: A link that opens your database on any device, end-to-end encrypted, read-only by default. How the relay, the key in the link and the read-only gates work, with figures you can play with.
 date: 2026-11-17
+topic: Web studio and SDK
 tags: Security, Sharing, Labs
 ---
 

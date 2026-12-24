@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LandingPage } from "#/components/landing-page";
-import { TAGLINE } from "#/components/site-chrome";
 import { FAQ_ITEMS } from "#/lib/faq";
 import { latestReleaseQueryOptions } from "#/lib/latest-release";
 import { approvedReviewsQueryOptions } from "#/lib/reviews/functions";
 import { ENGINES, faqPage, seo, SITE_IDENTITY, softwareApplication } from "#/lib/seo";
 
-const DESCRIPTION = `Stroke is a native database client for PostgreSQL, MySQL, SQLite, SQL Server, ClickHouse, DuckDB, and more. Query, browse, and edit every database you run in one fast app, with a built-in MCP server for AI agents.`;
+const DESCRIPTION =
+  "A free, open source database client for PostgreSQL, MySQL, SQLite, MongoDB, Redis and 23 more, on Mac, Windows and Linux. With an AI agent and an MCP server.";
 
 const APP = softwareApplication({
   path: "/",
-  description: `${TAGLINE} It connects to ${ENGINES}, and ships a built-in MCP server so AI agents can query the same databases.`,
+  description: `A free, open source database client for macOS, Windows and Linux. It connects to ${ENGINES}, has an AI agent of its own, and runs an MCP server so Claude Code, Cursor and other agents can query the same databases.`,
 });
 
 export const Route = createFileRoute("/")({
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
   },
   head: () =>
     seo({
-      title: "Stroke · Native database client for Postgres, MySQL, SQLite & more",
+      title: "Stroke: free, open source database client for you and your AI agents",
       description: DESCRIPTION,
       path: "/",
       schema: [...SITE_IDENTITY, APP, faqPage(FAQ_ITEMS)],

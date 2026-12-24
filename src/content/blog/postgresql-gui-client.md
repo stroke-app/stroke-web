@@ -2,6 +2,7 @@
 title: Choosing a PostgreSQL GUI client
 description: What a good Postgres GUI should do in 2026, from schemas and roles to EXPLAIN and JSONB, and how Stroke handles each of them.
 date: 2026-11-14
+topic: Choosing a client
 tags: PostgreSQL, Database client, GUI
 ---
 
