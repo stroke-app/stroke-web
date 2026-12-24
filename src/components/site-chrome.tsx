@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowUpRightIcon,
   DownloadIcon,
+  HeartIcon,
   StarIcon,
   ChevronDownIcon,
   MenuIcon,
@@ -14,11 +15,11 @@ import {
 import { useEffect, useId, useRef, useState } from "react";
 
 import { FRAME, GUTTER, siteButton } from "#/components/page";
-import { SponsorButton } from "#/components/sponsor-goal";
 import { SponsorLogos } from "#/components/sponsor-logos";
 import { StrokeIcon } from "#/components/stroke-icon";
 import { useTheme } from "#/components/theme-provider";
 import { useAuth } from "#/lib/auth/hooks";
+import { MOBILE_REPO_URL } from "#/lib/mobile/links";
 import { REPO_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
@@ -41,6 +42,11 @@ const PRODUCT: MenuLink[] = [
   { label: "MCP", body: "Your database in Claude and Cursor", to: "/docs/mcp" },
   { label: "Agent skill", body: "Teach your agent to use Stroke", to: "/skill" },
   { label: "Themes", body: "Themes people made for the app", to: "/themes" },
+  {
+    label: "Mobile app",
+    body: "Your databases on your phone. Not released yet",
+    href: MOBILE_REPO_URL,
+  },
 ];
 
 const RESOURCES: MenuLink[] = [
@@ -500,33 +506,34 @@ const FOOTER: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
+/** A quiet link beside the button; its icon fills on hover. */
+const CLOSING_LINK =
+  "group inline-flex items-center gap-2 rounded-sm text-[16px] font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:fill-transparent [&_svg]:transition-[fill] [&_svg]:duration-150 hover:[&_svg]:fill-current";
+
 export function SiteFooter() {
   return (
     <footer>
       <SponsorLogos />
 
-      <div className={cn(FRAME, GUTTER, "flex flex-col items-center pb-28 text-center md:pb-36")}>
-        <p className="text-[2rem] leading-[1.1] font-semibold tracking-[-0.04em] text-balance md:text-[2.75rem]">
-          Try it on one of your databases
+      {/* The last word on every page: one column on the page's left edge, the
+          line and then what to do about it. */}
+      <div className={cn(FRAME, GUTTER, "pt-10 pb-24 md:pb-32")}>
+        <p className="text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.045em] md:text-[4rem]">
+          Open your database.
+          <span className="block text-faint">Stroke is free.</span>
         </p>
-        <p className="mt-4 text-[17px] text-muted-foreground">
-          Free and open source, for macOS, Windows and Linux.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-5 pt-9 md:pt-11">
           <Link to="/download" className={siteButton({ size: "lg" })}>
-            <DownloadIcon className="-ml-0.5 size-[18px]" strokeWidth={2} />
-            Download Stroke
+            Download
           </Link>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={siteButton({ variant: "secondary", size: "lg" })}
-          >
-            <StarIcon className="-ml-0.5 size-[18px]" strokeWidth={2} />
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={CLOSING_LINK}>
+            <StarIcon className="size-[17px]" strokeWidth={1.9} />
             Star on GitHub
           </a>
-          <SponsorButton variant="secondary" label="Sponsor" />
+          <Link to="/sponsors" className={CLOSING_LINK}>
+            <HeartIcon className="size-[17px]" strokeWidth={1.9} />
+            Sponsor
+          </Link>
         </div>
       </div>
 

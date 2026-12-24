@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Code } from "#/components/sdk/code";
 import { cn } from "#/lib/utils";
 
 /**
@@ -167,15 +168,9 @@ function parseBlocks(text: string, repoUrl?: string): ReactNode[] {
       }
       i++; // closing fence
       push("text", (gap) => (
-        <pre
-          key={key++}
-          className={cn(
-            "overflow-x-auto rounded-xl bg-card px-5 py-4 font-mono text-[13.5px] leading-[1.7] text-foreground",
-            gap,
-          )}
-        >
-          <code>{code.join("\n")}</code>
-        </pre>
+        <div key={key++} className={cn("py-2", gap)}>
+          <Code label="Code" files={[{ name: "", code: code.join("\n") }]} />
+        </div>
       ));
       continue;
     }

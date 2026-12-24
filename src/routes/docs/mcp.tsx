@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CheckIcon, CopyIcon } from "lucide-react";
-import { useEffect, useState } from "react";
 
+import { CopyButton } from "#/components/copy-command";
 import { DocsNav, NextLinks, PageBody, PageHeader, PageShell, SideNav } from "#/components/page";
+import { Code } from "#/components/sdk/code";
 import { seo } from "#/lib/seo";
 
 export const Route = createFileRoute("/docs/mcp")({
@@ -32,94 +32,6 @@ const CLAUDE_CONFIG_PATHS = [
   { os: "macOS", path: "~/Library/Application Support/Claude/claude_desktop_config.json" },
   { os: "Windows", path: "%APPDATA%\\Claude\\claude_desktop_config.json" },
 ];
-
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const id = setTimeout(() => setCopied(false), 1600);
-    return () => clearTimeout(id);
-  }, [copied]);
-
-  return (
-    <button
-      type="button"
-      aria-label={copied ? "Copied" : label}
-      title={copied ? "Copied" : label}
-      onClick={() => {
-        void navigator.clipboard.writeText(text).then(() => setCopied(true));
-      }}
-      className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-ink/[0.06] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
-    </button>
-  );
-}
-
-// Keys, strings, and literals of a JSON snippet, colored like the app's editor.
-const JSON_TOKEN = /("(?:[^"\\]|\\.)*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g;
-
-function highlightJson(code: string) {
-  const nodes: React.ReactNode[] = [];
-  let last = 0;
-  let key = 0;
-  for (const m of code.matchAll(JSON_TOKEN)) {
-    if (m.index > last) {
-      nodes.push(
-        <span key={key++} className="text-muted-foreground">
-          {code.slice(last, m.index)}
-        </span>,
-      );
-    }
-    if (m[1] && m[2]) {
-      nodes.push(
-        <span key={key++} className="text-[#9fb2f5]">
-          {m[1]}
-        </span>,
-        <span key={key++} className="text-muted-foreground">
-          {m[2]}
-        </span>,
-      );
-    } else if (m[1]) {
-      nodes.push(
-        <span key={key++} className="text-[#e5c890]">
-          {m[1]}
-        </span>,
-      );
-    } else {
-      nodes.push(
-        <span key={key++} className="text-[#ef9f76]">
-          {m[0]}
-        </span>,
-      );
-    }
-    last = m.index + m[0].length;
-  }
-  if (last < code.length) {
-    nodes.push(
-      <span key={key++} className="text-muted-foreground">
-        {code.slice(last)}
-      </span>,
-    );
-  }
-  return nodes;
-}
-
-/** A code surface in the app's style: a file-name bar with a copy button over mono text. */
-function CodeBlock({ title, code }: { title: string; code: string }) {
-  return (
-    <figure className="keep-dark dark mt-6 overflow-hidden rounded-xl bg-[#0b0c0d]">
-      <figcaption className="flex h-10 items-center justify-between gap-3 pr-1.5 pl-4">
-        <span className="truncate font-mono text-[12px] text-muted-foreground">{title}</span>
-        <CopyButton text={code} label={`Copy ${title}`} />
-      </figcaption>
-      <pre className="overflow-x-auto px-4 pt-1 pb-4 font-mono text-[13px] leading-[1.7]">
-        <code>{highlightJson(code)}</code>
-      </pre>
-    </figure>
-  );
-}
 
 function slug(title: string) {
   return title
@@ -193,7 +105,12 @@ function McpPage() {
               Add Stroke to Claude's MCP config, then restart Claude. Use the snippet Stroke gives
               you (the port may differ); it looks like this:
             </p>
-            <CodeBlock title="claude_desktop_config.json" code={CLAUDE_CONFIG} />
+            <div className="mt-6">
+              <Code
+                label="Config"
+                files={[{ name: "claude_desktop_config.json", code: CLAUDE_CONFIG }]}
+              />
+            </div>
             <p className="pt-2">The config file lives at:</p>
             <dl>
               {CLAUDE_CONFIG_PATHS.map((row) => (

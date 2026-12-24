@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { CopyCommand, CopyLine } from "#/components/copy-command";
 import { Lead, LINK, PageHeader, PageShell, Section, SectionIntro } from "#/components/page";
-import { Code } from "#/components/sdk/code";
 import { seo, SITE_URL } from "#/lib/seo";
 import { SKILL_INSTALL } from "#/lib/skill";
 
@@ -17,18 +17,6 @@ export const Route = createFileRoute("/skill")({
   component: SkillPage,
 });
 
-const INSTALL = [
-  { name: "Any agent", code: SKILL_INSTALL },
-  {
-    name: "Claude Code",
-    code: `mkdir -p ~/.claude/skills/stroke\ncurl -fsSL ${SITE_URL}/skill.md -o ~/.claude/skills/stroke/SKILL.md`,
-  },
-  {
-    name: "Without installing",
-    code: `Read ${SITE_URL}/skill.md and show me my database.`,
-  },
-];
-
 const ASK: [string, string][] = [
   ["“Show me the orders table.”", "It opens your database in the browser, on that table."],
   ["“Send me a link to this database.”", "You get an encrypted, read-only link for any device."],
@@ -42,18 +30,29 @@ function SkillPage() {
       <PageHeader
         title="Teach your agent Stroke"
         description="One small file. With it, your agent can open your database, share it, query it and put a studio in your app."
-        note="Free and open source. No account needed."
+        actions={<CopyCommand command={SKILL_INSTALL} />}
+        note="Claude Code, Codex, Cursor and other agents. Free, no account needed."
       />
       <Section inner="pt-0 md:pt-0">
-        <div className="mx-auto max-w-[46rem]">
-          <Code label="Install" files={INSTALL} />
-          <p className="mt-4 text-[15px] text-faint">
-            Works in Claude Code, Codex, Cursor and other agents that read skills.{" "}
-            <a href="/skill.md" className={LINK}>
-              Read the file
-            </a>
-          </p>
-        </div>
+        <dl className="mx-auto max-w-[46rem] space-y-8">
+          <CopyLine
+            label="Without installing"
+            text={`Read ${SITE_URL}/skill.md and show me my database.`}
+          />
+          <CopyLine
+            mono
+            label="By hand"
+            text={`mkdir -p ~/.claude/skills/stroke\ncurl -fsSL ${SITE_URL}/skill.md -o ~/.claude/skills/stroke/SKILL.md`}
+          />
+          <div className="grid gap-x-8 gap-y-1.5 text-[16px] sm:grid-cols-[11rem_minmax(0,1fr)]">
+            <dt className="font-medium">What it says</dt>
+            <dd>
+              <a href="/skill.md" className={LINK}>
+                Read the file
+              </a>
+            </dd>
+          </div>
+        </dl>
       </Section>
       <Section inner="pt-0 md:pt-0">
         <SectionIntro title="Then ask." sub="It knows which part of Stroke to use." />

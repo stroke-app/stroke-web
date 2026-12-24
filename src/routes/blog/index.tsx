@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PostLink } from "#/components/blog/post-link";
 import { GUTTER, PageHeader, PageShell } from "#/components/page";
+import { MEASURE, SPLIT, SplitHeading } from "#/components/rows";
 import { POSTS } from "#/lib/blog";
 import { seo, SITE_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
@@ -42,13 +43,9 @@ function BlogIndex() {
       />
       <div className={cn(GUTTER, "space-y-20 pb-28")}>
         {TOPICS.map((topic) => (
-          <section
-            key={topic}
-            aria-label={topic}
-            className="grid gap-x-16 gap-y-6 lg:grid-cols-[16rem_minmax(0,42rem)]"
-          >
-            <h2 className="text-[1.25rem] leading-[1.3] tracking-[-0.025em] text-faint">{topic}</h2>
-            <ul className="space-y-9">
+          <section key={topic} aria-label={topic} className={SPLIT}>
+            <SplitHeading>{topic}</SplitHeading>
+            <ul className={cn(MEASURE, "space-y-9")}>
               {POSTS.filter((p) => p.topic === topic).map((p) => (
                 <li key={p.slug}>
                   <PostLink post={p} />

@@ -2,6 +2,7 @@ import { POSTS } from "#/lib/blog";
 import { COMPETITORS, STROKE_EXTRAS, STROKE_FACTS } from "#/lib/competitors";
 import { CATEGORY_LABEL, ODBC_ENGINES, SHIPPED_ENGINES } from "#/lib/engines";
 import { FAQ_ITEMS } from "#/lib/faq";
+import { MOBILE_REPO_URL } from "#/lib/mobile/links";
 import { LICENSE_NAME } from "#/lib/pricing";
 import { SDK_PAGES } from "#/lib/sdk-docs";
 import { REPO_URL, SITE_URL } from "#/lib/seo";
@@ -45,6 +46,7 @@ export function llmsTxt() {
 - MCP server: lets Claude Code, Cursor, Codex and other agents query the databases open in the app, at a level set per connection (${link("/docs/mcp")})
 - \`npx strokedb\`: a CLI that opens a project's PostgreSQL, MySQL, MariaDB or SQLite database as a web studio, with nothing to install; \`npx strokedb mcp\` serves it to an agent (${link("/studio")})
 - \`stroke-studio\`: an npm package that puts the same studio, and an MCP server, on a route of your own backend (${link("/sdk")})
+- Mobile app: read-only browsing from iOS and Android, paired with a computer or server. Not released yet; the code and an early Android build are at ${MOBILE_REPO_URL}
 
 ## Studio SDK
 

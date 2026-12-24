@@ -1,4 +1,8 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
+import { createServerFn } from "@tanstack/react-start";
+import * as z from "zod";
+
+import { env } from "#/env/server";
 
 import { REPO_SLUG } from "./releases";
 
@@ -135,8 +139,9 @@ export const changelogQueryOptions = (channel: ReleaseChannel = "stable") =>
     retry: 1,
   });
 
-export function useChangelog(channel: ReleaseChannel = "stable") {
-  return useQuery(changelogQueryOptions(channel));
+/** The whole file. Off until an older version is opened. */
+export function useChangelog(channel: ReleaseChannel, enabled: boolean) {
+  return useQuery({ ...changelogQueryOptions(channel), enabled });
 }
 
 export interface ReleaseTag {
@@ -166,3 +171,65 @@ export function useReleaseTags() {
     retry: 1,
   });
 }
+
+/** Versions shown open. The older ones are a list to open, loaded when asked for. */
+export const RECENT_MINORS = 4;
+
+export interface ChangelogHead {
+  recent: ChangelogEntry[];
+  older: { minor: string; date: string | null; releases: number }[];
+}
+
+export function splitChangelog(entries: ChangelogEntry[]): ChangelogHead {
+  const minors = groupByMinor(entries);
+  return {
+    recent: minors.slice(0, RECENT_MINORS).flatMap((m) => m.entries),
+    older: minors
+      .slice(RECENT_MINORS)
+      .map((m) => ({ minor: m.minor, date: m.latestDate, releases: m.entries.length })),
+  };
+}
+
+const HEAD_MS = 5 * 60 * 1000;
+// The finished result per isolate, never the promise: see latest-release.ts.
+const heads = new Map<ReleaseChannel, { at: number; head: ChangelogHead }>();
+
+/**
+ * The recent releases, rendered into the page so it opens with its notes in
+ * place and crawlers that run no scripts can read them. The whole file is
+ * 250 KB, so the rest stays out of the HTML.
+ */
+const $getChangelogHead = createServerFn({ method: "GET" })
+  .inputValidator(z.enum(["stable", "nightly"]))
+  .handler(async ({ data: channel }) => {
+    const known = heads.get(channel);
+    if (known && Date.now() - known.at <= HEAD_MS) return known.head;
+    try {
+      const res = await fetch(
+        `https://api.github.com/repos/${REPO_SLUG}/contents/CHANGELOG.md?ref=${channel === "nightly" ? "nightly" : "master"}`,
+        {
+          headers: {
+            Accept: "application/vnd.github.raw",
+            "User-Agent": "stroke-web (stroke.click)",
+            ...(env.GITHUB_TOKEN ? { Authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}),
+          },
+          signal: AbortSignal.timeout(4000),
+        },
+      );
+      if (!res.ok) throw new Error(`GitHub responded with ${res.status}`);
+      const head = splitChangelog(parseChangelog(await res.text()));
+      heads.set(channel, { at: Date.now(), head });
+      return head;
+    } catch (error) {
+      if (known) return known.head;
+      throw error;
+    }
+  });
+
+export const changelogHeadQueryOptions = (channel: ReleaseChannel = "stable") =>
+  queryOptions({
+    queryKey: ["changelog-head", channel],
+    queryFn: () => $getChangelogHead({ data: channel }),
+    staleTime: HEAD_MS,
+    retry: 1,
+  });

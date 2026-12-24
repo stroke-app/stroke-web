@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { CheckIcon, ChevronDownIcon, CopyIcon } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { ChevronDownIcon } from "lucide-react";
+import { lazy, Suspense, useState } from "react";
 
+import { Code } from "#/components/sdk/code";
 import { COMPETITORS, STROKE_FACTS } from "#/lib/competitors";
 import { SHIPPED_ENGINES } from "#/lib/engines";
-import { cn } from "#/lib/utils";
 
 /**
  * Interactive pieces a blog post can place with a line of its own:
@@ -261,26 +261,20 @@ const TOKEN = "<token from Stroke's MCP panel>";
 const URL = "http://127.0.0.1:4319/mcp";
 const MCP_CLIENTS = [
   {
-    id: "claude-code",
-    label: "Claude Code",
-    lang: "Terminal",
-    text: `claude mcp add --transport http stroke ${URL} --header "Authorization: Bearer ${TOKEN}"`,
+    name: "Claude Code",
+    code: `claude mcp add --transport http stroke ${URL} --header "Authorization: Bearer ${TOKEN}"`,
   },
   {
-    id: "claude",
-    label: "Claude Desktop",
-    lang: "claude_desktop_config.json",
-    text: JSON.stringify(
+    name: "Claude Desktop",
+    code: JSON.stringify(
       { mcpServers: { stroke: { url: URL, headers: { Authorization: `Bearer ${TOKEN}` } } } },
       null,
       2,
     ),
   },
   {
-    id: "vscode",
-    label: "VS Code",
-    lang: ".vscode/mcp.json",
-    text: JSON.stringify(
+    name: "VS Code",
+    code: JSON.stringify(
       {
         servers: {
           stroke: { type: "http", url: URL, headers: { Authorization: `Bearer ${TOKEN}` } },
@@ -290,50 +284,12 @@ const MCP_CLIENTS = [
       2,
     ),
   },
-] as const;
+];
 
 export function McpConfig() {
-  const [active, setActive] = useState(0);
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const id = setTimeout(() => setCopied(false), 1600);
-    return () => clearTimeout(id);
-  }, [copied]);
-  const c = MCP_CLIENTS[active];
   return (
     <div className="my-10">
-      <div className="-ml-3 flex items-center gap-0.5 pb-3" role="tablist" aria-label="MCP client">
-        {MCP_CLIENTS.map((m, i) => (
-          <button
-            key={m.id}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            onClick={() => setActive(i)}
-            className={cn(
-              "h-8 rounded-full px-2.5 text-[14px] whitespace-nowrap transition-[background-color,color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] sm:px-3",
-              i === active
-                ? "bg-ink/[0.08] text-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {m.label}
-          </button>
-        ))}
-        <span className="ms-auto hidden font-mono text-[12px] text-faint sm:inline">{c.lang}</span>
-        <button
-          type="button"
-          aria-label={copied ? "Copied" : "Copy"}
-          onClick={() => void navigator.clipboard.writeText(c.text).then(() => setCopied(true))}
-          className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out hover:bg-ink/[0.06] hover:text-foreground active:scale-[0.97]"
-        >
-          {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
-        </button>
-      </div>
-      <pre className="overflow-x-auto rounded-xl bg-card px-5 py-4 font-mono text-[13.5px] leading-[1.7] text-foreground">
-        <code>{c.text}</code>
-      </pre>
+      <Code label="MCP client" files={MCP_CLIENTS} />
       <p className="mt-3 text-[14px] text-faint">
         Stroke's MCP panel shows these with your token filled in, and has one-click install for
         Cursor and VS Code.
