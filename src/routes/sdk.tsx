@@ -365,6 +365,16 @@ function SdkPage() {
       />
       <div className={GUTTER}>
         <LiveStudio />
+        <p className="mx-auto mt-3 max-w-[44rem] px-6 text-center text-[15px] text-pretty text-muted-foreground">
+          The same shop runs on a server too, read-only on Cloudflare D1, at{" "}
+          <a
+            href="https://demo.stroke.click"
+            className="text-foreground underline underline-offset-4"
+          >
+            demo.stroke.click
+          </a>
+          .
+        </p>
       </div>
 
       <Section id="mount">

@@ -23,6 +23,8 @@ export const studio = createStudio({
 })
 ```
 
+[demo.stroke.click](https://demo.stroke.click) runs this way, over a made-up shop that anyone can read. [Its code](https://github.com/stroke-app/stroke/tree/nightly/examples/studio-d1) also limits what strangers can make D1 read.
+
 ## Durable Objects
 
 A Durable Object with SQLite has a database of its own. Make the studio inside the object and send it the requests:

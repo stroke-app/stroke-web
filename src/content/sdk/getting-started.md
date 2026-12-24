@@ -2,6 +2,8 @@ Stroke Studio is a database studio on a route of your own backend. Open `/studio
 
 It runs on Node.js 20.19 and later, Bun, Deno and Cloudflare Workers, with PostgreSQL, MySQL, MariaDB and SQLite. It has no dependencies, and it sends nothing anywhere.
 
+To look around first, open [demo.stroke.click](https://demo.stroke.click). It is a read-only studio over a made-up shop.
+
 ## Add it to your app
 
 Run this in the folder of your backend:
