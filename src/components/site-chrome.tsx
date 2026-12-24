@@ -39,6 +39,7 @@ const PRODUCT: MenuLink[] = [
   { label: "Web studio", body: "Your database in the browser", to: "/studio" },
   { label: "SDK", body: "The studio in your own backend", to: "/sdk" },
   { label: "MCP", body: "Your database in Claude and Cursor", to: "/docs/mcp" },
+  { label: "Agent skill", body: "Teach your agent to use Stroke", to: "/skill" },
   { label: "Themes", body: "Themes people made for the app", to: "/themes" },
 ];
 

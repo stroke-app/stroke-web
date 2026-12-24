@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeftIcon, CheckIcon } from "lucide-react";
 
 import { SmartDownloadButton } from "#/components/download-button";
-import { GUTTER, PageShell, Panel, siteButton } from "#/components/page";
+import { GUTTER, PageShell, siteButton } from "#/components/page";
 import { CATEGORY_LABEL, engineBySlug, ENGINES } from "#/lib/engines";
 import { seo } from "#/lib/seo";
 import { cn } from "#/lib/utils";
@@ -39,22 +39,12 @@ export const Route = createFileRoute("/databases/$engine")({
   component: EnginePage,
 });
 
-/** The real screen closest to each kind of database. */
-const SHOT: Record<string, { src: string; alt: string }> = {
-  relational: { src: "/shots/table.webp", alt: "A table open in Stroke's grid" },
-  document: { src: "/shots/mongo.webp", alt: "A MongoDB collection shown as a grid" },
-  "key-value": { src: "/shots/redis-keys.webp", alt: "Redis keys in Stroke" },
-  analytics: { src: "/shots/chart-bar.webp", alt: "A query result drawn as a bar chart" },
-  search: { src: "/shots/multi-result.webp", alt: "Query results in their own tabs" },
-};
-
 function EnginePage() {
   const { slug } = Route.useLoaderData();
   const e = engineBySlug(slug)!;
   const others = ENGINES.filter((x) => x.slug !== e.slug && x.status !== "soon")
     .sort((a, b) => Number(b.category === e.category) - Number(a.category === e.category))
     .slice(0, 6);
-  const shot = SHOT[e.category] ?? SHOT.relational!;
   const highlights = [
     ...e.highlights,
     `Ask the built-in AI about your ${e.name} data in plain words; it reads the schema first and asks before anything destructive`,
@@ -91,19 +81,10 @@ function EnginePage() {
             </Link>
           </div>
         </div>
-        <div className={GUTTER}>
-          <Panel className="aspect-[16/8]">
-            <img
-              src={shot.src}
-              alt={shot.alt}
-              className="block h-full w-full object-cover object-top-left"
-            />
-          </Panel>
-        </div>
       </section>
 
       <section aria-labelledby="what">
-        <div className={cn(GUTTER, "pt-16 pb-8 md:pt-20")}>
+        <div className={cn(GUTTER, "pt-8 pb-8 md:pt-10")}>
           <h2 id="what" className="text-[1.75rem] md:text-[2.25rem]">
             What you can do with {e.name}
           </h2>

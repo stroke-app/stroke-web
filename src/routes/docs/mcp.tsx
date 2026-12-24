@@ -241,6 +241,7 @@ function McpPage() {
         <div className="max-w-[42rem]">
           <NextLinks>
             <Link to="/docs">← Getting started</Link>
+            <Link to="/skill">The skill for agents →</Link>
             <Link to="/blog/$slug" params={{ slug: "give-ai-agents-database-access" }}>
               Giving an agent access safely →
             </Link>

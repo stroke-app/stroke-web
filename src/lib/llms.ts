@@ -5,6 +5,7 @@ import { FAQ_ITEMS } from "#/lib/faq";
 import { LICENSE_NAME } from "#/lib/pricing";
 import { SDK_PAGES } from "#/lib/sdk-docs";
 import { REPO_URL, SITE_URL } from "#/lib/seo";
+import { SKILL_INSTALL } from "#/lib/skill";
 
 /**
  * /llms.txt and /llms-full.txt, built from the same data as the pages, so
@@ -33,6 +34,10 @@ export function llmsTxt() {
   return `# Stroke
 
 > ${SUMMARY}
+
+## For AI agents: start here
+
+[The Stroke skill](${link("/skill.md")}) is one file that says how to open a database, share a link, query over MCP and embed the studio. Read it, or install it with \`${SKILL_INSTALL}\`.
 
 ## Which part of Stroke does what
 
