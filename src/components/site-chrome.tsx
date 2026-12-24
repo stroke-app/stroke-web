@@ -2,41 +2,24 @@ import { SiGithub } from "@icons-pack/react-simple-icons";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  ArrowRightIcon,
   ArrowUpRightIcon,
-  BookOpenIcon,
-  CheckIcon,
-  CopyIcon,
   DownloadIcon,
   StarIcon,
-  BotIcon,
   ChevronDownIcon,
-  ChevronRightIcon,
-  GitCompareArrowsIcon,
-  HeartIcon,
-  LayersIcon,
-  MapIcon,
   MenuIcon,
   MonitorIcon,
   MoonIcon,
-  NewspaperIcon,
-  PackageIcon,
-  PaletteIcon,
-  ScrollTextIcon,
-  ShieldCheckIcon,
   SunIcon,
-  TerminalSquareIcon,
   XIcon,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { FRAME, GUTTER, siteButton } from "#/components/page";
-import { SponsorsWall } from "#/components/sponsors-wall";
-import { StrokeAppTile, StrokeIcon } from "#/components/stroke-icon";
+import { SponsorButton } from "#/components/sponsor-goal";
+import { SponsorLogos } from "#/components/sponsor-logos";
+import { StrokeIcon } from "#/components/stroke-icon";
 import { useTheme } from "#/components/theme-provider";
 import { useAuth } from "#/lib/auth/hooks";
-import { ENGINES } from "#/lib/engines";
-import { latestReleaseQueryOptions } from "#/lib/latest-release";
 import { REPO_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
@@ -46,89 +29,30 @@ export { REPO_URL };
 export const TAGLINE =
   "Stroke is a native database client for engineers and analysts. Query, browse, and edit every database you run, in one fast app.";
 
-type IconType = React.ComponentType<{ className?: string; strokeWidth?: number }>;
-type MenuLink = {
-  label: string;
-  body: string;
-  icon: IconType;
-} & ({ to: React.ComponentProps<typeof Link>["to"]; href?: never } | { href: string; to?: never });
+type MenuLink = { label: string; body: string } & (
+  | { to: React.ComponentProps<typeof Link>["to"]; href?: never }
+  | { href: string; to?: never }
+);
 
 const PRODUCT: MenuLink[] = [
-  {
-    label: "Features",
-    body: "Every screen, with screenshots",
-    icon: LayersIcon,
-    to: "/features",
-  },
-  {
-    label: "AI and MCP",
-    body: "Claude, Cursor and Codex on your data",
-    icon: BotIcon,
-    to: "/docs/mcp",
-  },
-  {
-    label: "Web studio",
-    body: "Open a database in your browser",
-    icon: TerminalSquareIcon,
-    to: "/studio",
-  },
-  {
-    label: "Studio SDK",
-    body: "The studio on a route of your backend",
-    icon: PackageIcon,
-    to: "/sdk",
-  },
-  { label: "Themes", body: "Every theme the app ships", icon: PaletteIcon, to: "/themes" },
-  {
-    label: "Changelog",
-    body: "What changed in each release",
-    icon: ScrollTextIcon,
-    to: "/changelog",
-  },
-  { label: "Roadmap", body: "What I'm building next", icon: MapIcon, to: "/roadmap" },
+  { label: "Features", body: "What the desktop app does", to: "/features" },
+  { label: "Databases", body: "What Stroke does with each one", to: "/databases" },
+  { label: "Web studio", body: "Your database in the browser", to: "/studio" },
+  { label: "SDK", body: "The studio in your own backend", to: "/sdk" },
+  { label: "MCP", body: "Your database in Claude and Cursor", to: "/docs/mcp" },
+  { label: "Themes", body: "Themes people made for the app", to: "/themes" },
 ];
 
 const RESOURCES: MenuLink[] = [
-  {
-    label: "Documentation",
-    body: "Install, connect, get going",
-    icon: BookOpenIcon,
-    to: "/docs",
-  },
-  {
-    label: "SDK docs",
-    body: "Add the studio to your backend",
-    icon: PackageIcon,
-    to: "/docs/sdk",
-  },
-  { label: "Blog", body: "Releases and guides", icon: NewspaperIcon, to: "/blog" },
-  {
-    label: "Compare",
-    body: "Next to TablePlus and DBeaver",
-    icon: GitCompareArrowsIcon,
-    to: "/compare",
-  },
-  {
-    label: "Security",
-    body: "Where your data goes",
-    icon: ShieldCheckIcon,
-    to: "/security",
-  },
-  {
-    label: "MCP for agents",
-    body: "Claude Code, Codex, Cursor",
-    icon: BotIcon,
-    to: "/docs/mcp",
-  },
-  {
-    label: "GitHub",
-    body: "Source code and issues",
-    icon: SiGithub as IconType,
-    href: REPO_URL,
-  },
+  { label: "Documentation", body: "Install, connect, get going", to: "/docs" },
+  { label: "SDK docs", body: "Add the studio to your backend", to: "/docs/sdk" },
+  { label: "Changelog", body: "What changed in each release", to: "/changelog" },
+  { label: "Roadmap", body: "What I'm building next", to: "/roadmap" },
+  { label: "Compare", body: "Next to TablePlus and DBeaver", to: "/compare" },
+  { label: "Blog", body: "Releases and guides", to: "/blog" },
+  { label: "Security", body: "Where your data goes", to: "/security" },
+  { label: "GitHub", body: "Source code and issues", href: REPO_URL },
 ];
-
-type MenuId = "product" | "databases" | "resources";
 
 const THEMES = [
   { id: "system", label: "System theme", Icon: MonitorIcon },
@@ -235,25 +159,14 @@ function formatStars(n: number) {
 function MenuItem({ item, onPick }: { item: MenuLink; onPick: () => void }) {
   const inner = (
     <>
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-ink/[0.05] transition-colors duration-150 group-hover:bg-ink/[0.09]">
-        <item.icon
-          className="size-4 text-soft transition-colors group-hover:text-foreground"
-          strokeWidth={1.6}
-        />
-      </span>
-      <span className="min-w-0">
-        <span className="flex items-center gap-1 text-[14px] font-medium text-foreground">
-          {item.label}
-          <ArrowRightIcon className="size-3 -translate-x-1 opacity-0 transition-[opacity,translate] duration-150 group-hover:translate-x-0 group-hover:opacity-60" />
-        </span>
-        <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">
-          {item.body}
-        </span>
+      <span className="block text-[15px] font-medium text-foreground">{item.label}</span>
+      <span className="mt-0.5 block text-[13.5px] leading-snug text-muted-foreground">
+        {item.body}
       </span>
     </>
   );
   const cls =
-    "group -mx-2 flex items-center gap-3 rounded-lg px-2 py-2 transition-colors duration-150 hover:bg-ink/[0.04] focus-visible:bg-ink/[0.05] focus-visible:outline-none";
+    "block rounded-lg px-3 py-2 transition-colors duration-150 hover:bg-ink/[0.05] focus-visible:bg-ink/[0.05] focus-visible:outline-none";
   return item.href ? (
     <a href={item.href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onPick}>
       {inner}
@@ -265,199 +178,11 @@ function MenuItem({ item, onPick }: { item: MenuLink; onPick: () => void }) {
   );
 }
 
-/** The card on the left of a menu: one place worth going, said plainly. */
-function Spotlight({
-  to,
-  icon: Icon,
-  eyebrow,
-  title,
-  body,
-  onPick,
-}: {
-  to: React.ComponentProps<typeof Link>["to"];
-  icon: IconType;
-  eyebrow: string;
-  title: string;
-  body: string;
-  onPick: () => void;
-}) {
-  return (
-    <Link
-      to={to}
-      onClick={onPick}
-      className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl bg-card p-4 transition-colors duration-150 hover:bg-accent"
-    >
-      <span
-        aria-hidden="true"
-        className="absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(245_180_0/0.16),transparent)] transition-opacity duration-300 group-hover:opacity-80"
-      />
-      <span className="flex size-9 items-center justify-center rounded-lg bg-ink/[0.06] text-foreground">
-        <Icon className="size-[18px]" strokeWidth={1.6} />
-      </span>
-      <span className="mt-auto pt-8 text-[12px] font-medium text-[var(--link)]">{eyebrow}</span>
-      <span className="mt-1 text-[15px] leading-snug font-medium text-foreground">{title}</span>
-      <span className="mt-1.5 text-[13px] leading-snug text-muted-foreground">{body}</span>
-      <span className="mt-3 flex items-center gap-1 text-[13px] font-medium text-foreground">
-        Open
-        <ArrowRightIcon className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-      </span>
-    </Link>
-  );
-}
-
-/** The install one-liner in the Resources menu. */
-function MenuInstall() {
-  const [copied, setCopied] = useState(false);
-  const command = "curl -fsSL https://stroke.click/install.sh | sh";
-  return (
-    <button
-      type="button"
-      onClick={() =>
-        void navigator.clipboard?.writeText(command).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1500);
-        })
-      }
-      className="group flex w-full items-center gap-2.5 rounded-full bg-card px-4 py-2.5 text-left font-mono text-[12.5px] transition-colors hover:bg-accent"
-      aria-label={copied ? "Copied" : `Copy ${command}`}
-    >
-      <span className="text-faint select-none">$</span>
-      <span className="min-w-0 flex-1 truncate text-soft">{command}</span>
-      {copied ? (
-        <CheckIcon className="size-3.5 shrink-0 text-foreground" />
-      ) : (
-        <CopyIcon className="size-3.5 shrink-0 text-muted-foreground group-hover:text-foreground" />
-      )}
-    </button>
-  );
-}
-
-const MENU_GROUPS: { label: string; cats: string[] }[] = [
-  { label: "Relational", cats: ["relational"] },
-  { label: "Documents, keys, graphs", cats: ["document", "key-value", "graph"] },
-  { label: "Analytics, search, time", cats: ["analytics", "search", "time-series"] },
-];
-
-function MenuPanel({ id, onPick }: { id: MenuId; onPick: () => void }) {
-  if (id === "databases") {
-    return (
-      <div>
-        <div className="grid grid-cols-3 gap-x-6 p-3">
-          {MENU_GROUPS.map((g) => (
-            <div key={g.label}>
-              <p className="px-2 pt-1 pb-2 text-[11px] font-medium tracking-[0.06em] text-faint uppercase">
-                {g.label}
-              </p>
-              <ul className="grid grid-cols-1">
-                {ENGINES.filter((e) => g.cats.includes(e.category) && e.status !== "soon").map(
-                  (e) => (
-                    <li key={e.slug}>
-                      <Link
-                        to="/databases/$engine"
-                        params={{ engine: e.slug }}
-                        onClick={onPick}
-                        className="group flex h-9 items-center gap-2.5 rounded-md px-2 text-[13.5px] text-soft transition-colors duration-150 hover:bg-ink/[0.05] hover:text-foreground focus-visible:bg-ink/[0.05] focus-visible:outline-none"
-                      >
-                        <span
-                          className="flex size-6 shrink-0 items-center justify-center rounded-md"
-                          style={{ background: `color-mix(in oklch, ${e.color} 14%, transparent)` }}
-                        >
-                          <e.Icon className="size-3.5" color={e.color} />
-                        </span>
-                        <span className="truncate">{e.name}</span>
-                        {e.status === "beta" && (
-                          <span className="ml-auto text-[11px] text-faint">Beta</span>
-                        )}
-                      </Link>
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-between gap-6 rounded-b-[22px] border-t border-border bg-[var(--band)] px-5 py-3">
-          <p className="text-[13px] text-muted-foreground">
-            Connect in one click from Neon, Supabase, PlanetScale, Turso and more.
-          </p>
-          <Link
-            to="/databases"
-            onClick={onPick}
-            className="group flex shrink-0 items-center gap-1 text-[13px] font-medium text-foreground"
-          >
-            All {ENGINES.filter((e) => e.status !== "soon").length} databases
-            <ArrowRightIcon className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </div>
-    );
-  }
-  const product = id === "product";
-  return (
-    <div>
-      <div className="grid grid-cols-[13rem_minmax(0,1fr)] gap-5 p-3">
-        {product ? (
-          <Spotlight
-            to="/features"
-            icon={LayersIcon}
-            eyebrow="Tour"
-            title="Every feature, screen by screen"
-            body="The grid, the editor, schema, charts, AI and admin."
-            onPick={onPick}
-          />
-        ) : (
-          <Spotlight
-            to="/docs"
-            icon={BookOpenIcon}
-            eyebrow="Start here"
-            title="From download to your first query"
-            body="Four steps, about a minute."
-            onPick={onPick}
-          />
-        )}
-        <ul className="grid grid-cols-2 content-start gap-x-4 gap-y-0.5">
-          {(product ? PRODUCT : RESOURCES).map((item) => (
-            <li key={item.label}>
-              <MenuItem item={item} onPick={onPick} />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="flex items-center gap-4 rounded-b-[22px] border-t border-border bg-[var(--band)] px-5 py-3">
-        {product ? (
-          <>
-            <p className="shrink-0 text-[13px] text-muted-foreground">
-              Or install it from a terminal
-            </p>
-            <div className="min-w-0 flex-1">
-              <MenuInstall />
-            </div>
-          </>
-        ) : (
-          <>
-            <HeartIcon className="size-4 shrink-0 text-[#e5484d]" strokeWidth={1.8} />
-            <p className="min-w-0 flex-1 text-[13px] text-muted-foreground">
-              Stroke is built by one developer. Sponsors pay for signed builds on macOS and Windows.
-            </p>
-            <Link
-              to="/sponsors"
-              onClick={onPick}
-              className="group flex shrink-0 items-center gap-1 text-[13px] font-medium text-foreground"
-            >
-              Sponsor
-              <ArrowRightIcon className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-            </Link>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
-const MENUS: { id: MenuId; label: string }[] = [
-  { id: "product", label: "Product" },
-  { id: "resources", label: "Resources" },
-];
+const MENUS = [
+  { id: "product", label: "Product", items: PRODUCT },
+  { id: "resources", label: "Resources", items: RESOURCES },
+] as const;
+type MenuId = (typeof MENUS)[number]["id"];
 
 export function SiteHeader() {
   const { user } = useAuth();
@@ -631,11 +356,15 @@ export function SiteHeader() {
             onMouseEnter={() => closeTimer.current && clearTimeout(closeTimer.current)}
             className="absolute inset-x-0 top-full hidden pt-2 md:block"
           >
-            <div className={cn(FRAME, "flex justify-center px-4 lg:px-10")}>
-              <div className="w-full max-w-[52rem] animate-in rounded-[22px] bg-popover shadow-[var(--shadow-float)] duration-200 fade-in-0 slide-in-from-top-1">
-                <div key={menu} className="animate-in duration-150 fade-in-0">
-                  <MenuPanel id={menu} onPick={() => setMenu(null)} />
-                </div>
+            <div className={cn(FRAME, "flex justify-end px-4 lg:px-10")}>
+              <div className="w-full max-w-[34rem] animate-in rounded-2xl bg-popover shadow-[var(--shadow-float)] duration-200 fade-in-0 slide-in-from-top-1">
+                <ul className="grid grid-cols-2 gap-x-1 gap-y-0.5 p-2">
+                  {MENUS.find((m) => m.id === menu)!.items.map((item) => (
+                    <li key={item.label}>
+                      <MenuItem item={item} onPick={() => setMenu(null)} />
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -647,21 +376,15 @@ export function SiteHeader() {
             aria-label="Main"
             className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background px-6 pt-4 pb-8 md:hidden"
           >
-            {[
-              { title: "Product", items: PRODUCT },
-              { title: "Resources", items: RESOURCES },
-            ].map((group) => (
-              <div key={group.title} className="mb-6">
-                <p className="mb-2 text-[12px] font-medium text-faint">{group.title}</p>
+            {MENUS.map((group) => (
+              <div key={group.id} className="-mx-3 mb-6">
+                <p className="mb-2 px-3 text-[13px] text-faint">{group.label}</p>
                 {group.items.map((item) => (
                   <MenuItem key={item.label} item={item} onPick={() => setMobile(false)} />
                 ))}
               </div>
             ))}
             <div className="flex flex-col gap-2 border-t border-border pt-6">
-              <Link to="/databases" className={siteButton({ variant: "secondary" })}>
-                Databases
-              </Link>
               <Link to="/pricing" className={siteButton({ variant: "secondary" })}>
                 Pricing
               </Link>
@@ -690,11 +413,12 @@ const FOOTER: { title: string; links: FooterLink[] }[] = [
     title: "Product",
     links: [
       { label: "Features", to: "/features" },
-      { label: "Pricing", to: "/pricing" },
       { label: "Databases", to: "/databases" },
-      { label: "Changelog", to: "/changelog" },
-      { label: "Roadmap", to: "/roadmap" },
+      { label: "Web studio", to: "/studio" },
+      { label: "SDK", to: "/sdk" },
+      { label: "MCP", to: "/docs/mcp" },
       { label: "Themes", to: "/themes" },
+      { label: "Pricing", to: "/pricing" },
     ],
   },
   {
@@ -711,7 +435,8 @@ const FOOTER: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Docs", to: "/docs" },
       { label: "SDK docs", to: "/docs/sdk" },
-      { label: "MCP setup", to: "/docs/mcp" },
+      { label: "Changelog", to: "/changelog" },
+      { label: "Roadmap", to: "/roadmap" },
       { label: "Blog", to: "/blog" },
       { label: "Compare", to: "/compare" },
       { label: "Sponsor", to: "/sponsors" },
@@ -730,86 +455,25 @@ const FOOTER: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
-const FACTS = [
-  { label: "Price", value: "Free", note: "Open source, Apache-2.0" },
-  { label: "Runs on", value: "3 systems", note: "macOS, Windows, Linux" },
-  { label: "Telemetry", value: "None", note: "No account needed" },
-  { label: "Credentials", value: "Local", note: "In your OS keychain" },
-];
-
-/** The version and platforms under the closing button, from the latest release. */
-function ClosingVersion() {
-  const { data: release } = useQuery(latestReleaseQueryOptions());
-  return (
-    <p className="mt-6 text-[15px] text-muted-foreground">
-      {release ? `Version ${release.tag_name.replace(/^v/, "")} · ` : ""}Apple Silicon and Intel ·
-      Windows · Linux
-    </p>
-  );
-}
-
 export function SiteFooter() {
   return (
     <footer>
-      <SponsorsWall />
+      <SponsorLogos />
 
-      {/* The last call, Apple style: the icon, a two-line headline, the
-          button, the version, then four facts in a row. */}
-      <div
-        className={cn(FRAME, GUTTER, "flex flex-col items-center pt-28 pb-20 text-center md:pt-36")}
-      >
-        <span className="relative">
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 scale-150 rounded-full bg-[radial-gradient(closest-side,rgb(255_193_7/0.35),transparent)] blur-2xl"
-          />
-          <StrokeAppTile className="size-24 rounded-[24px] shadow-[0_18px_40px_-14px_rgb(0_0_0/0.45)] md:size-28 md:rounded-[28px]" />
-        </span>
-        <p className="mt-10 text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.045em] text-balance md:text-[4rem]">
-          Open your first database.
-          <span className="title-sub block">Keep it on your machine.</span>
+      <div className={cn(FRAME, GUTTER, "flex flex-col items-center pb-28 text-center md:pb-36")}>
+        <p className="text-[2rem] leading-[1.1] font-semibold tracking-[-0.04em] text-balance md:text-[2.75rem]">
+          Try it on one of your databases
         </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
-          <Link to="/download" className={cn(siteButton({ size: "lg" }), "h-14 px-8 text-[18px]")}>
-            <DownloadIcon className="size-5" strokeWidth={2.2} />
+        <p className="mt-4 text-[17px] text-muted-foreground">
+          Free and open source, for macOS, Windows and Linux.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link to="/download" className={siteButton({ size: "lg" })}>
+            <DownloadIcon className="size-[18px]" strokeWidth={2.2} />
             Download Stroke
           </Link>
-          <Link
-            to="/features"
-            className="group inline-flex items-center gap-1 text-[18px] font-medium text-[var(--link)] hover:underline hover:underline-offset-4"
-          >
-            Explore every feature
-            <ChevronRightIcon
-              className="size-[18px] transition-transform duration-150 group-hover:translate-x-0.5"
-              strokeWidth={2}
-            />
-          </Link>
+          <SponsorButton variant="secondary" label="Sponsor" />
         </div>
-        <ClosingVersion />
-        <div className="mt-6 w-full max-w-[23rem]">
-          <MenuInstall />
-        </div>
-
-        <dl className="mt-20 grid w-full grid-cols-2 border-y border-border md:grid-cols-4">
-          {FACTS.map((f, i) => (
-            <div
-              key={f.label}
-              className={cn(
-                "flex flex-col items-center px-4 py-8",
-                i % 2 === 1 && "border-l border-border",
-                i >= 2 && "max-md:border-t md:border-l",
-              )}
-            >
-              <dt className="text-[12px] font-medium tracking-[0.12em] text-faint uppercase">
-                {f.label}
-              </dt>
-              <dd className="mt-2 text-[1.6rem] leading-tight font-semibold tracking-[-0.03em]">
-                {f.value}
-              </dd>
-              <dd className="mt-1 text-[14px] text-muted-foreground">{f.note}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
       <div className="border-t border-border bg-[var(--band)]">

@@ -1,15 +1,10 @@
-import { SiApple } from "@icons-pack/react-simple-icons";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { ArrowRightIcon, HeartIcon } from "lucide-react";
+import { HeartIcon } from "lucide-react";
 
-import { WindowsLogo } from "#/components/download-targets";
 import { siteButton } from "#/components/page";
 import { SIGNING_GOAL_USD, SIGNING_GOALS, SPONSOR_URL } from "#/lib/sponsors";
 import { sponsorStatusQueryOptions } from "#/lib/sponsors/functions";
 import { cn } from "#/lib/utils";
-
-const GOAL_ICON = { apple: SiApple, windows: WindowsLogo } as const;
 
 export function formatUsd(cents: number) {
   const usd = cents / 100;
@@ -63,21 +58,16 @@ export function SponsorProgress({ className }: { className?: string }) {
   );
 }
 
-/**
- * Where sponsoring happens: the Dodo checkout when the product exists, GitHub
- * Sponsors otherwise. `external` says to open it in a new tab.
- */
-export function useSponsorLink() {
-  const { data } = useQuery(sponsorStatusQueryOptions());
-  return { href: data?.checkoutUrl ?? SPONSOR_URL, external: !data?.checkoutUrl };
-}
-
 /** The sponsor button: Dodo checkout when the product exists, GitHub Sponsors otherwise. */
 export function SponsorButton({
   size = "lg",
+  variant,
+  label = "Sponsor any amount",
   className,
 }: {
   size?: "md" | "lg";
+  variant?: "primary" | "secondary";
+  label?: string;
   className?: string;
 }) {
   const { data } = useQuery(sponsorStatusQueryOptions());
@@ -87,65 +77,10 @@ export function SponsorButton({
       href={href}
       target={data?.checkoutUrl ? undefined : "_blank"}
       rel="noopener noreferrer"
-      className={cn(siteButton({ size }), className)}
+      className={cn(siteButton({ size, variant }), className)}
     >
       <HeartIcon className="size-4" />
-      Sponsor any amount
+      {label}
     </a>
-  );
-}
-
-/** Home page band: why, how far along, and the button, as one warm card. */
-export function SponsorBand() {
-  return (
-    <section aria-labelledby="sponsor-title" className="mt-32 px-5 sm:px-8 md:mt-44 lg:px-10">
-      <div className="grid grid-cols-1 gap-10 rounded-[32px] bg-card p-8 md:p-12 lg:grid-cols-2 lg:gap-14">
-        <div>
-          <p className="flex items-center gap-2 text-[14px] font-medium text-[var(--link)]">
-            <HeartIcon className="size-[15px]" strokeWidth={2} />
-            Sponsor
-          </p>
-          <h2 id="sponsor-title" className="mt-3 text-[2rem] text-balance md:text-[2.5rem]">
-            Help sign Stroke.
-            <span className="title-sub block">On Mac and Windows.</span>
-          </h2>
-          <p className="mt-5 max-w-md text-[16px] leading-[1.6] text-pretty text-muted-foreground">
-            <span className="text-foreground">Signed apps install without scary warnings.</span> The
-            certificates cost ${SIGNING_GOAL_USD} a year. Give any amount and it goes straight to
-            them.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <SponsorButton />
-            <Link
-              to="/sponsors"
-              className="group inline-flex items-center gap-1 text-[16px] font-medium text-[var(--link)] hover:underline hover:underline-offset-4"
-            >
-              Where it goes
-              <ArrowRightIcon className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
-        <div className="flex flex-col justify-center gap-6">
-          <SponsorProgress />
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {SIGNING_GOALS.map((g) => {
-              const Icon = GOAL_ICON[g.id];
-              return (
-                <li key={g.id} className="rounded-2xl bg-raised p-5 shadow-[var(--shadow-card)]">
-                  <Icon className="size-4 text-soft" />
-                  <p className="mt-4 text-[14px] font-semibold">
-                    {g.title}{" "}
-                    <span className="font-normal text-muted-foreground">· ${g.usd}/yr</span>
-                  </p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-pretty text-muted-foreground">
-                    {g.body}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
-    </section>
   );
 }
