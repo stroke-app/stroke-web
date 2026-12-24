@@ -55,11 +55,15 @@ import { Route as ApiChangelogRouteImport } from './routes/api/changelog'
 import { Route as AdminReviewsRouteImport } from './routes/admin/reviews'
 import { Route as GuestSignupRouteImport } from './routes/_guest/signup'
 import { Route as GuestLoginRouteImport } from './routes/_guest/login'
+import { Route as DocsSdkRouteRouteImport } from './routes/docs/sdk/route'
 import { Route as AuthAppRouteRouteImport } from './routes/_auth/app/route'
+import { Route as DocsSdkIndexRouteImport } from './routes/docs/sdk/index'
 import { Route as ApiSharesIndexRouteImport } from './routes/api/shares/index'
 import { Route as ApiHostsIndexRouteImport } from './routes/api/hosts/index'
 import { Route as AuthAppIndexRouteImport } from './routes/_auth/app/index'
 import { Route as SponsorsFoundingTokenRouteImport } from './routes/sponsors_.founding.$token'
+import { Route as DocsSdkChar123slugChar125DotmdRouteImport } from './routes/docs/sdk/{$slug}[.]md'
+import { Route as DocsSdkSlugRouteImport } from './routes/docs/sdk/$slug'
 import { Route as ApiWebhooksProviderRouteImport } from './routes/api/webhooks/$provider'
 import { Route as ApiSyncPushRouteImport } from './routes/api/sync/push'
 import { Route as ApiSyncKeyRouteImport } from './routes/api/sync/key'
@@ -334,10 +338,20 @@ const GuestLoginRoute = GuestLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => GuestRouteRoute,
 } as any)
+const DocsSdkRouteRoute = DocsSdkRouteRouteImport.update({
+  id: '/docs/sdk',
+  path: '/docs/sdk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthAppRouteRoute = AuthAppRouteRouteImport.update({
   id: '/app',
   path: '/app',
   getParentRoute: () => AuthRouteRoute,
+} as any)
+const DocsSdkIndexRoute = DocsSdkIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsSdkRouteRoute,
 } as any)
 const ApiSharesIndexRoute = ApiSharesIndexRouteImport.update({
   id: '/api/shares/',
@@ -358,6 +372,17 @@ const SponsorsFoundingTokenRoute = SponsorsFoundingTokenRouteImport.update({
   id: '/sponsors_/founding/$token',
   path: '/sponsors/founding/$token',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DocsSdkChar123slugChar125DotmdRoute =
+  DocsSdkChar123slugChar125DotmdRouteImport.update({
+    id: '/{$slug}.md',
+    path: '/{$slug}.md',
+    getParentRoute: () => DocsSdkRouteRoute,
+  } as any)
+const DocsSdkSlugRoute = DocsSdkSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => DocsSdkRouteRoute,
 } as any)
 const ApiWebhooksProviderRoute = ApiWebhooksProviderRouteImport.update({
   id: '/api/webhooks/$provider',
@@ -610,6 +635,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/themes': typeof ThemesRoute
   '/app': typeof AuthAppRouteRouteWithChildren
+  '/docs/sdk': typeof DocsSdkRouteRouteWithChildren
   '/login': typeof GuestLoginRoute
   '/signup': typeof GuestSignupRoute
   '/admin/reviews': typeof AdminReviewsRoute
@@ -664,10 +690,13 @@ export interface FileRoutesByFullPath {
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/docs/sdk/$slug': typeof DocsSdkSlugRoute
+  '/docs/sdk/{$slug}.md': typeof DocsSdkChar123slugChar125DotmdRoute
   '/sponsors/founding/$token': typeof SponsorsFoundingTokenRoute
   '/app/': typeof AuthAppIndexRoute
   '/api/hosts/': typeof ApiHostsIndexRoute
   '/api/shares/': typeof ApiSharesIndexRoute
+  '/docs/sdk/': typeof DocsSdkIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
   '/api/admin/license/revoke': typeof ApiAdminLicenseRevokeRoute
@@ -759,10 +788,13 @@ export interface FileRoutesByTo {
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/docs/sdk/$slug': typeof DocsSdkSlugRoute
+  '/docs/sdk/{$slug}.md': typeof DocsSdkChar123slugChar125DotmdRoute
   '/sponsors/founding/$token': typeof SponsorsFoundingTokenRoute
   '/app': typeof AuthAppIndexRoute
   '/api/hosts': typeof ApiHostsIndexRoute
   '/api/shares': typeof ApiSharesIndexRoute
+  '/docs/sdk': typeof DocsSdkIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
   '/api/admin/license/revoke': typeof ApiAdminLicenseRevokeRoute
@@ -804,6 +836,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/themes': typeof ThemesRoute
   '/_auth/app': typeof AuthAppRouteRouteWithChildren
+  '/docs/sdk': typeof DocsSdkRouteRouteWithChildren
   '/_guest/login': typeof GuestLoginRoute
   '/_guest/signup': typeof GuestSignupRoute
   '/admin/reviews': typeof AdminReviewsRoute
@@ -858,10 +891,13 @@ export interface FileRoutesById {
   '/api/sync/key': typeof ApiSyncKeyRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/api/webhooks/$provider': typeof ApiWebhooksProviderRoute
+  '/docs/sdk/$slug': typeof DocsSdkSlugRoute
+  '/docs/sdk/{$slug}.md': typeof DocsSdkChar123slugChar125DotmdRoute
   '/sponsors_/founding/$token': typeof SponsorsFoundingTokenRoute
   '/_auth/app/': typeof AuthAppIndexRoute
   '/api/hosts/': typeof ApiHostsIndexRoute
   '/api/shares/': typeof ApiSharesIndexRoute
+  '/docs/sdk/': typeof DocsSdkIndexRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
   '/api/admin/license/revoke': typeof ApiAdminLicenseRevokeRoute
@@ -902,6 +938,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/themes'
     | '/app'
+    | '/docs/sdk'
     | '/login'
     | '/signup'
     | '/admin/reviews'
@@ -956,10 +993,13 @@ export interface FileRouteTypes {
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/docs/sdk/$slug'
+    | '/docs/sdk/{$slug}.md'
     | '/sponsors/founding/$token'
     | '/app/'
     | '/api/hosts/'
     | '/api/shares/'
+    | '/docs/sdk/'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
     | '/api/admin/license/revoke'
@@ -1051,10 +1091,13 @@ export interface FileRouteTypes {
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/docs/sdk/$slug'
+    | '/docs/sdk/{$slug}.md'
     | '/sponsors/founding/$token'
     | '/app'
     | '/api/hosts'
     | '/api/shares'
+    | '/docs/sdk'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
     | '/api/admin/license/revoke'
@@ -1095,6 +1138,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/themes'
     | '/_auth/app'
+    | '/docs/sdk'
     | '/_guest/login'
     | '/_guest/signup'
     | '/admin/reviews'
@@ -1149,10 +1193,13 @@ export interface FileRouteTypes {
     | '/api/sync/key'
     | '/api/sync/push'
     | '/api/webhooks/$provider'
+    | '/docs/sdk/$slug'
+    | '/docs/sdk/{$slug}.md'
     | '/sponsors_/founding/$token'
     | '/_auth/app/'
     | '/api/hosts/'
     | '/api/shares/'
+    | '/docs/sdk/'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
     | '/api/admin/license/revoke'
@@ -1193,6 +1240,7 @@ export interface RootRouteChildren {
   StudioRoute: typeof StudioRoute
   TermsRoute: typeof TermsRoute
   ThemesRoute: typeof ThemesRoute
+  DocsSdkRouteRoute: typeof DocsSdkRouteRouteWithChildren
   AdminReviewsRoute: typeof AdminReviewsRoute
   ApiChangelogRoute: typeof ApiChangelogRoute
   ApiMeRoute: typeof ApiMeRoute
@@ -1578,12 +1626,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuestLoginRouteImport
       parentRoute: typeof GuestRouteRoute
     }
+    '/docs/sdk': {
+      id: '/docs/sdk'
+      path: '/docs/sdk'
+      fullPath: '/docs/sdk'
+      preLoaderRoute: typeof DocsSdkRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth/app': {
       id: '/_auth/app'
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AuthAppRouteRouteImport
       parentRoute: typeof AuthRouteRoute
+    }
+    '/docs/sdk/': {
+      id: '/docs/sdk/'
+      path: '/'
+      fullPath: '/docs/sdk/'
+      preLoaderRoute: typeof DocsSdkIndexRouteImport
+      parentRoute: typeof DocsSdkRouteRoute
     }
     '/api/shares/': {
       id: '/api/shares/'
@@ -1612,6 +1674,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/sponsors/founding/$token'
       preLoaderRoute: typeof SponsorsFoundingTokenRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/docs/sdk/{$slug}.md': {
+      id: '/docs/sdk/{$slug}.md'
+      path: '/{$slug}.md'
+      fullPath: '/docs/sdk/{$slug}.md'
+      preLoaderRoute: typeof DocsSdkChar123slugChar125DotmdRouteImport
+      parentRoute: typeof DocsSdkRouteRoute
+    }
+    '/docs/sdk/$slug': {
+      id: '/docs/sdk/$slug'
+      path: '/$slug'
+      fullPath: '/docs/sdk/$slug'
+      preLoaderRoute: typeof DocsSdkSlugRouteImport
+      parentRoute: typeof DocsSdkRouteRoute
     }
     '/api/webhooks/$provider': {
       id: '/api/webhooks/$provider'
@@ -1979,6 +2055,22 @@ const GuestRouteRouteWithChildren = GuestRouteRoute._addFileChildren(
   GuestRouteRouteChildren,
 )
 
+interface DocsSdkRouteRouteChildren {
+  DocsSdkSlugRoute: typeof DocsSdkSlugRoute
+  DocsSdkChar123slugChar125DotmdRoute: typeof DocsSdkChar123slugChar125DotmdRoute
+  DocsSdkIndexRoute: typeof DocsSdkIndexRoute
+}
+
+const DocsSdkRouteRouteChildren: DocsSdkRouteRouteChildren = {
+  DocsSdkSlugRoute: DocsSdkSlugRoute,
+  DocsSdkChar123slugChar125DotmdRoute: DocsSdkChar123slugChar125DotmdRoute,
+  DocsSdkIndexRoute: DocsSdkIndexRoute,
+}
+
+const DocsSdkRouteRouteWithChildren = DocsSdkRouteRoute._addFileChildren(
+  DocsSdkRouteRouteChildren,
+)
+
 interface ApiBackupsJobsRouteChildren {
   ApiBackupsJobsIdRoute: typeof ApiBackupsJobsIdRoute
 }
@@ -2052,6 +2144,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudioRoute: StudioRoute,
   TermsRoute: TermsRoute,
   ThemesRoute: ThemesRoute,
+  DocsSdkRouteRoute: DocsSdkRouteRouteWithChildren,
   AdminReviewsRoute: AdminReviewsRoute,
   ApiChangelogRoute: ApiChangelogRoute,
   ApiMeRoute: ApiMeRoute,

@@ -1,0 +1,67 @@
+For the App Router, tested with Next.js 16.
+
+## Set it up
+
+```sh tab="npm"
+npm install stroke-studio
+npx stroke-studio init
+```
+
+```sh tab="pnpm"
+pnpm add stroke-studio
+pnpm exec stroke-studio init
+```
+
+```sh tab="bun"
+bun add stroke-studio
+bunx stroke-studio init
+```
+
+The command writes the files below and a password. Files that exist already are left alone. Start the app and open `/studio`.
+
+## The files
+
+This is what `init` writes for a project with `pg`. The password goes to `.env.local`.
+
+```ts file="lib/studio.ts"
+import pg from 'pg'
+import { createStudio } from 'stroke-studio'
+
+export const studio = createStudio({
+  db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
+  password: process.env.STUDIO_PASSWORD,
+  // People can look and run SELECT. This lets them edit too:
+  // write: true,
+})
+```
+
+```ts file="app/studio/[[...path]]/route.ts"
+import { toNextJsHandler } from 'stroke-studio/next-js'
+import { studio } from '../../../lib/studio'
+
+export const { GET, POST } = toNextJsHandler(studio)
+```
+
+The studio starts read-only. Set `write: true` to allow edits.
+
+## Use your own sign-in
+
+The first argument of `auth` is the web `Request` and the second is the route context. Next.js puts no session on either, so read it from the request:
+
+```ts file="lib/studio.ts"
+export const studio = createStudio({
+  db: pool,
+  auth: async (request) => {
+    const session = await auth.api.getSession({ headers: request.headers })
+    return session?.user.role === 'admin' && { user: session.user.email, write: true }
+  },
+})
+```
+
+[Sign-in](/docs/sdk/sign-in) has every way to decide who gets in.
+
+## Good to know
+
+- Keep the double brackets in `[[...path]]`. With single brackets, `/studio` itself is a 404.
+- `next build` works without `STUDIO_PASSWORD`. The server needs it when it starts.
+- On Vercel, pass a client and not a connection string. The bundler has to see the import of the client.

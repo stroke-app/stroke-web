@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import {
   GUTTER,
@@ -356,9 +356,9 @@ function SdkPage() {
             <a href="#mount" className={siteButton({ size: "lg" })}>
               Add it to your app
             </a>
-            <a href={REPO} className={siteButton({ size: "lg", variant: "secondary" })}>
-              Read the source
-            </a>
+            <Link to="/docs/sdk" className={siteButton({ size: "lg", variant: "secondary" })}>
+              Read the docs
+            </Link>
           </>
         }
         note="Apache-2.0. Node, Bun, Deno and Cloudflare Workers."
@@ -501,6 +501,9 @@ function SdkPage() {
             className={siteButton({ size: "lg", variant: "secondary" })}
           >
             View on npm
+          </a>
+          <a href={REPO} className={siteButton({ size: "lg", variant: "secondary" })}>
+            Read the source
           </a>
         </div>
       </Section>

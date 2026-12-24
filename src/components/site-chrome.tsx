@@ -95,6 +95,12 @@ const RESOURCES: MenuLink[] = [
     icon: BookOpenIcon,
     to: "/docs",
   },
+  {
+    label: "SDK docs",
+    body: "Add the studio to your backend",
+    icon: PackageIcon,
+    to: "/docs/sdk",
+  },
   { label: "Blog", body: "Releases and guides", icon: NewspaperIcon, to: "/blog" },
   {
     label: "Compare",
@@ -704,6 +710,7 @@ const FOOTER: { title: string; links: FooterLink[] }[] = [
     title: "Resources",
     links: [
       { label: "Docs", to: "/docs" },
+      { label: "SDK docs", to: "/docs/sdk" },
       { label: "MCP setup", to: "/docs/mcp" },
       { label: "Blog", to: "/blog" },
       { label: "Compare", to: "/compare" },
