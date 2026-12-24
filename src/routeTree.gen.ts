@@ -14,6 +14,8 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as Stroke3RouteImport } from './routes/stroke-3'
 import { Route as SponsorsRouteImport } from './routes/sponsors'
+import { Route as SkillDotmdRouteImport } from './routes/skill[.]md'
+import { Route as SkillRouteImport } from './routes/skill'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SdkRouteImport } from './routes/sdk'
@@ -95,6 +97,7 @@ import { Route as AuthAppReviewsRouteImport } from './routes/_auth/app/reviews'
 import { Route as AuthAppDownloadsRouteImport } from './routes/_auth/app/downloads'
 import { Route as AuthAppBillingRouteImport } from './routes/_auth/app/billing'
 import { Route as AuthAppBackupsRouteImport } from './routes/_auth/app/backups'
+import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './routes/[.]well-known.agent-skills.index[.]json'
 import { Route as ApiAdminFoundingIndexRouteImport } from './routes/api/admin/founding/index'
 import { Route as ApiSharesIdContentRouteImport } from './routes/api/shares/$id.content'
 import { Route as ApiBackupsRunsIdRouteImport } from './routes/api/backups/runs.$id'
@@ -107,6 +110,7 @@ import { Route as ApiAdminLicenseUnrevokeRouteImport } from './routes/api/admin/
 import { Route as ApiAdminLicenseRevokeRouteImport } from './routes/api/admin/license/revoke'
 import { Route as ApiAdminLicenseInfoRouteImport } from './routes/api/admin/license/info'
 import { Route as ApiAdminLicenseDevicesRouteImport } from './routes/api/admin/license/devices'
+import { Route as DotwellKnownAgentSkillsStrokeSKILLDotmdRouteImport } from './routes/[.]well-known.agent-skills.stroke.SKILL[.]md'
 import { Route as ApiBackupsRunsIdDownloadRouteImport } from './routes/api/backups/runs.$id.download'
 import { Route as ApiBackupsRunsIdPartsNRouteImport } from './routes/api/backups/runs.$id.parts.$n'
 
@@ -133,6 +137,16 @@ const Stroke3Route = Stroke3RouteImport.update({
 const SponsorsRoute = SponsorsRouteImport.update({
   id: '/sponsors',
   path: '/sponsors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillDotmdRoute = SkillDotmdRouteImport.update({
+  id: '/skill.md',
+  path: '/skill.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillRoute = SkillRouteImport.update({
+  id: '/skill',
+  path: '/skill',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -539,6 +553,12 @@ const AuthAppBackupsRoute = AuthAppBackupsRouteImport.update({
   path: '/backups',
   getParentRoute: () => AuthAppRouteRoute,
 } as any)
+const DotwellKnownAgentSkillsIndexDotjsonRoute =
+  DotwellKnownAgentSkillsIndexDotjsonRouteImport.update({
+    id: '/.well-known/agent-skills/index.json',
+    path: '/.well-known/agent-skills/index.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiAdminFoundingIndexRoute = ApiAdminFoundingIndexRouteImport.update({
   id: '/api/admin/founding/',
   path: '/api/admin/founding/',
@@ -600,6 +620,12 @@ const ApiAdminLicenseDevicesRoute = ApiAdminLicenseDevicesRouteImport.update({
   path: '/api/admin/license/devices',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownAgentSkillsStrokeSKILLDotmdRoute =
+  DotwellKnownAgentSkillsStrokeSKILLDotmdRouteImport.update({
+    id: '/.well-known/agent-skills/stroke/SKILL.md',
+    path: '/.well-known/agent-skills/stroke/SKILL.md',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiBackupsRunsIdDownloadRoute =
   ApiBackupsRunsIdDownloadRouteImport.update({
     id: '/download',
@@ -629,6 +655,8 @@ export interface FileRoutesByFullPath {
   '/sdk': typeof SdkRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skill': typeof SkillRoute
+  '/skill.md': typeof SkillDotmdRoute
   '/sponsors': typeof SponsorsRoute
   '/stroke-3': typeof Stroke3Route
   '/studio': typeof StudioRoute
@@ -659,6 +687,7 @@ export interface FileRoutesByFullPath {
   '/compare/': typeof CompareIndexRoute
   '/databases/': typeof DatabasesIndexRoute
   '/docs/': typeof DocsIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/app/backups': typeof AuthAppBackupsRoute
   '/app/billing': typeof AuthAppBillingRoute
   '/app/downloads': typeof AuthAppDownloadsRoute
@@ -697,6 +726,7 @@ export interface FileRoutesByFullPath {
   '/api/hosts/': typeof ApiHostsIndexRoute
   '/api/shares/': typeof ApiSharesIndexRoute
   '/docs/sdk/': typeof DocsSdkIndexRoute
+  '/.well-known/agent-skills/stroke/SKILL.md': typeof DotwellKnownAgentSkillsStrokeSKILLDotmdRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
   '/api/admin/license/revoke': typeof ApiAdminLicenseRevokeRoute
@@ -729,6 +759,8 @@ export interface FileRoutesByTo {
   '/sdk': typeof SdkRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skill': typeof SkillRoute
+  '/skill.md': typeof SkillDotmdRoute
   '/sponsors': typeof SponsorsRoute
   '/stroke-3': typeof Stroke3Route
   '/studio': typeof StudioRoute
@@ -757,6 +789,7 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareIndexRoute
   '/databases': typeof DatabasesIndexRoute
   '/docs': typeof DocsIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/app/backups': typeof AuthAppBackupsRoute
   '/app/billing': typeof AuthAppBillingRoute
   '/app/downloads': typeof AuthAppDownloadsRoute
@@ -795,6 +828,7 @@ export interface FileRoutesByTo {
   '/api/hosts': typeof ApiHostsIndexRoute
   '/api/shares': typeof ApiSharesIndexRoute
   '/docs/sdk': typeof DocsSdkIndexRoute
+  '/.well-known/agent-skills/stroke/SKILL.md': typeof DotwellKnownAgentSkillsStrokeSKILLDotmdRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
   '/api/admin/license/revoke': typeof ApiAdminLicenseRevokeRoute
@@ -830,6 +864,8 @@ export interface FileRoutesById {
   '/sdk': typeof SdkRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skill': typeof SkillRoute
+  '/skill.md': typeof SkillDotmdRoute
   '/sponsors': typeof SponsorsRoute
   '/stroke-3': typeof Stroke3Route
   '/studio': typeof StudioRoute
@@ -860,6 +896,7 @@ export interface FileRoutesById {
   '/compare/': typeof CompareIndexRoute
   '/databases/': typeof DatabasesIndexRoute
   '/docs/': typeof DocsIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/_auth/app/backups': typeof AuthAppBackupsRoute
   '/_auth/app/billing': typeof AuthAppBillingRoute
   '/_auth/app/downloads': typeof AuthAppDownloadsRoute
@@ -898,6 +935,7 @@ export interface FileRoutesById {
   '/api/hosts/': typeof ApiHostsIndexRoute
   '/api/shares/': typeof ApiSharesIndexRoute
   '/docs/sdk/': typeof DocsSdkIndexRoute
+  '/.well-known/agent-skills/stroke/SKILL.md': typeof DotwellKnownAgentSkillsStrokeSKILLDotmdRoute
   '/api/admin/license/devices': typeof ApiAdminLicenseDevicesRoute
   '/api/admin/license/info': typeof ApiAdminLicenseInfoRoute
   '/api/admin/license/revoke': typeof ApiAdminLicenseRevokeRoute
@@ -932,6 +970,8 @@ export interface FileRouteTypes {
     | '/sdk'
     | '/security'
     | '/sitemap.xml'
+    | '/skill'
+    | '/skill.md'
     | '/sponsors'
     | '/stroke-3'
     | '/studio'
@@ -962,6 +1002,7 @@ export interface FileRouteTypes {
     | '/compare/'
     | '/databases/'
     | '/docs/'
+    | '/.well-known/agent-skills/index.json'
     | '/app/backups'
     | '/app/billing'
     | '/app/downloads'
@@ -1000,6 +1041,7 @@ export interface FileRouteTypes {
     | '/api/hosts/'
     | '/api/shares/'
     | '/docs/sdk/'
+    | '/.well-known/agent-skills/stroke/SKILL.md'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
     | '/api/admin/license/revoke'
@@ -1032,6 +1074,8 @@ export interface FileRouteTypes {
     | '/sdk'
     | '/security'
     | '/sitemap.xml'
+    | '/skill'
+    | '/skill.md'
     | '/sponsors'
     | '/stroke-3'
     | '/studio'
@@ -1060,6 +1104,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/databases'
     | '/docs'
+    | '/.well-known/agent-skills/index.json'
     | '/app/backups'
     | '/app/billing'
     | '/app/downloads'
@@ -1098,6 +1143,7 @@ export interface FileRouteTypes {
     | '/api/hosts'
     | '/api/shares'
     | '/docs/sdk'
+    | '/.well-known/agent-skills/stroke/SKILL.md'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
     | '/api/admin/license/revoke'
@@ -1132,6 +1178,8 @@ export interface FileRouteTypes {
     | '/sdk'
     | '/security'
     | '/sitemap.xml'
+    | '/skill'
+    | '/skill.md'
     | '/sponsors'
     | '/stroke-3'
     | '/studio'
@@ -1162,6 +1210,7 @@ export interface FileRouteTypes {
     | '/compare/'
     | '/databases/'
     | '/docs/'
+    | '/.well-known/agent-skills/index.json'
     | '/_auth/app/backups'
     | '/_auth/app/billing'
     | '/_auth/app/downloads'
@@ -1200,6 +1249,7 @@ export interface FileRouteTypes {
     | '/api/hosts/'
     | '/api/shares/'
     | '/docs/sdk/'
+    | '/.well-known/agent-skills/stroke/SKILL.md'
     | '/api/admin/license/devices'
     | '/api/admin/license/info'
     | '/api/admin/license/revoke'
@@ -1235,6 +1285,8 @@ export interface RootRouteChildren {
   SdkRoute: typeof SdkRoute
   SecurityRoute: typeof SecurityRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SkillRoute: typeof SkillRoute
+  SkillDotmdRoute: typeof SkillDotmdRoute
   SponsorsRoute: typeof SponsorsRoute
   Stroke3Route: typeof Stroke3Route
   StudioRoute: typeof StudioRoute
@@ -1262,6 +1314,7 @@ export interface RootRouteChildren {
   CompareIndexRoute: typeof CompareIndexRoute
   DatabasesIndexRoute: typeof DatabasesIndexRoute
   DocsIndexRoute: typeof DocsIndexRoute
+  DotwellKnownAgentSkillsIndexDotjsonRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   ApiAiModelsRoute: typeof ApiAiModelsRoute
   ApiAiQuotaRoute: typeof ApiAiQuotaRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -1291,6 +1344,7 @@ export interface RootRouteChildren {
   SponsorsFoundingTokenRoute: typeof SponsorsFoundingTokenRoute
   ApiHostsIndexRoute: typeof ApiHostsIndexRoute
   ApiSharesIndexRoute: typeof ApiSharesIndexRoute
+  DotwellKnownAgentSkillsStrokeSKILLDotmdRoute: typeof DotwellKnownAgentSkillsStrokeSKILLDotmdRoute
   ApiAdminLicenseDevicesRoute: typeof ApiAdminLicenseDevicesRoute
   ApiAdminLicenseInfoRoute: typeof ApiAdminLicenseInfoRoute
   ApiAdminLicenseRevokeRoute: typeof ApiAdminLicenseRevokeRoute
@@ -1337,6 +1391,20 @@ declare module '@tanstack/react-router' {
       path: '/sponsors'
       fullPath: '/sponsors'
       preLoaderRoute: typeof SponsorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skill.md': {
+      id: '/skill.md'
+      path: '/skill.md'
+      fullPath: '/skill.md'
+      preLoaderRoute: typeof SkillDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skill': {
+      id: '/skill'
+      path: '/skill'
+      fullPath: '/skill'
+      preLoaderRoute: typeof SkillRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1906,6 +1974,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAppBackupsRouteImport
       parentRoute: typeof AuthAppRouteRoute
     }
+    '/.well-known/agent-skills/index.json': {
+      id: '/.well-known/agent-skills/index.json'
+      path: '/.well-known/agent-skills/index.json'
+      fullPath: '/.well-known/agent-skills/index.json'
+      preLoaderRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/founding/': {
       id: '/api/admin/founding/'
       path: '/api/admin/founding'
@@ -1988,6 +2063,13 @@ declare module '@tanstack/react-router' {
       path: '/api/admin/license/devices'
       fullPath: '/api/admin/license/devices'
       preLoaderRoute: typeof ApiAdminLicenseDevicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/agent-skills/stroke/SKILL.md': {
+      id: '/.well-known/agent-skills/stroke/SKILL.md'
+      path: '/.well-known/agent-skills/stroke/SKILL.md'
+      fullPath: '/.well-known/agent-skills/stroke/SKILL.md'
+      preLoaderRoute: typeof DotwellKnownAgentSkillsStrokeSKILLDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/backups/runs/$id/download': {
@@ -2139,6 +2221,8 @@ const rootRouteChildren: RootRouteChildren = {
   SdkRoute: SdkRoute,
   SecurityRoute: SecurityRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SkillRoute: SkillRoute,
+  SkillDotmdRoute: SkillDotmdRoute,
   SponsorsRoute: SponsorsRoute,
   Stroke3Route: Stroke3Route,
   StudioRoute: StudioRoute,
@@ -2166,6 +2250,8 @@ const rootRouteChildren: RootRouteChildren = {
   CompareIndexRoute: CompareIndexRoute,
   DatabasesIndexRoute: DatabasesIndexRoute,
   DocsIndexRoute: DocsIndexRoute,
+  DotwellKnownAgentSkillsIndexDotjsonRoute:
+    DotwellKnownAgentSkillsIndexDotjsonRoute,
   ApiAiModelsRoute: ApiAiModelsRoute,
   ApiAiQuotaRoute: ApiAiQuotaRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
@@ -2195,6 +2281,8 @@ const rootRouteChildren: RootRouteChildren = {
   SponsorsFoundingTokenRoute: SponsorsFoundingTokenRoute,
   ApiHostsIndexRoute: ApiHostsIndexRoute,
   ApiSharesIndexRoute: ApiSharesIndexRoute,
+  DotwellKnownAgentSkillsStrokeSKILLDotmdRoute:
+    DotwellKnownAgentSkillsStrokeSKILLDotmdRoute,
   ApiAdminLicenseDevicesRoute: ApiAdminLicenseDevicesRoute,
   ApiAdminLicenseInfoRoute: ApiAdminLicenseInfoRoute,
   ApiAdminLicenseRevokeRoute: ApiAdminLicenseRevokeRoute,
