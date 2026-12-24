@@ -41,7 +41,7 @@ export function SponsorProgress({ className }: { className?: string }) {
         aria-valuenow={Math.round(raised / 100)}
       >
         <div
-          className="h-full rounded-full bg-[var(--amber)] transition-[width] duration-500"
+          className="h-full rounded-full bg-foreground transition-[width] duration-500"
           style={{ width: `${pct}%` }}
         />
         <span

@@ -174,7 +174,7 @@ function BuildRows({
     release && platform?.os === os ? getDownloadAsset(release.assets, os, platform.arch) : null;
 
   return (
-    <ul className="divide-y divide-border border-y border-border">
+    <ul className="space-y-2">
       {DOWNLOAD_TARGETS.filter((t) => t.os === os).map((target) => {
         const info = TARGET_INFO[target.key];
         const asset = release ? findAsset(release.assets, target) : null;
@@ -238,12 +238,11 @@ function BuildRows({
 }
 
 /**
- * The three systems side by side, each a card with its builds: the system's
- * name and install guide on top, then one row per build with its format,
- * size and a download button. The build that fits this computer is marked
- * and gets the solid button.
+ * The three systems side by side: the name on top, one link per build with its
+ * format and size, then the install guide. The build that fits this computer
+ * is marked.
  */
-export function PlatformCards({
+export function Platforms({
   release,
   platform,
 }: {
@@ -251,41 +250,25 @@ export function PlatformCards({
   platform: Platform | null;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-x-14 gap-y-14 lg:grid-cols-3">
       {OS_ROWS.map((row) => {
         const mine = platform?.os === row.os;
         const best =
           release && mine ? getDownloadAsset(release.assets, row.os, platform.arch) : null;
         return (
-          <article
-            key={row.os}
-            className={cn(
-              "flex flex-col rounded-xl border bg-ink/[0.015] p-5",
-              mine ? "border-ink/25 shadow-[0_0_0_1px_var(--border)]" : "border-border",
-            )}
-          >
-            <header className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-ink/[0.05] text-foreground">
-                <row.Icon className="size-[18px]" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="text-[17px] font-semibold tracking-[-0.01em]">{row.name}</h3>
-                <p className="text-[13px] text-muted-foreground">
-                  {row.os === "macos"
-                    ? "macOS 11 or later"
-                    : row.os === "windows"
-                      ? "Windows 10 and 11"
-                      : "x86-64, glibc 2.31+"}
-                </p>
-              </div>
-              {mine && (
-                <span className="flex items-center gap-1.5 rounded-full bg-ink/[0.06] px-2 py-0.5 text-[12px] text-foreground">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-[#4cb782]" />
-                  This computer
-                </span>
-              )}
-            </header>
-            <ul className="mt-5 flex flex-1 flex-col gap-2">
+          <article key={row.os} className="flex flex-col">
+            <h3 className="flex items-center gap-2.5 text-[1.375rem] tracking-[-0.025em]">
+              <row.Icon className="size-[18px]" />
+              {row.name}
+            </h3>
+            <p className="mt-1 text-[14px] text-muted-foreground">
+              {row.os === "macos"
+                ? "macOS 11 or later"
+                : row.os === "windows"
+                  ? "Windows 10 and 11"
+                  : "x86-64, glibc 2.31+"}
+            </p>
+            <ul className="mt-6 flex flex-col gap-4">
               {DOWNLOAD_TARGETS.filter((t) => t.os === row.os).map((target) => {
                 const info = TARGET_INFO[target.key];
                 const asset = release ? findAsset(release.assets, target) : null;
@@ -297,38 +280,26 @@ export function PlatformCards({
                       href={asset?.browser_download_url}
                       title={asset?.name}
                       aria-label={`Download Stroke for ${row.short}, ${info?.name ?? target.label} (${info?.format})`}
-                      className={cn(
-                        "group flex items-center gap-3 rounded-lg px-3.5 py-3 transition-[background-color,scale] duration-150 active:scale-[0.99]",
-                        detected
-                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                          : "bg-card hover:bg-ink/[0.06]",
-                        !asset && "pointer-events-none",
-                      )}
+                      className={cn("group flex gap-3", !asset && "pointer-events-none")}
                     >
+                      <DownloadIcon
+                        className={cn(
+                          "mt-1 size-4 shrink-0",
+                          detected ? "text-[var(--link)]" : "text-muted-foreground",
+                        )}
+                      />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[14px] font-medium">
+                        <span className="block text-[16px] font-medium underline-offset-4 group-hover:underline">
                           {info?.name ?? target.label}
                         </span>
-                        <span
-                          className={cn(
-                            "block truncate text-[12.5px]",
-                            detected ? "text-primary-foreground/70" : "text-muted-foreground",
-                          )}
-                        >
-                          {info?.detail}
+                        <span className="block text-[14px] text-muted-foreground">
+                          {detected ? "Fits this computer" : info?.detail}
                         </span>
                       </span>
-                      <span
-                        className={cn(
-                          "shrink-0 text-right font-mono text-[11.5px] tabular-nums",
-                          detected ? "text-primary-foreground/70" : "text-faint",
-                        )}
-                      >
+                      <span className="mt-0.5 shrink-0 text-[13px] text-faint tabular-nums">
                         {info?.format}
-                        <br />
-                        {asset ? formatBytes(asset.size) : "\u00a0"}
+                        {asset && ` ${formatBytes(asset.size)}`}
                       </span>
-                      <DownloadIcon className="size-4 shrink-0 opacity-70 transition-transform duration-150 group-hover:translate-y-px" />
                     </a>
                   </li>
                 );
@@ -337,10 +308,9 @@ export function PlatformCards({
             <Link
               to="/download/$os"
               params={{ os: row.os }}
-              className="group mt-4 inline-flex items-center gap-1.5 self-start text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+              className="mt-6 self-start text-[14px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
               {`Install guide for ${row.short}`}
-              <ArrowRightIcon className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </article>
         );
@@ -350,7 +320,7 @@ export function PlatformCards({
 }
 
 /** A terminal command with a copy button. */
-export function CommandCard({ label, command }: { label: string; command: string }) {
+export function Command({ label, command }: { label: string; command: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -360,9 +330,9 @@ export function CommandCard({ label, command }: { label: string; command: string
   };
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
-      <div className="flex items-center justify-between gap-2 border-b border-border py-1.5 pr-1.5 pl-4">
-        <p className="text-[13px] text-muted-foreground">{label}</p>
+    <div className="min-w-0">
+      <div className="flex items-center gap-1.5">
+        <p className="text-[14px] text-muted-foreground">{label}</p>
         <button
           type="button"
           onClick={copy}
@@ -376,7 +346,7 @@ export function CommandCard({ label, command }: { label: string; command: string
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto px-4 py-3.5 font-mono text-[12.5px] leading-relaxed text-soft">
+      <pre className="overflow-x-auto pt-1.5 font-mono text-[14px] leading-relaxed text-foreground">
         <code>{command}</code>
       </pre>
     </div>
@@ -393,8 +363,7 @@ export interface Shot {
 
 /**
  * The top of a download page: a large left-aligned headline, a short lede,
- * the download button, the release line, and the app itself as the visual (a
- * main window with a second one over its corner on wide screens).
+ * the download button, the release line, and a screenshot of the app.
  */
 export function DownloadHero({
   eyebrow,
@@ -402,7 +371,7 @@ export function DownloadHero({
   lede,
   action,
   release,
-  shots: [main, side],
+  shots: [main],
 }: {
   eyebrow: React.ReactNode;
   title: React.ReactNode;
@@ -413,10 +382,6 @@ export function DownloadHero({
 }) {
   return (
     <section className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(60%_100%_at_25%_0%,rgb(255_255_255/0.05),transparent)]"
-      />
       <div className={cn(WRAP, "relative pt-20 md:pt-28")}>
         {eyebrow}
         <h1 className="mt-5 text-[3.25rem] leading-[1.02] text-balance sm:text-7xl md:text-[5.25rem]">
@@ -429,7 +394,7 @@ export function DownloadHero({
         <ReleaseMeta release={release} className="mt-4" />
       </div>
       <div className={cn(WRAP, "relative mt-16 md:mt-20")}>
-        <Panel className="fade-b max-h-[34rem] lg:mr-[18%]">
+        <Panel className="fade-b max-h-[38rem]">
           <img
             src={main.src}
             width={main.width}
@@ -438,17 +403,6 @@ export function DownloadHero({
             decoding="async"
             // Phones show the window's left part larger rather than all of it tiny.
             className="block h-auto w-[180%] max-w-none sm:w-[130%] lg:w-full"
-          />
-        </Panel>
-        <Panel className="absolute top-20 right-6 hidden max-h-[25rem] w-[38%] md:right-8 lg:block">
-          <img
-            src={side.src}
-            width={side.width}
-            height={side.height}
-            alt={side.alt}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full"
           />
         </Panel>
       </div>
@@ -475,19 +429,12 @@ const WHAT_YOU_GET = [
   },
 ];
 
-/** What the download includes, as a hairline grid of four facts. */
+/** What the download includes, as four plain facts. */
 export function WhatYouGet() {
   return (
-    <ul className="grid grid-cols-1 border-t border-border sm:grid-cols-2 lg:grid-cols-4">
-      {WHAT_YOU_GET.map((item, i) => (
-        <li
-          key={item.title}
-          className={cn(
-            "border-b border-border py-7 sm:pr-8 lg:border-b-0 lg:py-8",
-            i % 2 === 1 && "sm:border-l sm:pl-8",
-            i > 0 && "lg:border-l lg:pl-8",
-          )}
-        >
+    <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {WHAT_YOU_GET.map((item) => (
+        <li key={item.title}>
           <h3 className="text-[15px] font-[560]">{item.title}</h3>
           <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{item.body}</p>
         </li>

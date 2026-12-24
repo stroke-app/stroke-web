@@ -63,10 +63,6 @@ function EnginePage() {
   return (
     <PageShell>
       <section className="relative isolate overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="dot-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(60%_70%_at_20%_0%,black,transparent)]"
-        />
         <div className={cn(GUTTER, "pt-14 pb-12 md:pt-20 md:pb-16")}>
           <Link
             to="/databases"
@@ -76,9 +72,7 @@ function EnginePage() {
             All databases
           </Link>
           <div className="mt-8 flex items-center gap-4">
-            <span className="flex size-14 items-center justify-center rounded-[24px] bg-card bg-ink/[0.06]">
-              <e.Icon className="size-7" color={e.color} aria-hidden="true" />
-            </span>
+            <e.Icon className="size-8" color={e.color} aria-hidden="true" />
             <span className="text-[14px] text-muted-foreground">
               {CATEGORY_LABEL[e.category]} database
               {e.status === "beta" ? " · Beta" : e.status === "soon" ? " · Coming soon" : ""}
@@ -98,7 +92,7 @@ function EnginePage() {
           </div>
         </div>
         <div className={GUTTER}>
-          <Panel className="aspect-[16/8] rounded-b-none">
+          <Panel className="aspect-[16/8]">
             <img
               src={shot.src}
               alt={shot.alt}
@@ -108,18 +102,15 @@ function EnginePage() {
         </div>
       </section>
 
-      <section aria-labelledby="what" className="border-t border-border">
+      <section aria-labelledby="what">
         <div className={cn(GUTTER, "pt-16 pb-8 md:pt-20")}>
           <h2 id="what" className="text-[1.75rem] md:text-[2.25rem]">
             What you can do with {e.name}
           </h2>
         </div>
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+        <ul className={cn(GUTTER, "grid grid-cols-1 gap-x-16 gap-y-5 md:grid-cols-2")}>
           {highlights.map((h) => (
-            <li
-              key={h}
-              className="flex gap-3.5 rounded-[24px] bg-card p-6 text-[15px] leading-relaxed text-pretty text-soft md:p-8"
-            >
+            <li key={h} className="flex gap-3.5 text-[16px] leading-relaxed text-pretty text-soft">
               <CheckIcon
                 className="mt-1 size-4 shrink-0 text-muted-foreground"
                 strokeWidth={2}
@@ -128,13 +119,10 @@ function EnginePage() {
               {h}
             </li>
           ))}
-          {highlights.length % 2 === 1 && (
-            <li aria-hidden="true" className="hidden bg-background md:block" />
-          )}
         </ul>
       </section>
 
-      <section aria-labelledby="connect" className="border-t border-border">
+      <section aria-labelledby="connect">
         <div
           className={cn(
             GUTTER,
@@ -149,13 +137,10 @@ function EnginePage() {
               Three ways in. Credentials stay in your OS keychain, never on our servers.
             </p>
           </div>
-          <ol className="divide-y divide-border border-y border-border">
+          <ol className="space-y-4">
             {e.connect.map((c, i) => (
-              <li
-                key={c}
-                className="flex gap-4 py-5 text-[15px] leading-relaxed text-pretty text-soft"
-              >
-                <span className="font-mono text-[13px] text-faint tabular-nums">0{i + 1}</span>
+              <li key={c} className="flex gap-4 text-[16px] leading-relaxed text-pretty text-soft">
+                <span className="text-faint tabular-nums">{i + 1}</span>
                 {c}
               </li>
             ))}
@@ -164,7 +149,7 @@ function EnginePage() {
       </section>
 
       {others.length > 0 && (
-        <section aria-labelledby="also" className="border-t border-border">
+        <section aria-labelledby="also">
           <h2
             id="also"
             className={cn(
@@ -174,15 +159,15 @@ function EnginePage() {
           >
             Also in Stroke
           </h2>
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
+          <ul className={cn(GUTTER, "flex flex-wrap gap-x-8 gap-y-4")}>
             {others.map((o) => (
-              <li key={o.slug} className="rounded-[24px] bg-card">
+              <li key={o.slug}>
                 <Link
                   to="/databases/$engine"
                   params={{ engine: o.slug }}
-                  className="group flex h-24 flex-col items-center justify-center gap-2.5 text-[13px] text-muted-foreground transition-colors duration-150 hover:bg-ink/[0.03] hover:text-foreground"
+                  className="flex items-center gap-2.5 text-[15px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
                 >
-                  <o.Icon className="size-6" color={o.color} aria-hidden="true" />
+                  <o.Icon className="size-[18px]" color={o.color} aria-hidden="true" />
                   {o.name}
                 </Link>
               </li>

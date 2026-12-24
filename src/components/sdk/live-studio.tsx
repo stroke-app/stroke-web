@@ -43,7 +43,7 @@ export function LiveStudio() {
 
   return (
     <figure>
-      <div className="studio-page relative h-[640px] max-h-[82vh] overflow-hidden rounded-[24px] bg-card">
+      <div className="studio-page relative h-[640px] max-h-[82vh] overflow-hidden rounded-xl bg-card">
         <div ref={box} className="h-full" />
         {state !== "on" && (
           <div className="absolute inset-0 grid place-items-center">

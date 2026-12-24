@@ -90,8 +90,8 @@ function SdkDocsLayout() {
           "grid grid-cols-1 gap-8 pt-8 md:pt-12 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14",
         )}
       >
-        <details ref={small} className="group rounded-2xl bg-card lg:hidden">
-          <summary className="flex h-12 cursor-pointer list-none items-center justify-between rounded-2xl px-4 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+        <details ref={small} className="group lg:hidden">
+          <summary className="flex h-12 cursor-pointer list-none items-center justify-between rounded-lg text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
             {here?.short ?? here?.title ?? "Studio SDK docs"}
             <ChevronDownIcon className="size-4 text-muted-foreground group-open:rotate-180" />
           </summary>

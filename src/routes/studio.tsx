@@ -71,7 +71,6 @@ function StudioLanding() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Studio"
         title="Your project's database, one command away"
         description="Run npx strokedb in your project. It finds the database, and the studio opens in your browser: rows, edits, SQL and a diagram."
         actions={

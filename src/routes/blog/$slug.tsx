@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 
 import { BlogWidget } from "#/components/blog-widgets";
 import { Markdown } from "#/components/markdown";
@@ -111,24 +111,19 @@ function PostPage() {
           >
             More from the blog
           </h2>
-          <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+          <ul className={cn(GUTTER, "grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-3")}>
             {more.map((m) => (
-              <li key={m.slug} className="rounded-[24px] bg-card">
-                <Link
-                  to="/blog/$slug"
-                  params={{ slug: m.slug }}
-                  className="group flex h-full flex-col p-7 transition-colors duration-150 hover:bg-ink/[0.03]"
-                >
+              <li key={m.slug}>
+                <Link to="/blog/$slug" params={{ slug: m.slug }} className="group block">
+                  <h3 className="text-[1.125rem] leading-snug tracking-[-0.02em] text-balance underline-offset-4 group-hover:underline">
+                    {m.title}
+                  </h3>
                   <time
                     dateTime={m.date}
-                    className="text-[13px] text-muted-foreground tabular-nums"
+                    className="mt-2 block text-[13px] text-muted-foreground tabular-nums"
                   >
                     {formatReleaseDate(m.date)}
                   </time>
-                  <h3 className="mt-3 text-[1.125rem] leading-snug tracking-[-0.02em] text-balance">
-                    {m.title}
-                  </h3>
-                  <ArrowRightIcon className="mt-auto size-4 pt-0 text-muted-foreground transition-[color,translate] duration-150 group-hover:translate-x-0.5 group-hover:text-foreground" />
                 </Link>
               </li>
             ))}

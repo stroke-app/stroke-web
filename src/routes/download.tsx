@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { TriangleAlertIcon } from "lucide-react";
 
 import { SmartDownloadButton } from "#/components/download-button";
-import { CommandCard, OS_ROWS, PlatformCards, WhatYouGet } from "#/components/download-targets";
+import { Command, OS_ROWS, Platforms, WhatYouGet } from "#/components/download-targets";
 import {
   GUTTER,
   NextLinks,
@@ -110,16 +110,11 @@ function DownloadPage() {
       </div>
 
       <Section id="platforms">
-        <SectionIntro
-          eyebrow="Platforms"
-          title="Pick your system"
-          align="center"
-          className="mx-auto"
-        >
+        <SectionIntro title="Pick your system" align="center" className="mx-auto">
           <p>Every build ships with every release. The one that fits this computer is marked.</p>
         </SectionIntro>
         <div className="mt-12 md:mt-16">
-          <PlatformCards release={release} platform={platform} />
+          <Platforms release={release} platform={platform} />
         </div>
         <p className="mt-6 text-center text-sm text-muted-foreground">
           Older versions and checksums are on{" "}
@@ -137,32 +132,25 @@ function DownloadPage() {
 
       <Section>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
-          <SectionIntro eyebrow="Package managers" title="Or install it from the terminal">
+          <SectionIntro title="Or install it from the terminal">
             <p>Homebrew, Scoop and the AUR skip the first-launch prompt and update in place.</p>
           </SectionIntro>
-          <div className="grid grid-cols-1 gap-3">
-            <CommandCard
-              label="macOS · Homebrew"
-              command="brew install --cask stroke-app/tap/stroke"
-            />
-            <CommandCard
+          <div className="grid grid-cols-1 gap-8">
+            <Command label="macOS · Homebrew" command="brew install --cask stroke-app/tap/stroke" />
+            <Command
               label="Windows · Scoop"
               command={
                 "scoop bucket add stroke https://github.com/stroke-app/stroke\nscoop install stroke"
               }
             />
-            <CommandCard label="Arch Linux · AUR" command="yay -S stroke-bin" />
+            <Command label="Arch Linux · AUR" command="yay -S stroke-bin" />
           </div>
         </div>
         <FirstLaunch />
       </Section>
 
       <Section inner="md:pb-28">
-        <SectionIntro
-          eyebrow="What you get"
-          title="Free, every feature"
-          link={{ to: "/pricing", label: "See pricing" }}
-        >
+        <SectionIntro title="Free, every feature" link={{ to: "/pricing", label: "See pricing" }}>
           <p>
             All of it, on as many computers as you like. No trial, no license key, no telemetry.
             Sign in only if you want sync, cloud backups or shared links.
@@ -189,7 +177,7 @@ function DownloadPage() {
 /** What an unsigned build asks on first launch, and how to get past it. */
 function FirstLaunch() {
   return (
-    <div className="mt-12 flex flex-col gap-4 rounded-[24px] bg-card p-5 md:flex-row md:gap-10 md:p-6">
+    <div className="mt-14 flex flex-col gap-4 md:flex-row md:gap-10">
       <h3 className="flex shrink-0 items-start gap-2.5 text-[15px] font-[560] md:w-72">
         <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-copper" />
         The direct downloads aren't code-signed yet
@@ -215,11 +203,7 @@ function FirstLaunch() {
 function NightlyDownloads() {
   const { data: n } = useQuery(nightlyReleaseQueryOptions());
   return (
-    <section
-      id="nightly"
-      aria-labelledby="nightly-title"
-      className="mt-20 scroll-mt-24 rounded-[24px] bg-card p-6 md:p-8"
-    >
+    <section id="nightly" aria-labelledby="nightly-title" className="mt-20 scroll-mt-24">
       <p className="flex items-center gap-2 text-[13px] font-medium text-muted-foreground">
         <span aria-hidden="true" className="size-1.5 rounded-full bg-amber-400" />
         Nightly channel
@@ -245,12 +229,12 @@ function NightlyDownloads() {
           What's in it
         </Link>
       </p>
-      <ul className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid grid-cols-1 gap-x-12 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         {NIGHTLY_ASSETS.map((a) => (
           <li key={a.file}>
             <a
               href={nightlyUrl(a.file)}
-              className="flex items-center justify-between gap-3 rounded-[24px] bg-card px-4 py-3 text-[14px] transition-[background-color,scale] duration-150 hover:bg-ink/[0.04] active:scale-[0.99]"
+              className="flex items-baseline justify-between gap-3 text-[15px] underline-offset-4 hover:underline"
             >
               <span>
                 <span className="font-medium text-foreground">{a.os}</span>

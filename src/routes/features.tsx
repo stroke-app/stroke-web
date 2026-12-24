@@ -1,42 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ActivityIcon,
-  BotIcon,
-  BoxesIcon,
-  BracesIcon,
-  CableIcon,
-  ChartLineIcon,
-  Columns2Icon,
-  CommandIcon,
-  DatabaseBackupIcon,
-  FileCode2Icon,
-  FileJsonIcon,
-  GitCompareIcon,
-  Grid3x3Icon,
-  HistoryIcon,
-  KeyboardIcon,
-  LayersIcon,
-  LayoutDashboardIcon,
-  ListTreeIcon,
-  LockIcon,
-  MapIcon,
-  MousePointerClickIcon,
-  NetworkIcon,
-  NotebookPenIcon,
-  PaletteIcon,
-  PencilLineIcon,
-  PlugIcon,
-  PuzzleIcon,
-  RadioIcon,
-  ReplaceIcon,
-  ScanSearchIcon,
-  ScrollTextIcon,
-  SearchIcon,
-  ShieldCheckIcon,
-  SquareFunctionIcon,
-  TablePropertiesIcon,
-  TerminalIcon,
-} from "lucide-react";
+import { FileJsonIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { SmartDownloadButton } from "#/components/download-button";
@@ -80,7 +43,6 @@ interface Shot {
 }
 
 interface Feature {
-  icon: React.ElementType;
   title: string;
   desc: string;
   points?: string[];
@@ -187,7 +149,6 @@ const GROUPS: Group[] = [
       {
         kind: "lead",
         feature: {
-          icon: Grid3x3Icon,
           title: "A grid built for millions of rows",
           desc: "Rows paint immediately while the total count fills in the background, so a million-row table opens as fast as a ten-row one.",
           points: [
@@ -210,7 +171,6 @@ const GROUPS: Group[] = [
         backClass: "md:w-[76%]",
         frontClass: "md:left-[56%] md:top-[12%] md:w-[42%]",
         back: {
-          icon: PencilLineIcon,
           title: "Edits you review before they land",
           desc: "Change cells, add rows, and delete rows. Everything is staged and marked in the grid until you apply it.",
           points: [
@@ -226,7 +186,6 @@ const GROUPS: Group[] = [
           ),
         },
         front: {
-          icon: ReplaceIcon,
           title: "Find and replace, previewed",
           desc: "Pick a column, match case, whole word, or a regex, and see every cell that will change before you replace it.",
           shot: shot(
@@ -241,7 +200,6 @@ const GROUPS: Group[] = [
         kind: "pair",
         features: [
           {
-            icon: MousePointerClickIcon,
             title: "Everything is a right-click away",
             desc: "Filter by a value or exclude it, set NULL, expand, duplicate, or copy a row as JSON, CSV, Markdown, plain text, or an INSERT statement.",
             shot: shot(
@@ -252,7 +210,6 @@ const GROUPS: Group[] = [
             ),
           },
           {
-            icon: LayersIcon,
             title: "Seven views of the same rows",
             desc: "Every table tab can show its rows as a grid, JSON, a record card, plain text, a chart, an ER diagram, or a map. Switch per tab, or set a default.",
             shot: shot(
@@ -267,7 +224,6 @@ const GROUPS: Group[] = [
       {
         kind: "split",
         feature: {
-          icon: BracesIcon,
           title: "Real viewers for real values",
           desc: "Values that don't fit a cell get a viewer instead of being cut off.",
           points: [
@@ -287,12 +243,10 @@ const GROUPS: Group[] = [
     ],
     grid: [
       {
-        icon: RadioIcon,
         title: "Live mode",
         desc: "Watch a table in real time. Inserts, updates, and deletes stream into the grid as they happen on the database.",
       },
       {
-        icon: SearchIcon,
         title: "Global search",
         desc: "Find in database searches across tables and objects as you type, so you never hunt through the sidebar.",
       },
@@ -308,7 +262,6 @@ const GROUPS: Group[] = [
       {
         kind: "lead",
         feature: {
-          icon: TerminalIcon,
           title: "A SQL editor for real work",
           desc: "Schema-aware autocomplete, one keystroke to run, and everything you run saved automatically.",
           points: [
@@ -328,17 +281,14 @@ const GROUPS: Group[] = [
     ],
     grid: [
       {
-        icon: NotebookPenIcon,
         title: "SQL notebooks",
         desc: "Mix SQL cells and Markdown in one .sqlnb file. Run cells on their own and keep the results next to the notes. Good for an analysis you hand to someone else.",
       },
       {
-        icon: SquareFunctionIcon,
         title: "ORM runner",
         desc: "Write ORM-style queries, preview the SQL they generate, and run them against the connected database.",
       },
       {
-        icon: FileCode2Icon,
         title: "Codegen",
         desc: "Read the live schema back out as Prisma or Drizzle source. It introspects once, so switching between the two is instant, even on a large schema.",
       },
@@ -354,7 +304,6 @@ const GROUPS: Group[] = [
       {
         kind: "lead",
         feature: {
-          icon: NetworkIcon,
           title: "ER diagrams",
           desc: "Entity-relationship diagrams drawn from the live schema, and five more ways to read the same structure.",
           points: [
@@ -374,7 +323,6 @@ const GROUPS: Group[] = [
     ],
     grid: [
       {
-        icon: TablePropertiesIcon,
         title: "Schema explorer",
         desc: "Tables, views, materialized views, and foreign tables, with live row counts in the sidebar.",
         points: [
@@ -384,22 +332,18 @@ const GROUPS: Group[] = [
         ],
       },
       {
-        icon: BoxesIcon,
         title: "Database objects",
         desc: "Every table, view, function, trigger, enum, sequence, and index in one browsable list, with owners, estimated rows, and data and index sizes.",
       },
       {
-        icon: ListTreeIcon,
         title: "Relation tree",
         desc: "Walk foreign keys as an expandable tree, drilling from one row into everything it references. Row counts stream in without blocking you.",
       },
       {
-        icon: HistoryIcon,
         title: "Schema timeline",
         desc: "Snapshot the schema and see exactly which columns, indexes, and constraints were added or removed between any two snapshots. Then generate the migration SQL that gets from one to the other.",
       },
       {
-        icon: GitCompareIcon,
         title: "Data diff",
         desc: "Compare two query results or table snapshots row by row. Added, removed, and modified rows are highlighted, including changes inside JSON and array columns.",
       },
@@ -417,7 +361,6 @@ const GROUPS: Group[] = [
         backClass: "md:w-[70%]",
         frontClass: "md:left-[44%] md:top-[22%] md:w-[52%]",
         back: {
-          icon: ChartLineIcon,
           title: "Charts",
           desc: "Turn any query result into a bar, line, area, step, or pie chart, or a geographic choropleth map.",
           shot: shot(
@@ -428,7 +371,6 @@ const GROUPS: Group[] = [
           ),
         },
         front: {
-          icon: MapIcon,
           title: "Map view",
           desc: "Every PostGIS layer drawn on a map, clustered when there are too many points to draw one by one. The basemap ships with the app, so the default view makes no network requests.",
           shot: shot(
@@ -440,7 +382,6 @@ const GROUPS: Group[] = [
         },
         extra: [
           {
-            icon: LayoutDashboardIcon,
             title: "Dashboards",
             desc: "Pin charts and saved views to a dashboard you can come back to any time.",
           },
@@ -458,7 +399,6 @@ const GROUPS: Group[] = [
     showcase: [],
     grid: [
       {
-        icon: ShieldCheckIcon,
         title: "Security and RLS",
         media: tileShot(
           "row-level-security",
@@ -474,7 +414,6 @@ const GROUPS: Group[] = [
         ],
       },
       {
-        icon: ScanSearchIcon,
         title: "Advisor",
         desc: "A read-only check of the database that ranks what's wrong, worst first. It never reads a row of your data and never runs DDL.",
         points: [
@@ -485,7 +424,6 @@ const GROUPS: Group[] = [
         ],
       },
       {
-        icon: ActivityIcon,
         title: "Instance insights and config",
         media: tileShot(
           "insights",
@@ -501,7 +439,6 @@ const GROUPS: Group[] = [
         ],
       },
       {
-        icon: DatabaseBackupIcon,
         title: "Backup and restore",
         media: clip(
           "backup",
@@ -516,17 +453,14 @@ const GROUPS: Group[] = [
         ],
       },
       {
-        icon: ScrollTextIcon,
         title: "Activity log",
         desc: "Every statement the app has run, with its duration and outcome, including the ones it ran on your behalf. Nothing the UI does is invisible.",
       },
       {
-        icon: LockIcon,
         title: "Read-only mode",
         desc: "Lock any connection so writes are blocked entirely. Browse production without the risk.",
       },
       {
-        icon: CableIcon,
         title: "SSH tunnels and local discovery",
         desc: "Connect through a bastion host, or let Stroke find what's already running: Docker containers, local Postgres and MySQL, and the SQLite files your ORM config points at.",
       },
@@ -545,7 +479,6 @@ const GROUPS: Group[] = [
         backClass: "md:w-[66%]",
         frontClass: "md:left-[50%] md:top-[34%] md:w-[46%]",
         back: {
-          icon: BotIcon,
           title: "AI chat",
           desc: "An assistant with real database access: it runs queries, reads the schema, explains what it found, and draws charts inline. Destructive statements always ask first.",
           points: [
@@ -563,7 +496,6 @@ const GROUPS: Group[] = [
           ),
         },
         front: {
-          icon: PlugIcon,
           title: "Built-in MCP server",
           desc: "Start it in Settings, copy the config, and Claude, Cursor, or any MCP client can query your database. A stable token means you configure it once.",
           mock: <McpConfigMock />,
@@ -582,7 +514,6 @@ const GROUPS: Group[] = [
       {
         kind: "lead",
         feature: {
-          icon: CommandIcon,
           title: "Command palette",
           desc: "Press Cmd/Ctrl+K and type a table, a feature, or a shortcut to jump there.",
           shot: shot(
@@ -597,7 +528,6 @@ const GROUPS: Group[] = [
     ],
     grid: [
       {
-        icon: KeyboardIcon,
         title: "Keyboard first",
         desc: "A shortcut for every core view, drawn as keycaps wherever it appears.",
         points: [
@@ -607,18 +537,15 @@ const GROUPS: Group[] = [
         ],
       },
       {
-        icon: Columns2Icon,
         title: "Split panes",
         desc: "Drag a tab to either edge to split the window. Compare two tables, or keep a query beside the rows it returns.",
       },
       {
-        icon: PuzzleIcon,
         title: "Extensions",
         tag: "Beta",
         desc: "Add new panels, query tools, and integrations with first-party and community extensions.",
       },
       {
-        icon: PaletteIcon,
         title: "Themes and grid styles",
         desc: "Dark and light themes, and six grid styles: lines, bordered, striped, dotted, dots, and minimal.",
       },
@@ -665,13 +592,11 @@ function Points({ points, className }: { points: string[]; className?: string })
   );
 }
 
-/** Icon, title, description, and any points: the copy for one feature. */
+/** Title, description, and any points: the copy for one feature. */
 function FeatureText({ feature }: { feature: Feature }) {
-  const Icon = feature.icon;
   return (
     <>
-      <Icon className="size-[18px] text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
-      <h3 className="mt-5 text-[15px] font-[560] tracking-[-0.01em] text-foreground">
+      <h3 className="text-[16px] font-[560] tracking-[-0.01em] text-foreground">
         {feature.title}
         {feature.tag && <Tag>{feature.tag}</Tag>}
       </h3>
@@ -683,55 +608,16 @@ function FeatureText({ feature }: { feature: Feature }) {
   );
 }
 
-/**
- * Rows of 3 where they fit, 2 where they don't, so the hairline grid never
- * ends in a ragged row: 4 → 2+2, 5 → 2+3, 7 → 2+2+3.
- */
-function rowLengths(n: number): number[] {
-  if (n <= 3) return n ? [n] : [];
-  const twos = n % 3 === 1 ? 2 : n % 3 === 2 ? 1 : 0;
-  return [...Array<number>(twos).fill(2), ...Array<number>((n - twos * 2) / 3).fill(3)];
-}
-
-/**
- * Features as a dense grid ruled by 1px hairlines rather than boxed in cards.
- * One column on phones, two on tablets, rows of two or three on desktop
- * (a six-track grid, so a row of two and a row of three both fill it).
- */
+/** Features with no visual, as plain text in columns. */
 function FeatureGrid({ features, className }: { features: Feature[]; className?: string }) {
   if (!features.length) return null;
-  const cells = rowLengths(features.length).flatMap((len) =>
-    Array.from({ length: len }, (_, pos) => ({ len, pos })),
-  );
-
   return (
-    <div
-      className={cn(
-        "grid grid-cols-1 border-b border-border sm:grid-cols-2 lg:grid-cols-6",
-        className,
-      )}
-    >
-      {features.map((feature, i) => {
-        const { len, pos } = cells[i];
-        const smRight = i % 2 === 1;
-        const smFull = i % 2 === 0 && i === features.length - 1;
-        return (
-          <article
-            key={feature.title}
-            className={cn(
-              "border-t border-border py-8 md:py-10",
-              // Tablet: two columns, a lone last card spans both.
-              smFull ? "sm:col-span-2" : smRight ? "sm:border-l sm:pl-8" : "sm:pr-8",
-              // Desktop: rows of two or three, ruled between columns.
-              len === 3 ? "lg:col-span-2" : len === 2 ? "lg:col-span-3" : "lg:col-span-6",
-              pos > 0 ? "lg:border-l lg:pl-8" : "lg:border-l-0 lg:pl-0",
-              pos < len - 1 ? "lg:pr-8" : "lg:pr-0",
-            )}
-          >
-            <FeatureText feature={feature} />
-          </article>
-        );
-      })}
+    <div className={cn("grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3", className)}>
+      {features.map((feature) => (
+        <article key={feature.title}>
+          <FeatureText feature={feature} />
+        </article>
+      ))}
     </div>
   );
 }
@@ -780,7 +666,7 @@ function GroupNav() {
   return (
     <nav
       aria-label="Feature groups"
-      className="sticky top-16 z-30 border-y border-border bg-background/80 backdrop-blur-xl backdrop-saturate-150"
+      className="sticky top-[60px] z-30 bg-background/80 backdrop-blur-xl backdrop-saturate-150"
     >
       <div className={cn(WRAP, "max-md:px-0")}>
         <ul
@@ -848,7 +734,6 @@ function FeaturesPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Features"
         title="Everything you need to work with data"
         description="One native app for exploring, querying and running every database you have, with an AI chat and an MCP server so your agents can work alongside you."
         actions={
@@ -894,22 +779,16 @@ function FeaturesPage() {
 
       <GroupNav />
 
-      {GROUPS.map((group, i) => (
+      {GROUPS.map((group) => (
         <Section
           key={group.id}
           id={group.id}
-          border={i > 0}
           // html's scroll-padding clears the header alone, and the band's own top
-          // padding is generous; pull a jump up so the eyebrow lands just under
+          // padding is generous; pull a jump up so the title lands just under
           // the header and this nav.
           className="-scroll-mt-4 overflow-x-clip md:-scroll-mt-12"
         >
-          <SectionIntro
-            index={`${i + 1}.0`}
-            eyebrow={group.label}
-            title={group.title}
-            link={group.link}
-          >
+          <SectionIntro title={group.title} link={group.link}>
             <p>{group.intro}</p>
           </SectionIntro>
 

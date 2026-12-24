@@ -32,7 +32,8 @@ export function LandingPage() {
 
 /** Space above a section, the same everywhere on the page. */
 const SECTION = cn(GUTTER, "mt-28 scroll-mt-24 md:mt-40");
-const TEXT_LINK = "text-[var(--link)] hover:underline hover:underline-offset-4";
+const TEXT_LINK =
+  "text-[var(--link)] underline decoration-ink/25 underline-offset-4 transition-colors duration-150 hover:decoration-ink";
 
 function Heading({ id, children }: { id: string; children: React.ReactNode }) {
   return (

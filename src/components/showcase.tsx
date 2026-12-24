@@ -92,9 +92,7 @@ function TileMedia({ media }: { media: Media }) {
           decoding="async"
           className={cn(
             "block w-full",
-            media.inset
-              ? "bezel h-auto rounded-lg shadow-[0_0_0_1px_rgb(255_255_255/0.08)]"
-              : "h-full object-cover object-top-left",
+            media.inset ? "h-auto rounded-lg" : "h-full object-cover object-top-left",
           )}
         />
       </button>
@@ -138,7 +136,7 @@ export function TileGrid({ tiles, className }: { tiles: Tile[]; className?: stri
         >
           <div
             className={cn(
-              "keep-dark dark bezel overflow-hidden rounded-xl bg-[#0a0a0b] shadow-[0_0_0_1px_color-mix(in_srgb,var(--ink)_10%,transparent)]",
+              "keep-dark dark overflow-hidden rounded-xl bg-[#0a0a0b]",
               tile.span === 6 ? "aspect-[16/9]" : "aspect-[16/10]",
             )}
           >

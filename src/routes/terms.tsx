@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CodeIcon, HeartIcon, ShieldCheckIcon, UserIcon } from "lucide-react";
 
 import { LegalList, LegalPage, LegalSection } from "#/components/legal";
 import { REPO_URL } from "#/components/site-chrome";
@@ -19,22 +18,18 @@ export const Route = createFileRoute("/terms")({
 
 const HIGHLIGHTS = [
   {
-    icon: HeartIcon,
     title: "Free, every feature",
     body: "No trial, no license, no paywall. The whole app is free to use, at home or at work.",
   },
   {
-    icon: CodeIcon,
     title: "Open source",
     body: "Apache-2.0. Read it, change it, build it, ship it, as the license allows.",
   },
   {
-    icon: UserIcon,
     title: "Account optional",
     body: "Sign in only for sync, scheduled cloud backups and shared links. Those are free too.",
   },
   {
-    icon: ShieldCheckIcon,
     title: "No telemetry",
     body: "The app doesn't send usage analytics. Your databases stay on your machine.",
   },

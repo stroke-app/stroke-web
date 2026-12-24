@@ -80,7 +80,7 @@ export function HeroDownload({
     ? `Download for ${OS_NAME[platform.os]}${platform.os === "macos" ? (platform.arch === "arm64" ? " (Apple Silicon)" : " (Intel)") : ""}`
     : "Download Stroke";
   const half =
-    "flex h-[52px] items-center gap-2 bg-[var(--amber)] text-[17px] font-medium text-[var(--amber-ink)] transition-colors duration-200 hover:bg-[var(--amber-hover)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+    "flex h-[52px] items-center gap-2 bg-primary text-[17px] font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary/85 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
   return (
     <div className={cn("flex flex-col items-center gap-4", install && "w-full max-w-[34rem]")}>

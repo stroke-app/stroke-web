@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckIcon, CopyIcon, DownloadIcon, PaletteIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, DownloadIcon } from "lucide-react";
 import { useState } from "react";
 
 import { PageHeader, PageShell, siteButton, WRAP } from "#/components/page";
@@ -55,7 +55,6 @@ function ThemesPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Themes"
         title="Make Stroke look like yours"
         description="Community colour themes. In the app, open Settings, Appearance, Add a theme, and pick one; or download the file and import it there. VS Code colour themes import as they are."
       />
@@ -65,9 +64,9 @@ function ThemesPage() {
             Couldn't load the themes. Try again in a moment.
           </p>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
             {(themes ?? []).map((t) => (
-              <ThemeCard key={t.id} theme={t} />
+              <ThemeItem key={t.id} theme={t} />
             ))}
           </ul>
         )}
@@ -82,11 +81,7 @@ function ThemePreview({ p }: { p: ThemeEntry["preview"] }) {
   const border = p.border ?? `${p.fg}22`;
   const muted = p.muted ?? `${p.fg}99`;
   return (
-    <div
-      className="flex h-40 overflow-hidden rounded-t-xl"
-      style={{ background: p.bg }}
-      aria-hidden
-    >
+    <div className="flex h-48 overflow-hidden rounded-xl" style={{ background: p.bg }} aria-hidden>
       <div
         className="flex w-[30%] flex-col gap-1.5 p-3"
         style={{ background: p.sidebar ?? p.bg, borderRight: `1px solid ${border}` }}
@@ -158,7 +153,7 @@ function ThemePreview({ p }: { p: ThemeEntry["preview"] }) {
   );
 }
 
-function ThemeCard({ theme: t }: { theme: ThemeEntry }) {
+function ThemeItem({ theme: t }: { theme: ThemeEntry }) {
   const [copied, setCopied] = useState(false);
   const url = `/themes/${t.file}`;
   async function copy() {
@@ -172,9 +167,9 @@ function ThemeCard({ theme: t }: { theme: ThemeEntry }) {
     }
   }
   return (
-    <li className="flex flex-col overflow-hidden rounded-xl bg-ink/[0.03] ring-1 ring-ink/[0.06]">
+    <li className="flex flex-col">
       <ThemePreview p={t.preview} />
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="flex flex-1 flex-col gap-2 pt-4">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-[15px] font-[590] text-foreground">{t.name}</h2>
           <span className="text-[12px] text-muted-foreground">
@@ -210,9 +205,8 @@ function ThemeCard({ theme: t }: { theme: ThemeEntry }) {
 
 function HowTo() {
   return (
-    <div className="mt-16 grid gap-8 rounded-xl bg-ink/[0.02] p-6 ring-1 ring-ink/[0.05] md:grid-cols-[auto_1fr]">
-      <PaletteIcon className="size-5 text-muted-foreground" />
-      <div className="flex flex-col gap-4 text-[14px] leading-relaxed text-muted-foreground">
+    <div className="mt-20 max-w-[46rem]">
+      <div className="flex flex-col gap-4 text-[16px] leading-relaxed text-muted-foreground">
         <p>
           <span className="text-foreground">Add one in Stroke:</span> Settings, Appearance, Add a
           theme. Pick from this list, choose a downloaded file, or paste the JSON. Imported themes
@@ -222,7 +216,7 @@ function HowTo() {
           <span className="text-foreground">Make your own:</span> a theme is a small JSON file.
           Three colours are required, the rest are worked out from them unless you set them.
         </p>
-        <pre className="overflow-x-auto rounded-lg bg-ink/[0.04] p-4 font-mono text-[12px] leading-relaxed text-foreground/85">{`{
+        <pre className="overflow-x-auto rounded-xl bg-ink/[0.04] p-4 font-mono text-[13px] leading-relaxed text-foreground/85">{`{
   "version": 1,
   "name": "Aurora",
   "appearance": "dark",

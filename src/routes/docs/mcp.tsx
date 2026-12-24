@@ -109,12 +109,12 @@ function highlightJson(code: string) {
 /** A code surface in the app's style: a file-name bar with a copy button over mono text. */
 function CodeBlock({ title, code }: { title: string; code: string }) {
   return (
-    <figure className="keep-dark dark mt-6 overflow-hidden rounded-[24px] bg-[#0b0c0d] bg-card shadow-[0_1px_0_0_color-mix(in_srgb,var(--ink)_4%,transparent)_inset]">
-      <figcaption className="flex h-10 items-center justify-between gap-3 border-b border-border pr-1.5 pl-4">
+    <figure className="keep-dark dark mt-6 overflow-hidden rounded-xl bg-[#0b0c0d]">
+      <figcaption className="flex h-10 items-center justify-between gap-3 pr-1.5 pl-4">
         <span className="truncate font-mono text-[12px] text-muted-foreground">{title}</span>
         <CopyButton text={code} label={`Copy ${title}`} />
       </figcaption>
-      <pre className="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-[1.7]">
+      <pre className="overflow-x-auto px-4 pt-1 pb-4 font-mono text-[13px] leading-[1.7]">
         <code>{highlightJson(code)}</code>
       </pre>
     </figure>
@@ -164,7 +164,6 @@ function McpPage() {
     <PageShell>
       <PageHeader
         align="start"
-        eyebrow="Docs"
         title="MCP for agents"
         description="Stroke ships a built-in MCP (Model Context Protocol) server. Point an agent at it and it can read your schema and run queries against a database you already trust, with the connection and credentials staying on your machine."
       />
@@ -196,12 +195,9 @@ function McpPage() {
             </p>
             <CodeBlock title="claude_desktop_config.json" code={CLAUDE_CONFIG} />
             <p className="pt-2">The config file lives at:</p>
-            <dl className="overflow-hidden rounded-[24px] bg-card bg-raised">
+            <dl>
               {CLAUDE_CONFIG_PATHS.map((row) => (
-                <div
-                  key={row.os}
-                  className="flex items-center gap-3 border-t border-border py-1.5 pr-1.5 pl-4 first:border-t-0"
-                >
+                <div key={row.os} className="flex items-center gap-3">
                   <dt className="w-16 shrink-0 text-[13px] text-muted-foreground">{row.os}</dt>
                   <dd className="min-w-0 flex-1 py-1.5 font-mono text-[12.5px] leading-relaxed break-all text-soft">
                     {row.path}

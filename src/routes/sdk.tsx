@@ -348,7 +348,6 @@ function SdkPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Studio SDK"
         title="A database studio in your own backend"
         description="One package and one route. Your team opens /studio in your app and gets the rows, the edits and the SQL, behind the sign-in you already have."
         actions={

@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BanIcon, HardDriveIcon, KeyRoundIcon, ShieldCheckIcon } from "lucide-react";
 
 import { LegalList, LegalPage, LegalSection, SUPPORT_EMAIL } from "#/components/legal";
 import { seo } from "#/lib/seo";
@@ -18,22 +17,18 @@ export const Route = createFileRoute("/privacy")({
 
 const HIGHLIGHTS = [
   {
-    icon: HardDriveIcon,
     title: "Your databases stay with you",
     body: "Queries and results never leave your device. Synced credentials are end-to-end encrypted.",
   },
   {
-    icon: KeyRoundIcon,
     title: "Accounts are optional",
     body: "Only for sync, cloud backups and shared links. Synced data is encrypted so we can't read it.",
   },
   {
-    icon: ShieldCheckIcon,
     title: "No telemetry",
     body: "The app sends no usage analytics, launch counts or feature tracking.",
   },
   {
-    icon: BanIcon,
     title: "No ads, no selling",
     body: "We don't sell data or share it for advertising. Ever.",
   },

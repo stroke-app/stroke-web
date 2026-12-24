@@ -33,7 +33,8 @@ export const Route = createFileRoute("/sponsors")({
   component: SponsorsPage,
 });
 
-const TEXT_LINK = "text-[var(--link)] hover:underline hover:underline-offset-4";
+const TEXT_LINK =
+  "text-[var(--link)] underline decoration-ink/25 underline-offset-4 transition-colors duration-150 hover:decoration-ink";
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (

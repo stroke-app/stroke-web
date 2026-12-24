@@ -66,7 +66,6 @@ function OdbcPage() {
     <PageShell>
       <PageHeader
         align="start"
-        eyebrow="Docs"
         title="ODBC databases"
         description="Stroke reaches any database with an ODBC driver: install the vendor's driver, pick its preset, and the database opens like any other. The ODBC bridge is in beta."
       />

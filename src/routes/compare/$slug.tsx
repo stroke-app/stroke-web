@@ -57,7 +57,6 @@ function VsPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow={`${c.searchTitle}`}
         title={`Stroke vs ${c.name}`}
         description={`Both open your databases. Here is how they differ, and when ${c.name} may be the better pick.`}
         actions={
@@ -68,10 +67,10 @@ function VsPage() {
         }
       />
       <PageBody aside={<CompareNav current={c.slug} />}>
-        <div className="overflow-hidden rounded-[24px] bg-card">
-          <table className="w-full border-collapse text-left text-[14px]">
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[15px] [&_th:first-child]:pl-0">
             <thead>
-              <tr className="border-b border-border bg-ink/[0.02]">
+              <tr className="border-b border-border">
                 <th scope="col" className="w-36 px-4 py-3"></th>
                 <th scope="col" className="px-4 py-3 font-semibold">
                   Stroke
@@ -87,7 +86,7 @@ function VsPage() {
                   <th scope="row" className="px-4 py-3 font-medium text-muted-foreground">
                     {r.label}
                   </th>
-                  <td className="bg-ink/[0.03] px-4 py-3">{STROKE_FACTS[r.key]}</td>
+                  <td className="px-4 py-3">{STROKE_FACTS[r.key]}</td>
                   <td className="px-4 py-3 text-muted-foreground">{c[r.key]}</td>
                 </tr>
               ))}

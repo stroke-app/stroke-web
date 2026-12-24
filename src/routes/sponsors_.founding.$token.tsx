@@ -54,7 +54,6 @@ function FoundingPage() {
     return (
       <PageShell>
         <PageHeader
-          eyebrow="Founding Sponsors"
           title="This link doesn't work."
           description="It may have been cut off by your email app. Open it again from the email, or reply to that email and we'll sort it out."
           actions={
@@ -74,19 +73,15 @@ function FoundingPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Founding Sponsors"
         title={firstName ? `Thank you, ${firstName}.` : "Thank you."}
         sub="Stroke is free now, thanks to you."
         description="You bought Stroke before it was free and open source. That paid for the work that got it here. If you'd like, we'll list you as a Founding Sponsor on stroke.click and in the app's About window."
       />
 
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-xl px-6 py-14">
           {(listed || declined) && (
-            <p
-              role="status"
-              className="mb-8 rounded-[20px] bg-card px-5 py-4 text-[15px] text-pretty text-soft"
-            >
+            <p role="status" className="mb-8 text-[15px] text-pretty text-soft">
               {listed ? (
                 <>
                   <span className="font-medium text-foreground">You're listed</span> as{" "}

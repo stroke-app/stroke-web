@@ -55,15 +55,12 @@ const PROVIDERS = [
 ];
 
 // Completed items are drawn from the changelog (stroke.click/changelog).
-/** A row of engine chips, as under the engine count. */
+/** A row of engines, as under the engine count. */
 function EngineChips({ engines }: { engines: typeof SHIPPED_ENGINES }) {
   return (
-    <ul className="mt-3.5 flex flex-wrap items-center gap-1.5">
+    <ul className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2">
       {engines.map((e) => (
-        <li
-          key={e.slug}
-          className="flex h-6 items-center gap-1.5 rounded-md bg-ink/[0.04] px-2 text-[12px] text-muted-foreground"
-        >
+        <li key={e.slug} className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
           <e.Icon className="size-3" color={e.color} />
           {e.name}
         </li>
@@ -105,12 +102,9 @@ const SHIPPED: RoadmapItem[] = [
     title: "Provider sign-in and create",
     body: "Authorize once, see every database on your account, connect in one click, or create a new one without leaving the app.",
     extra: (
-      <ul className="mt-3.5 flex flex-wrap items-center gap-1.5">
+      <ul className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2">
         {PROVIDERS.map((p) => (
-          <li
-            key={p.name}
-            className="flex h-6 items-center gap-1.5 rounded-md bg-ink/[0.04] px-2 text-[12px] text-muted-foreground"
-          >
+          <li key={p.name} className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
             {p.Icon && <p.Icon className="size-3" />}
             {p.name}
           </li>
@@ -319,7 +313,6 @@ function RoadmapPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Roadmap"
         title="Where Stroke is headed"
         description={
           <>
@@ -349,23 +342,17 @@ function RoadmapPage() {
         }
       />
       <PageBody wide>
-        {/* The page index: one cell per status, split by hairlines. */}
-        <nav
-          aria-label="Roadmap sections"
-          className="grid grid-cols-1 overflow-hidden rounded-[24px] bg-card sm:grid-cols-3"
-        >
+        {/* The page index: one link per status. */}
+        <nav aria-label="Roadmap sections" className="flex flex-wrap gap-x-10 gap-y-3">
           {GROUPS.map((group) => (
             <a
               key={group.label}
               href={`#${slug(group.label)}`}
-              className="group flex items-center gap-3 border-border px-5 py-4 transition-colors not-first:border-t hover:bg-ink/[0.025] sm:not-first:border-t-0 sm:not-first:border-l"
+              className="group flex items-center gap-2.5 text-[15px] font-medium"
             >
               <StatusGlyph state={group.state} />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium">{group.label}</span>
-                <span className="block text-[13px] text-muted-foreground">{group.note}</span>
-              </span>
-              <span className="text-[13px] text-muted-foreground tabular-nums transition-colors group-hover:text-foreground">
+              <span className="underline-offset-4 group-hover:underline">{group.label}</span>
+              <span className="font-normal text-muted-foreground tabular-nums">
                 {group.items.length}
               </span>
             </a>
@@ -380,7 +367,7 @@ function RoadmapPage() {
               aria-labelledby={`${slug(group.label)}-title`}
               className="scroll-mt-24"
             >
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-4 pb-5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-4">
                 <StatusGlyph state={group.state} className="size-4" />
                 <h2 id={`${slug(group.label)}-title`} className="text-[1.75rem] md:text-[2rem]">
                   {group.label}
@@ -397,13 +384,13 @@ function RoadmapPage() {
                 {group.items.map((item) => (
                   <li
                     key={item.title}
-                    className="grid grid-cols-[0.875rem_minmax(0,1fr)] items-start gap-x-3.5 gap-y-1.5 border-b border-border px-4 py-5 md:grid-cols-[0.875rem_minmax(0,17rem)_minmax(0,1fr)] md:gap-x-5 lg:grid-cols-[0.875rem_minmax(0,20rem)_minmax(0,1fr)]"
+                    className="grid grid-cols-[0.875rem_minmax(0,1fr)] items-start gap-x-3.5 gap-y-1.5 py-4 md:grid-cols-[0.875rem_minmax(0,17rem)_minmax(0,1fr)] md:gap-x-5 lg:grid-cols-[0.875rem_minmax(0,20rem)_minmax(0,1fr)]"
                   >
                     <StatusGlyph state={group.state} className="mt-[3px]" />
                     <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] leading-snug font-medium">
                       {item.title}
                       {item.tag && (
-                        <span className="inline-flex h-5 items-center gap-1.5 rounded-full border border-border px-2 text-[11px] font-medium text-soft">
+                        <span className="inline-flex items-center gap-1.5 text-[13px] font-normal text-muted-foreground">
                           <span aria-hidden="true" className="size-1.5 rounded-full bg-copper" />
                           {item.tag}
                         </span>
