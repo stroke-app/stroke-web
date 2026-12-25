@@ -43,6 +43,7 @@ import { Route as IngestSplatRouteImport } from './routes/ingest/$'
 import { Route as FeaturesSlugRouteImport } from './routes/features_.$slug'
 import { Route as EIdRouteImport } from './routes/e.$id'
 import { Route as DownloadOsRouteImport } from './routes/download_.$os'
+import { Route as DocsSkillsRouteImport } from './routes/docs/skills'
 import { Route as DocsOdbcRouteImport } from './routes/docs/odbc'
 import { Route as DocsMcpRouteImport } from './routes/docs/mcp'
 import { Route as DesktopSignInRouteImport } from './routes/desktop/sign-in'
@@ -281,6 +282,11 @@ const EIdRoute = EIdRouteImport.update({
 const DownloadOsRoute = DownloadOsRouteImport.update({
   id: '/download_/$os',
   path: '/download/$os',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsSkillsRoute = DocsSkillsRouteImport.update({
+  id: '/docs/skills',
+  path: '/docs/skills',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsOdbcRoute = DocsOdbcRouteImport.update({
@@ -685,6 +691,7 @@ export interface FileRoutesByFullPath {
   '/desktop/sign-in': typeof DesktopSignInRoute
   '/docs/mcp': typeof DocsMcpRoute
   '/docs/odbc': typeof DocsOdbcRoute
+  '/docs/skills': typeof DocsSkillsRoute
   '/download/$os': typeof DownloadOsRoute
   '/e/$id': typeof EIdRoute
   '/features/$slug': typeof FeaturesSlugRoute
@@ -788,6 +795,7 @@ export interface FileRoutesByTo {
   '/desktop/sign-in': typeof DesktopSignInRoute
   '/docs/mcp': typeof DocsMcpRoute
   '/docs/odbc': typeof DocsOdbcRoute
+  '/docs/skills': typeof DocsSkillsRoute
   '/download/$os': typeof DownloadOsRoute
   '/e/$id': typeof EIdRoute
   '/features/$slug': typeof FeaturesSlugRoute
@@ -896,6 +904,7 @@ export interface FileRoutesById {
   '/desktop/sign-in': typeof DesktopSignInRoute
   '/docs/mcp': typeof DocsMcpRoute
   '/docs/odbc': typeof DocsOdbcRoute
+  '/docs/skills': typeof DocsSkillsRoute
   '/download_/$os': typeof DownloadOsRoute
   '/e/$id': typeof EIdRoute
   '/features_/$slug': typeof FeaturesSlugRoute
@@ -1003,6 +1012,7 @@ export interface FileRouteTypes {
     | '/desktop/sign-in'
     | '/docs/mcp'
     | '/docs/odbc'
+    | '/docs/skills'
     | '/download/$os'
     | '/e/$id'
     | '/features/$slug'
@@ -1106,6 +1116,7 @@ export interface FileRouteTypes {
     | '/desktop/sign-in'
     | '/docs/mcp'
     | '/docs/odbc'
+    | '/docs/skills'
     | '/download/$os'
     | '/e/$id'
     | '/features/$slug'
@@ -1213,6 +1224,7 @@ export interface FileRouteTypes {
     | '/desktop/sign-in'
     | '/docs/mcp'
     | '/docs/odbc'
+    | '/docs/skills'
     | '/download_/$os'
     | '/e/$id'
     | '/features_/$slug'
@@ -1318,6 +1330,7 @@ export interface RootRouteChildren {
   DesktopSignInRoute: typeof DesktopSignInRoute
   DocsMcpRoute: typeof DocsMcpRoute
   DocsOdbcRoute: typeof DocsOdbcRoute
+  DocsSkillsRoute: typeof DocsSkillsRoute
   DownloadOsRoute: typeof DownloadOsRoute
   EIdRoute: typeof EIdRoute
   FeaturesSlugRoute: typeof FeaturesSlugRoute
@@ -1607,6 +1620,13 @@ declare module '@tanstack/react-router' {
       path: '/download/$os'
       fullPath: '/download/$os'
       preLoaderRoute: typeof DownloadOsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/skills': {
+      id: '/docs/skills'
+      path: '/docs/skills'
+      fullPath: '/docs/skills'
+      preLoaderRoute: typeof DocsSkillsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/odbc': {
@@ -2262,6 +2282,7 @@ const rootRouteChildren: RootRouteChildren = {
   DesktopSignInRoute: DesktopSignInRoute,
   DocsMcpRoute: DocsMcpRoute,
   DocsOdbcRoute: DocsOdbcRoute,
+  DocsSkillsRoute: DocsSkillsRoute,
   DownloadOsRoute: DownloadOsRoute,
   EIdRoute: EIdRoute,
   FeaturesSlugRoute: FeaturesSlugRoute,

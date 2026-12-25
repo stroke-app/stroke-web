@@ -11,7 +11,7 @@ import {
   siteButton,
 } from "#/components/page";
 import { COMPETITORS, STROKE_EXTRAS, STROKE_FACTS } from "#/lib/competitors";
-import { seo } from "#/lib/seo";
+import { itemList, ORGANIZATION, seo } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/compare/")({
@@ -22,6 +22,16 @@ export const Route = createFileRoute("/compare/")({
         "Fourteen database clients side by side: what each is built on, where it runs, what it costs and what it needs. TablePlus, DBeaver, DataGrip, Beekeeper Studio, DbGate, pgAdmin, Postico and more.",
       path: "/compare",
       breadcrumbs: [{ name: "Compare", path: "/compare" }],
+      schema: [
+        itemList(
+          COMPETITORS.map((c) => ({
+            name: `Stroke vs ${c.name}`,
+            path: `/compare/${c.slug}`,
+            description: `A ${c.searchTitle}. ${c.goodFor}`,
+          })),
+        ),
+        ORGANIZATION,
+      ],
     }),
   component: ComparePage,
 });

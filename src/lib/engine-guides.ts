@@ -368,6 +368,7 @@ export const GUIDES: Record<string, Guide> = {
       },
     ],
     next: [
+      { label: "Cloudflare D1 GUI & Workers studio guide", href: "/blog/cloudflare-d1-gui-client" },
       { label: "Add a studio to a Cloudflare Worker", href: "/docs/sdk/cloudflare-workers" },
       { label: "See the D1 demo", href: "https://demo.stroke.click" },
       { label: "Stroke for SQLite", href: "/databases/sqlite" },
@@ -673,8 +674,8 @@ export const OS_GUIDES: Record<"macos" | "windows" | "linux", Guide> = {
     ],
     faq: [
       {
-        q: "What is a good free database client for Mac?",
-        a: "It depends on the databases you use. Stroke is free and open source and opens SQL and NoSQL databases. Beekeeper Studio Community and DBeaver Community are free as well. The guide to database clients compares them by what each vendor publishes.",
+        q: "What is a good free database viewer and client for Mac?",
+        a: "Stroke is a free, open-source native database viewer for macOS (Apple Silicon and Intel) that opens PostgreSQL, Cloudflare D1, MySQL, SQLite, MongoDB, Redis, and 22+ other databases without Java or Electron. Beekeeper Studio Community and DBeaver Community are free as well. The guide to database clients compares them side by side.",
       },
       {
         q: "Can I use SQL Server on a Mac?",
@@ -738,10 +739,17 @@ export const OS_GUIDES: Record<"macos" | "windows" | "linux", Guide> = {
   linux: {
     sections: [
       {
-        title: "A database GUI for Linux",
+        title: "A native PostgreSQL and multi-database client for Linux",
         text: [
-          "Stroke opens PostgreSQL, MySQL, MariaDB, SQLite, MongoDB, Redis and 22 more. It is a native app with window buttons that match your desktop, and it runs on Wayland and X11. Passwords are kept in your desktop's keyring.",
+          "Stroke opens PostgreSQL, MySQL, MariaDB, SQLite, Cloudflare D1, MongoDB, Redis and 21 more in one native Linux app — no Java runtime and no Electron overhead. It runs on Wayland and X11, matches your desktop window controls, and stores passwords in your desktop keyring (Secret Service).",
         ],
+      },
+      {
+        title: "PostgreSQL on Linux, with psql in a tab",
+        text: [
+          "Browse every Postgres schema, inspect Row-Level Security, roles, JSONB trees, pgvector embeddings, and PostGIS maps, review staged edits in one transaction, read EXPLAIN ANALYZE trees, and open a signed-in psql terminal tab whenever you want the shell.",
+        ],
+        code: "yay -S stroke-bin # or download the AppImage, .deb, or .rpm",
       },
       {
         title: "Databases in Docker",
@@ -752,13 +760,18 @@ export const OS_GUIDES: Record<"macos" | "windows" | "linux", Guide> = {
     ],
     faq: [
       {
-        q: "What is a good free database client for Linux?",
-        a: "Stroke, DBeaver Community, Beekeeper Studio Community and DbGate are all free and run on Linux. The guide to database clients puts them side by side.",
+        q: "What is a good free PostgreSQL client for Linux?",
+        a: "Stroke is a free, open-source native PostgreSQL client for Linux available as an AppImage, .deb (Ubuntu/Debian), .rpm (Fedora/RHEL), and Arch AUR (stroke-bin). DBeaver Community, Beekeeper Studio Community, and pgAdmin are also free on Linux; the database client comparison puts them side by side.",
       },
       { q: "Is it in the Arch User Repository?", a: "Yes, as stroke-bin." },
+      {
+        q: "Does it run on Wayland and X11?",
+        a: "Yes. Stroke runs natively on both Wayland and X11 and stores credentials in your desktop Secret Service keyring.",
+      },
     ],
     next: [
       { label: "PostgreSQL GUI", href: "/databases/postgresql" },
+      { label: "Cloudflare D1 GUI", href: "/databases/cloudflare-d1" },
       { label: "MariaDB GUI", href: "/databases/mariadb" },
       { label: "Open source database clients", href: "/blog/open-source-database-clients" },
       COMPARE,

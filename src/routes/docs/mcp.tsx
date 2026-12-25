@@ -1,25 +1,59 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PlusIcon } from "lucide-react";
 
 import { CopyButton } from "#/components/copy-command";
 import { DocsNav, NextLinks, PageBody, PageHeader, PageShell, SideNav } from "#/components/page";
 import { PageLink } from "#/components/page-link";
 import { Code } from "#/components/sdk/code";
-import { seo } from "#/lib/seo";
+import { faqPage, ORGANIZATION, seo, techArticle } from "#/lib/seo";
+
+const MCP_FAQS: { q: string; a: string }[] = [
+  {
+    q: "How do I connect Claude Code or Codex to my database with Stroke?",
+    a: "Turn on the MCP server inside Stroke, then run claude mcp add --transport http stroke http://127.0.0.1:4319/mcp for Claude Code or codex mcp add stroke --url http://127.0.0.1:4319/mcp for Codex.",
+  },
+  {
+    q: "Which databases work over Stroke's MCP server?",
+    a: "All 28+ built-in engines and ODBC connections in Stroke — including PostgreSQL, Cloudflare D1, MySQL, MariaDB, SQLite, Turso, SQL Server, Oracle, MongoDB, Redis, ClickHouse, DuckDB, Elasticsearch, OpenSearch, and Neo4j.",
+  },
+  {
+    q: "How does Stroke stop an AI agent from running destructive SQL?",
+    a: "Each connection has an access level (read only, read and write, schema changes, or full access). Stroke checks every statement locally and refuses anything above that level, whatever the model sends.",
+  },
+];
 
 export const Route = createFileRoute("/docs/mcp")({
   head: () =>
     seo({
       title: "Database MCP server for Claude Code, Cursor and Codex · Stroke docs",
       description:
-        "Connect the Stroke database client's built-in MCP server to Claude, Cursor, and other agents so they can read your schema and run queries, with your database credentials staying on your machine.",
+        "Connect the Stroke database client's built-in local MCP server (mcp.stroke.click) to Claude Code, Codex, Claude Desktop, and Cursor so AI agents inspect schemas and query PostgreSQL, Cloudflare D1, MySQL, SQLite, MongoDB and more safely.",
       path: "/docs/mcp",
+      ogType: "article",
       breadcrumbs: [
         { name: "Docs", path: "/docs" },
         { name: "MCP for agents", path: "/docs/mcp" },
       ],
+      schema: [
+        techArticle({
+          headline: "Database MCP server for Claude Code, Codex, and Cursor",
+          description:
+            "Set up Stroke's local Model Context Protocol (MCP) server with per-connection access controls for PostgreSQL, Cloudflare D1, MySQL, SQLite, MongoDB, and Redis.",
+          path: "/docs/mcp",
+          keywords:
+            "database MCP server, mcp.stroke.click, Claude Code database MCP, Cursor MCP PostgreSQL, Codex MCP database, Cloudflare D1 MCP",
+        }),
+        faqPage(MCP_FAQS),
+        ORGANIZATION,
+      ],
     }),
   component: McpPage,
 });
+
+const CLI_COMMANDS = [
+  { name: "Claude Code", code: "claude mcp add --transport http stroke http://127.0.0.1:4319/mcp" },
+  { name: "Codex", code: "codex mcp add stroke --url http://127.0.0.1:4319/mcp" },
+];
 
 const CLAUDE_CONFIG = `{
   "mcpServers": {
@@ -103,8 +137,15 @@ function McpPage() {
 
           <Section number="02" title="Connect Claude Desktop">
             <p>
-              Add Stroke to Claude's MCP config, then restart Claude. Use the snippet Stroke gives
-              you (the port may differ); it looks like this:
+              For <strong>Claude Code</strong> or <strong>Codex</strong>, register Stroke's local
+              MCP server directly from your terminal:
+            </p>
+            <div className="mt-4">
+              <Code label="CLI" files={CLI_COMMANDS} />
+            </div>
+            <p className="pt-2">
+              For <strong>Claude Desktop</strong>, add Stroke to Claude's MCP config, then restart
+              Claude. Use the snippet Stroke gives you (the port may differ); it looks like this:
             </p>
             <div className="mt-6">
               <Code
@@ -153,6 +194,22 @@ function McpPage() {
               credentials and query results never leave your device. See the{" "}
               <Link to="/privacy">Privacy Policy</Link> for the full picture.
             </p>
+            <div className="mt-6 divide-y divide-border border-y border-border">
+              {MCP_FAQS.map((item, i) => (
+                <details key={item.q} className="group" open={i === 0}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[16px] font-medium tracking-[-0.01em] text-foreground transition-colors hover:text-soft [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <PlusIcon
+                      className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-45"
+                      strokeWidth={1.75}
+                    />
+                  </summary>
+                  <p className="pb-5 text-[15px] leading-relaxed text-pretty text-muted-foreground">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </div>
           </Section>
         </div>
 
@@ -160,6 +217,7 @@ function McpPage() {
           <NextLinks>
             <Link to="/docs">← Getting started</Link>
             <PageLink to="/skill">The skill for agents →</PageLink>
+            <Link to="/docs/skills">Custom AI skills →</Link>
             <Link to="/blog/$slug" params={{ slug: "give-ai-agents-database-access" }}>
               Giving an agent access safely →
             </Link>

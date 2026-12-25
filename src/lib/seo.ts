@@ -2,12 +2,28 @@ export const SITE_URL = "https://stroke.click";
 export const SITE_NAME = "Stroke";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og.png`;
 const DEFAULT_OG_IMAGE_ALT =
-  "Stroke, the database client for agents and humans: Postgres, MySQL, SQLite, ClickHouse, DuckDB and more. Free and open source.";
+  "Stroke, the free open-source database client for agents and humans: PostgreSQL, Cloudflare D1, MySQL, SQLite, MongoDB, Redis, ClickHouse, DuckDB and more.";
 export const REPO_URL = "https://github.com/stroke-app/stroke";
+export const LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0";
 
 /** Every engine Stroke connects to today, for copy and structured data. */
 export const ENGINES =
   "28 databases, among them PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, MongoDB, Redis, ClickHouse, DuckDB, DynamoDB, Snowflake, Turso and Cloudflare D1";
+
+export const CORE_FEATURES = [
+  "Fast data grid with staged edits, multi-column sorting, filtering, column stats, and CSV/JSON/Excel/Parquet/SQL export",
+  "Schema-aware SQL editor with autocomplete, multiple result tabs, EXPLAIN query plans, saved queries, and SQL notebooks",
+  "Interactive ER schema diagrams, relation tree, schema timeline, and row-by-row data diff",
+  "Built-in AI assistant with schema-aware skills (built-in and custom Markdown SKILL.md) and a local MCP server for Claude Code, Cursor, and Codex",
+  "One-click cloud provider sign-in for Cloudflare D1, Neon, Supabase, PlanetScale, Turso, Railway, TiDB Cloud, and Prisma Postgres",
+  "Browser Web Studio via npx strokedb and embeddable stroke-studio SDK with auto-generated database reference docs and MCP",
+  "Backup and restore across PostgreSQL, MySQL, SQLite, Cloudflare D1, Turso, DuckDB, and SQL Server",
+  "Direct connections from your computer with OS keychain storage, SSH tunnels, read-only mode, and end-to-end encrypted sync",
+];
+
+export function canonicalUrl(path: string) {
+  return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+}
 
 export const ORGANIZATION = {
   "@type": "Organization",
@@ -21,7 +37,7 @@ export const ORGANIZATION = {
     height: 1024,
   },
   description:
-    "Makers of Stroke, a free and open source database client for macOS, Windows and Linux.",
+    "Makers of Stroke, a free and open source database client, web studio, and Studio SDK for macOS, Windows and Linux.",
   sameAs: [
     REPO_URL,
     "https://www.npmjs.com/package/strokedb",
@@ -58,6 +74,8 @@ export function softwareApplication({
   downloadUrl,
   softwareVersion,
   screenshots = [],
+  featureList = CORE_FEATURES,
+  keywords,
 }: {
   /** The page describing this app (or one OS build of it). */
   path: string;
@@ -69,28 +87,40 @@ export function softwareApplication({
   softwareVersion?: string;
   /** Site paths of extra product screenshots, e.g. "/shots/table.webp". */
   screenshots?: string[];
+  featureList?: string[];
+  keywords?: string;
 }) {
-  // One app across the site; each OS page describes its own build.
-  const osPage = path.startsWith("/download/");
-  const url = osPage ? `${SITE_URL}${path}` : `${SITE_URL}/`;
+  // One app across the site; each OS or database page describes its own view.
+  const dedicated = path.startsWith("/download/") || path.startsWith("/databases/");
+  const url = dedicated ? canonicalUrl(path) : `${SITE_URL}/`;
   return {
     "@type": "SoftwareApplication",
     disambiguatingDescription:
       "Software for working with databases. Not a medical stroke registry or dataset.",
     "@id": `${url}#app`,
     name: SITE_NAME,
-    alternateName: ["Stroke database client", "StrokeDB", "Stroke DB", "Stroke SQL client"],
+    alternateName: [
+      "Stroke database client",
+      "Stroke database viewer",
+      "StrokeDB",
+      "Stroke DB",
+      "Stroke SQL client",
+    ],
     description,
     url,
     applicationCategory: "DeveloperApplication",
     applicationSubCategory: "Database client",
     operatingSystem,
+    isAccessibleForFree: true,
+    license: LICENSE_URL,
     downloadUrl: downloadUrl ?? `${SITE_URL}/download`,
-    installUrl: osPage ? url : `${SITE_URL}/download`,
+    installUrl: path.startsWith("/download/") ? url : `${SITE_URL}/download`,
     ...(softwareVersion ? { softwareVersion } : {}),
     releaseNotes: `${SITE_URL}/changelog`,
     image: `${SITE_URL}/icon.png`,
     screenshot: [`${SITE_URL}/shots/ai-chat.webp`, ...screenshots.map((s) => `${SITE_URL}${s}`)],
+    featureList,
+    ...(keywords ? { keywords } : {}),
     publisher: { "@id": `${SITE_URL}/#organization` },
     offers: {
       "@type": "Offer",
@@ -99,6 +129,47 @@ export function softwareApplication({
       url: `${SITE_URL}/pricing`,
       description: "Free and open source under Apache-2.0. Every feature, no account needed.",
     },
+  };
+}
+
+/** TechArticle structured data for documentation pages. */
+export function techArticle({
+  headline,
+  description,
+  path,
+  keywords,
+}: {
+  headline: string;
+  description: string;
+  path: string;
+  keywords?: string;
+}) {
+  const url = canonicalUrl(path);
+  return {
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    url,
+    mainEntityOfPage: url,
+    ...(keywords ? { keywords } : {}),
+    image: DEFAULT_OG_IMAGE,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+/** ItemList structured data for directory/index pages (/databases, /compare, /blog, /themes). */
+export function itemList(items: { name: string; path: string; description?: string }[]) {
+  return {
+    "@type": "ItemList",
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: item.path.startsWith("http") ? item.path : canonicalUrl(item.path),
+      ...(item.description ? { description: item.description } : {}),
+    })),
   };
 }
 
@@ -130,6 +201,9 @@ interface SeoOptions {
   image?: string;
   /** Describes `image` for people who can't see it. Required with a custom image. */
   imageAlt?: string;
+  ogType?: "website" | "article";
+  /** Optional plain-text / Markdown mirror path for agents, e.g. "/docs/sdk/hono.md". */
+  alternateMarkdown?: string;
   /**
    * Trail from the home page down to this page, e.g.
    * [{ name: "Download", path: "/download" }, { name: "Linux", path: "/download/linux" }].
@@ -153,10 +227,12 @@ export function seo({
   path,
   image = DEFAULT_OG_IMAGE,
   imageAlt = DEFAULT_OG_IMAGE_ALT,
+  ogType = "website",
+  alternateMarkdown,
   breadcrumbs,
   schema = [],
 }: SeoOptions) {
-  const url = `${SITE_URL}${path === "/" ? "" : path}`;
+  const url = canonicalUrl(path);
   const trail = breadcrumbs ? [{ name: SITE_NAME, path: "/" }, ...breadcrumbs] : null;
   const graph = [
     ...schema,
@@ -168,7 +244,7 @@ export function seo({
               "@type": "ListItem",
               position: i + 1,
               name: crumb.name,
-              item: `${SITE_URL}${crumb.path === "/" ? "/" : crumb.path}`,
+              item: canonicalUrl(crumb.path),
             })),
           },
         ]
@@ -183,7 +259,7 @@ export function seo({
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: ogType },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
@@ -198,7 +274,12 @@ export function seo({
       { name: "twitter:image", content: image },
       { name: "twitter:image:alt", content: imageAlt },
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [
+      { rel: "canonical", href: url },
+      ...(alternateMarkdown
+        ? [{ rel: "alternate", type: "text/markdown", href: `${SITE_URL}${alternateMarkdown}` }]
+        : []),
+    ],
     scripts: graph.length > 0 ? [jsonLd(graph)] : [],
   };
 }

@@ -4,16 +4,31 @@ import { useState } from "react";
 
 import { GUTTER, PageHeader, PageShell, siteButton } from "#/components/page";
 import { CATEGORY_LABEL, ENGINES, type EngineCategory, SHIPPED_ENGINES } from "#/lib/engines";
-import { seo } from "#/lib/seo";
+import { itemList, ORGANIZATION, seo, softwareApplication } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/databases/")({
   head: () =>
     seo({
-      title: "One client for PostgreSQL, MySQL, MongoDB, Redis and 24 more databases · Stroke",
-      description: `Stroke opens ${SHIPPED_ENGINES.length} databases from one native app: PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB, Redis, ClickHouse, DynamoDB and more, on Mac, Windows and Linux.`,
+      title:
+        "One client for PostgreSQL, Cloudflare D1, MySQL, MongoDB, Redis and 23 more databases · Stroke",
+      description: `Stroke opens ${SHIPPED_ENGINES.length} databases from one free native app: PostgreSQL, Cloudflare D1, MySQL, SQL Server, Oracle, SQLite, MongoDB, Redis, ClickHouse, DynamoDB and more on Mac, Windows and Linux.`,
       path: "/databases",
       breadcrumbs: [{ name: "Databases", path: "/databases" }],
+      schema: [
+        softwareApplication({
+          path: "/databases",
+          description: `One free, open-source native database client for ${SHIPPED_ENGINES.length} built-in engines plus ODBC on macOS, Windows, and Linux.`,
+        }),
+        itemList(
+          ENGINES.map((e) => ({
+            name: e.searchTitle,
+            path: `/databases/${e.slug}`,
+            description: e.summary,
+          })),
+        ),
+        ORGANIZATION,
+      ],
     }),
   component: DatabasesPage,
 });

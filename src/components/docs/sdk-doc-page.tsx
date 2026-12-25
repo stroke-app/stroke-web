@@ -3,7 +3,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 
 import { Doc, headingsOf } from "#/components/docs/doc";
 import { SDK_DOCS, SDK_DOCS_HOME, SDK_PAGES, type SdkDoc, sdkDocPath } from "#/lib/sdk-docs";
-import { seo } from "#/lib/seo";
+import { ORGANIZATION, seo, techArticle } from "#/lib/seo";
 
 /** What the page is about to somebody who has not heard of the SDK. */
 function searchTitle(doc: SdkDoc) {
@@ -18,17 +18,31 @@ function searchTitle(doc: SdkDoc) {
 /** The head of a page, the same for the first one and the rest. */
 export function sdkDocHead(doc: SdkDoc) {
   const path = sdkDocPath(doc.slug);
+  const title =
+    doc.slug === SDK_DOCS_HOME ? "Studio SDK docs · Stroke" : `${searchTitle(doc)} · Stroke`;
+  const description =
+    doc.description.length < 90
+      ? `${doc.description} stroke-studio is a free, open source database studio you mount in your own app.`
+      : doc.description;
   return seo({
-    title: doc.slug === SDK_DOCS_HOME ? "Studio SDK docs · Stroke" : `${searchTitle(doc)} · Stroke`,
-    description:
-      doc.description.length < 90
-        ? `${doc.description} stroke-studio is a free, open source database studio you mount in your own app.`
-        : doc.description,
+    title,
+    description,
     path,
+    ogType: "article",
+    alternateMarkdown: `/docs/sdk/${doc.slug}.md`,
     breadcrumbs: [
       { name: "Docs", path: "/docs" },
       { name: "Studio SDK", path: "/docs/sdk" },
       ...(doc.slug === SDK_DOCS_HOME ? [] : [{ name: doc.title, path }]),
+    ],
+    schema: [
+      techArticle({
+        headline: doc.title,
+        description,
+        path,
+        keywords: `stroke-studio, database studio SDK, ${doc.title}, database reference, MCP`,
+      }),
+      ORGANIZATION,
     ],
   });
 }
@@ -90,6 +104,8 @@ export function SdkDocPage({ doc, text }: { doc: SdkDoc; text: string }) {
           )}
           <a
             href={`/docs/sdk/${doc.slug}.md`}
+            rel="alternate nofollow"
+            type="text/markdown"
             className="mt-6 block text-muted-foreground transition-colors hover:text-foreground"
           >
             View as Markdown

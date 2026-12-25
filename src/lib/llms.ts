@@ -31,7 +31,7 @@ const MCP = `Stroke runs an MCP server on the user's computer while the app is o
 - Cursor, Claude Desktop and other clients: \`{ "mcpServers": { "stroke": { "url": "http://127.0.0.1:4319/mcp" } } }\`
 Each connection has an access level (read only, read and write, modify schema, or full access). Statements above the level are refused by Stroke, whatever the model sends; the same check applies to Stroke's built-in AI chat.`;
 
-const link = (path: string) => `${SITE_URL}${path}`;
+const link = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
 export function llmsTxt() {
   return `# Stroke
@@ -40,14 +40,16 @@ export function llmsTxt() {
 
 ## For AI agents: start here
 
-[The Stroke skill](${link("/skill.md")}) is one file that says how to open a database, share a link, query over MCP and embed the studio. Read it, or install it with \`${SKILL_INSTALL}\`.
+[The Stroke agent skill](${link("/skill.md")}) (also at https://skill.stroke.click/ and ${link("/skill")}) is one file that says how to open a database, share a link, query over MCP and embed the studio. Read it, or install it with \`${SKILL_INSTALL}\`.
 
-## Which part of Stroke does what
+## Which part of Stroke does what (and its short address)
 
-- Desktop app: a database client for people, on macOS, Windows and Linux (${link("/download")})
-- MCP server: lets Claude Code, Cursor, Codex and other agents query the databases open in the app, at a level set per connection (${link("/docs/mcp")})
-- \`npx strokedb\`: a CLI that opens a project's PostgreSQL, MySQL, MariaDB or SQLite database as a web studio, with nothing to install; \`npx strokedb mcp\` serves it to an agent (${link("/studio")})
-- \`stroke-studio\`: an npm package that puts the same studio, and an MCP server, on a route of your own backend (${link("/sdk")})
+- Desktop app: a free, native database viewer and client for macOS (${link("/download/macos")}), Linux (${link("/download/linux")}), and Windows (${link("/download/windows")})
+- MCP server: lets Claude Code, Cursor, Codex and other agents query the databases open in the app, at a level set per connection (${link("/docs/mcp")}, short address https://mcp.stroke.click/)
+- In-app AI skills: built-in engine/ops/diagram/chart skills and custom Markdown SKILL.md files (${link("/docs/skills")})
+- \`npx strokedb\` (Web Studio): a CLI that opens a project's PostgreSQL, MySQL, MariaDB or SQLite database as a web studio, with nothing to install; \`npx strokedb mcp\` serves it to an agent (${link("/studio")}, short address https://studio.stroke.click/)
+- \`stroke-studio\` (Studio SDK & Database Reference): a zero-dependency npm package that puts the same studio, an auto-generated database reference (\`createReference\`), \`/llms.txt\`, and an MCP server on a route of your own backend, including Cloudflare Workers with D1, Durable Objects, and Hyperdrive (${link("/sdk")}, short address https://sdk.stroke.click/, live D1 demo https://demo.stroke.click)
+- Community themes: dark and light themes plus VS Code theme import (${link("/themes")}, short address https://themes.stroke.click/)
 - Mobile app: read-only browsing from iOS and Android, paired with a computer or server. Not released yet; the code and an early Android build are at ${MOBILE_REPO_URL}
 
 ## Studio SDK
@@ -88,7 +90,9 @@ ${COMPETITORS.map((c) => `- [Stroke vs ${c.name}](${link(`/compare/${c.slug}`)})
 ## Docs
 
 - [Getting started](${link("/docs")}): install, connect a database, connect agents
-- [MCP for agents](${link("/docs/mcp")}): Claude Code, Codex, Cursor and any MCP client
+- [MCP for agents](${link("/docs/mcp")}): Claude Code, Codex, Cursor and any MCP client (https://mcp.stroke.click/)
+- [AI skills for databases](${link("/docs/skills")}): built-in SQL/ops/diagram/chart skills and custom Markdown SKILL.md files
+- [Agent skill (SKILL.md)](${link("/skill")}): teach Claude Code, Codex and Cursor to open, share and embed databases (https://skill.stroke.click/)
 - [ODBC databases](${link("/docs/odbc")}): Db2, SAP HANA, Teradata, Vertica, Databricks, Hive, Trino and any database with an ODBC driver (beta)
 
 ## Blog
@@ -144,16 +148,26 @@ Support: support@stroke.click
 - A free account (Google or GitHub) adds end-to-end encrypted sync of connections and settings, scheduled backups to Stroke Cloud, and shared links, within fair-use limits.
 - Sponsorship is optional and unlocks nothing extra: ${SITE_URL}/sponsors
 
-## Studio SDK
+## Studio SDK & Database Reference
 
-Stroke Studio is a separate npm package for embedding a database interface in a backend. It runs on Node.js, Bun, Deno and Cloudflare Workers. It supports PostgreSQL, MySQL, MariaDB and SQLite.
+Stroke Studio (\`stroke-studio\`) is a zero-dependency npm package for embedding a database studio (\`createStudio\`) and auto-generated database reference documentation (\`createReference\`) in a backend. It runs on Node.js, Bun, Deno and Cloudflare Workers, and supports PostgreSQL, MySQL, MariaDB, SQLite, Cloudflare D1 (\`env.DB\`), Durable Objects (\`this.ctx.storage\`), Hyperdrive, Neon, Supabase, PlanetScale, and Turso — plus Drizzle, Prisma, TypeORM, Knex, and Sequelize.
 
 Run \`npm install stroke-studio\` in the backend project. Preview setup with \`npx stroke-studio init --dry\`, then run \`npx stroke-studio init\`. Follow the printed mounting instructions and open /studio in the app. Keep the generated password on the server. The generated configuration starts read-only.
 
-- Demo and framework examples: ${link("/sdk")}
+- Demo and framework examples: ${link("/sdk")} (https://sdk.stroke.click/)
+- Live Cloudflare D1 demo: https://demo.stroke.click
+- Web Studio CLI (\`npx strokedb\`): ${link("/studio")} (https://studio.stroke.click/)
 - Docs: ${link("/docs/sdk")}
+- Database reference docs: ${link("/docs/sdk/reference")}
+- Cloudflare D1 / Workers docs: ${link("/docs/sdk/cloudflare")}
 - Full integration guide: ${link("/sdk/llms.txt")}
 - Package: https://www.npmjs.com/package/stroke-studio
+
+## AI Skills & Agent Skill
+
+- Agent skill for Claude Code, Codex, and Cursor: ${link("/skill")} (https://skill.stroke.click/ and ${link("/skill.md")}), install via \`${SKILL_INSTALL}\`
+- In-app AI skills (built-in engine/ops/diagram/chart skills and custom Markdown SKILL.md files): ${link("/docs/skills")}
+- Community themes: ${link("/themes")} (https://themes.stroke.click/)
 
 ## Install the desktop app
 

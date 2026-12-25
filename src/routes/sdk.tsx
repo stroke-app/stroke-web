@@ -1,27 +1,49 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PlusIcon } from "lucide-react";
 
 import {
   GUTTER,
   Lead,
+  LINK,
   PageHeader,
   PageShell,
   Section,
   SectionIntro,
   siteButton,
 } from "#/components/page";
+import { PageLink } from "#/components/page-link";
 import { Code } from "#/components/sdk/code";
 import { LiveStudio } from "#/components/sdk/live-studio";
-import { ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
+import { faqPage, LICENSE_URL, ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 const REPO = "https://github.com/stroke-app/stroke/tree/nightly/sdk";
 
+const SDK_FAQS: { q: string; a: string }[] = [
+  {
+    q: "What is stroke-studio?",
+    a: "stroke-studio is a zero-dependency, Apache-2.0 TypeScript SDK that embeds a full database studio (createStudio) and an auto-generated database reference (createReference) directly on a route of your own backend, behind your own authentication.",
+  },
+  {
+    q: "Which frameworks, databases, and ORMs does stroke-studio support?",
+    a: "It runs on Node.js, Bun, Deno, and Cloudflare Workers with integrations for Next.js, Hono, Express, Fastify, SvelteKit, Nuxt, Astro, TanStack Start, React Router, SolidStart, NestJS, Koa, and Elysia. It connects to PostgreSQL, MySQL, MariaDB, SQLite, Cloudflare D1, Durable Objects, Hyperdrive, Neon, Supabase, PlanetScale, and Turso, and accepts Drizzle, Prisma, TypeORM, Knex, and Sequelize clients directly.",
+  },
+  {
+    q: "What is Database Reference (createReference)?",
+    a: "createReference generates read-only documentation for every table, column, index, and foreign key in your database — with copy-ready SQL, Drizzle, Prisma, Kysely, Node.js, and Python snippets, plus /llms.txt, /reference.md, /schema.sql, and a read-only /mcp server for coding agents.",
+  },
+  {
+    q: "Does stroke-studio work on Cloudflare Workers and Cloudflare D1?",
+    a: "Yes. Pass db: (env) => env.DB for Cloudflare D1, this.ctx.storage for SQLite Durable Objects, or a Pool over Hyperdrive. Try the live read-only D1 studio at demo.stroke.click.",
+  },
+];
+
 export const Route = createFileRoute("/sdk")({
   head: () =>
     seo({
-      title: "Embed a database studio in your app: the Studio SDK · Stroke",
+      title: "Studio SDK & Database Reference: embed a database studio in your app · Stroke",
       description:
-        "stroke-studio adds a database studio to Next.js, Hono, Express, Fastify, SvelteKit, Nuxt, Astro, Bun, Deno or Cloudflare Workers: rows, edits, SQL and a diagram, behind your own sign-in. No dependencies.",
+        "stroke-studio (sdk.stroke.click) adds a zero-dependency database studio and auto-generated database reference with MCP and llms.txt to Next.js, Hono, Express, Fastify, SvelteKit, Nuxt, Astro, Bun, Deno or Cloudflare Workers (D1, PostgreSQL, MySQL, SQLite).",
       path: "/sdk",
       breadcrumbs: [{ name: "Studio SDK", path: "/sdk" }],
       schema: [
@@ -29,15 +51,17 @@ export const Route = createFileRoute("/sdk")({
           "@type": "SoftwareSourceCode",
           "@id": `${SITE_URL}/sdk#code`,
           name: "stroke-studio",
+          alternateName: ["Stroke Studio SDK", "sdk.stroke.click", "createReference"],
           description:
-            "An npm package that puts a database studio, a reference and an MCP server on a route of your own backend.",
+            "A zero-dependency npm package that puts a database studio, an auto-generated database reference, llms.txt, and an MCP server on a route of your own backend.",
           url: `${SITE_URL}/sdk`,
           codeRepository: REPO,
           programmingLanguage: "TypeScript",
           runtimePlatform: ["Node.js", "Bun", "Deno", "Cloudflare Workers"],
-          license: "https://www.apache.org/licenses/LICENSE-2.0",
+          license: LICENSE_URL,
           author: { "@id": `${SITE_URL}/#organization` },
         },
+        faqPage(SDK_FAQS),
         ORGANIZATION,
       ],
     }),
@@ -503,6 +527,20 @@ function SdkPage() {
           <a href="/sdk/llms.txt" className={siteButton({ size: "lg" })}>
             Read llms.txt
           </a>
+          <Link
+            to="/docs/sdk/$slug"
+            params={{ slug: "reference" }}
+            className={siteButton({ size: "lg", variant: "secondary" })}
+          >
+            Database reference docs
+          </Link>
+          <Link
+            to="/docs/sdk/$slug"
+            params={{ slug: "cloudflare" }}
+            className={siteButton({ size: "lg", variant: "secondary" })}
+          >
+            Cloudflare D1 guide
+          </Link>
           <a
             href="https://www.npmjs.com/package/stroke-studio"
             className={siteButton({ size: "lg", variant: "secondary" })}
@@ -512,6 +550,45 @@ function SdkPage() {
           <a href={REPO} className={siteButton({ size: "lg", variant: "secondary" })}>
             Read the source
           </a>
+        </div>
+      </Section>
+
+      <Section inner="pt-0 md:pt-0">
+        <div className="grid grid-cols-1 gap-8 border-t border-border pt-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+          <div>
+            <SectionIntro title="SDK &amp; Reference FAQ." />
+            <p className="mt-3 text-[15px] text-muted-foreground">
+              Also see{" "}
+              <PageLink to="/studio" className={LINK}>
+                Web Studio
+              </PageLink>
+              ,{" "}
+              <PageLink to="/skill" className={LINK}>
+                agent skill
+              </PageLink>
+              , and{" "}
+              <Link to="/docs/sdk/$slug" params={{ slug: "agents" }} className={LINK}>
+                SDK agents &amp; MCP
+              </Link>
+              .
+            </p>
+          </div>
+          <div>
+            {SDK_FAQS.map((item, i) => (
+              <details key={item.q} className="group border-b border-border" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[16px] font-medium tracking-[-0.01em] transition-colors duration-150 hover:text-soft [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <PlusIcon
+                    className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-45"
+                    strokeWidth={1.75}
+                  />
+                </summary>
+                <p className="pb-5 text-[15px] leading-relaxed text-pretty text-muted-foreground">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </Section>
     </PageShell>

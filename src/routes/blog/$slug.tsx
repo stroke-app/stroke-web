@@ -7,7 +7,7 @@ import { GUTTER, PageShell } from "#/components/page";
 import { MEASURE, SPLIT, SplitHeading } from "#/components/rows";
 import { POSTS, postBySlug } from "#/lib/blog";
 import { formatReleaseDate } from "#/lib/releases";
-import { ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
+import { DEFAULT_OG_IMAGE, ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -22,6 +22,7 @@ export const Route = createFileRoute("/blog/$slug")({
       title: `${p.title} · Stroke blog`,
       description: p.description,
       path: `/blog/${p.slug}`,
+      ogType: "article",
       breadcrumbs: [
         { name: "Blog", path: "/blog" },
         { name: p.title, path: `/blog/${p.slug}` },
@@ -33,7 +34,9 @@ export const Route = createFileRoute("/blog/$slug")({
           description: p.description,
           datePublished: p.date,
           dateModified: p.updated ?? p.date,
+          image: DEFAULT_OG_IMAGE,
           keywords: p.tags.join(", "),
+          wordCount: p.body.split(/\s+/).length,
           mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
           publisher: { "@id": `${SITE_URL}/#organization` },
           url: `${SITE_URL}/blog/${p.slug}`,

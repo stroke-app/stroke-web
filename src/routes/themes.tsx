@@ -1,11 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckIcon, CopyIcon, DownloadIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, DownloadIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 
 import { PageHeader, PageShell, siteButton, WRAP } from "#/components/page";
-import { seo } from "#/lib/seo";
+import { faqPage, itemList, ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
+
+import bundledThemes from "../../public/themes/index.json";
 
 /** One entry of /themes/index.json, the list the desktop app reads too. */
 type ThemeEntry = {
@@ -25,14 +27,50 @@ type ThemeEntry = {
   };
 };
 
+const INITIAL_THEMES = (bundledThemes.themes ?? []) as ThemeEntry[];
+
+const THEME_FAQS: { q: string; a: string }[] = [
+  {
+    q: "How do I install a theme in Stroke?",
+    a: "Open Settings → Appearance → Add a theme in Stroke, then pick any community theme from the gallery, import a downloaded .stroke-theme.json file, or paste the JSON directly.",
+  },
+  {
+    q: "Can I import VS Code themes into Stroke?",
+    a: "Yes. Stroke imports standard VS Code colour theme JSON files directly without manual conversion.",
+  },
+  {
+    q: "Can I style the embeddable Studio SDK (stroke-studio) with custom themes too?",
+    a: "Yes. Pass the theme option to createStudio({ theme: 'graphite' }) or supply custom background and accent colours and font settings for your team.",
+  },
+];
+
 export const Route = createFileRoute("/themes")({
   head: () =>
     seo({
-      title: "Themes · Stroke database client",
+      title: "Database client themes · Community & VS Code themes · Stroke",
       description:
-        "Community colour themes for Stroke. Download one, or add it in the app from Settings, Appearance, Add a theme. VS Code themes import too.",
+        "Free dark and light colour themes for the Stroke database client (themes.stroke.click). Install in one click, download theme JSON, create your own, or import VS Code colour themes.",
       path: "/themes",
       breadcrumbs: [{ name: "Themes", path: "/themes" }],
+      schema: [
+        {
+          "@type": "CollectionPage",
+          "@id": `${SITE_URL}/themes#collection`,
+          name: "Stroke Themes",
+          url: `${SITE_URL}/themes`,
+          description: "Community dark and light colour themes for the Stroke database client.",
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+        itemList(
+          INITIAL_THEMES.map((t) => ({
+            name: `${t.name} (${t.appearance})`,
+            path: `/themes/${t.file}`,
+            description: t.description,
+          })),
+        ),
+        faqPage(THEME_FAQS),
+        ORGANIZATION,
+      ],
     }),
   component: ThemesPage,
 });
@@ -44,8 +82,9 @@ function useThemes() {
       const r = await fetch("/themes/index.json");
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = (await r.json()) as { themes?: ThemeEntry[] };
-      return d.themes ?? [];
+      return d.themes ?? INITIAL_THEMES;
     },
+    initialData: INITIAL_THEMES,
     staleTime: 10 * 60 * 1000,
   });
 }
@@ -71,6 +110,30 @@ function ThemesPage() {
           </ul>
         )}
         <HowTo />
+        <div className="mt-20 grid grid-cols-1 gap-8 border-t border-border pt-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+          <div>
+            <h2 className="text-[1.75rem] md:text-[2.25rem]">Theme FAQ</h2>
+            <p className="mt-3 text-[15px] text-muted-foreground">
+              Installing, creating, and importing VS Code themes in Stroke.
+            </p>
+          </div>
+          <div>
+            {THEME_FAQS.map((item, i) => (
+              <details key={item.q} className="group border-b border-border" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[16px] font-medium tracking-[-0.01em] transition-colors duration-150 hover:text-soft [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <PlusIcon
+                    className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-45"
+                    strokeWidth={1.75}
+                  />
+                </summary>
+                <p className="pb-5 text-[15px] leading-relaxed text-pretty text-muted-foreground">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
     </PageShell>
   );

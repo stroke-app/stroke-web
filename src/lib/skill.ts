@@ -38,5 +38,6 @@ export const skillResponse = () =>
       "Content-Type": "text/markdown; charset=utf-8",
       "Cache-Control": "public, max-age=300",
       "Access-Control-Allow-Origin": "*",
+      Link: `<${SITE_URL}/skill>; rel="canonical"`,
     },
   });

@@ -52,10 +52,10 @@ const PAGES: Record<OS, OsPage> = {
   macos: {
     name: "macOS",
     short: "Mac",
-    title: "Database client for Mac, free download · Stroke",
+    title: "Database viewer & client for Mac, free download · Stroke",
     description:
-      "Download Stroke for Mac on Apple Silicon or Intel, or install it with Homebrew. A native database client for PostgreSQL, MySQL, SQLite, MongoDB and more. Free.",
-    lede: "The native database client for macOS, built for Apple Silicon and Intel. Free and open source.",
+      "Download Stroke for Mac (Apple Silicon & Intel) or install with Homebrew. A free, native database viewer and SQL client for PostgreSQL, Cloudflare D1, MySQL, SQLite, MongoDB, Redis and more.",
+    lede: "The free, native database viewer and SQL client for macOS, built for Apple Silicon and Intel.",
     buildsTitle: "One build for each Mac chip",
     intro:
       "Pick Apple Silicon for any M-series Mac, and Intel for older machines. Both are the same app, compiled for each chip.",
@@ -135,10 +135,10 @@ const PAGES: Record<OS, OsPage> = {
   linux: {
     name: "Linux",
     short: "Linux",
-    title: "Database client for Linux: AppImage, .deb, .rpm · Stroke",
+    title: "PostgreSQL & database client for Linux: AppImage, .deb, .rpm · Stroke",
     description:
-      "Download Stroke for Linux as an AppImage, a .deb for Debian and Ubuntu, or an .rpm for Fedora and RHEL. A native database client for PostgreSQL, MySQL, SQLite, MongoDB and more. Free.",
-    lede: "The native database client for Linux, as an AppImage, a .deb, or an .rpm. Free and open source.",
+      "Download Stroke for Linux as an AppImage, .deb for Ubuntu/Debian, .rpm for Fedora/RHEL, or Arch AUR. A free, native PostgreSQL, Cloudflare D1, MySQL, SQLite, MongoDB and Redis client for Linux.",
+    lede: "The free, native PostgreSQL and multi-database client for Linux, as an AppImage, .deb, .rpm, or Arch AUR package.",
     buildsTitle: "A package for every distribution",
     intro:
       "The AppImage runs on almost any distribution without installing. The .deb and .rpm packages integrate with your system package manager.",

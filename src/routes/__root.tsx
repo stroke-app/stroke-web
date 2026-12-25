@@ -36,12 +36,14 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   },
   head: () => {
     // Default social/meta tags; every public route overrides them via seo().
-    // Canonical links are per-route only, so they aren't emitted here.
+    // Canonical links and robots directives are per-route only, so 404 or
+    // private routes never inherit "index, follow" or the homepage canonical.
     const base = seo({
-      title: "Stroke · Native database client for Mac, Windows & Linux",
-      description: `${TAGLINE} Works with PostgreSQL, MySQL, SQLite, SQL Server, ClickHouse, DuckDB, and more.`,
+      title: "Stroke · Free native database client for Mac, Windows & Linux",
+      description: `${TAGLINE} Works with PostgreSQL, Cloudflare D1, MySQL, SQLite, SQL Server, MongoDB, Redis, ClickHouse, DuckDB, and more.`,
       path: "/",
     });
+    const baseMeta = base.meta.filter((m) => !("name" in m && m.name === "robots"));
     return {
       meta: [
         { charSet: "utf-8" },
@@ -49,7 +51,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         // Browser chrome matches the site in either theme.
         { name: "theme-color", content: "#08090a", media: "(prefers-color-scheme: dark)" },
         { name: "theme-color", content: "#fbfbfa", media: "(prefers-color-scheme: light)" },
-        ...base.meta,
+        ...baseMeta,
       ],
       links: [
         // Google's result favicon needs a square that's a multiple of 48px.
@@ -58,6 +60,14 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" },
         { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
         { rel: "manifest", href: "/site.webmanifest" },
+        // Machine-readable guides for AI assistants and search crawlers.
+        { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "Stroke guide for LLMs" },
+        {
+          rel: "alternate",
+          type: "text/plain",
+          href: "/llms-full.txt",
+          title: "Full Stroke documentation for LLMs",
+        },
         { rel: "stylesheet", href: appCss },
       ],
     };

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { DocsNav, NextLinks, PageBody, PageHeader, PageShell, SideNav } from "#/components/page";
 import { ODBC_ENGINES } from "#/lib/engines";
-import { seo } from "#/lib/seo";
+import { ORGANIZATION, seo, techArticle } from "#/lib/seo";
 
 export const Route = createFileRoute("/docs/odbc")({
   head: () =>
@@ -11,9 +11,21 @@ export const Route = createFileRoute("/docs/odbc")({
       description:
         "Connect the Stroke database client to IBM Db2, SAP HANA, Teradata, Vertica, Databricks, Hive, Trino and any other database with an ODBC driver: install the driver, pick a preset or a data source, and browse.",
       path: "/docs/odbc",
+      ogType: "article",
       breadcrumbs: [
         { name: "Docs", path: "/docs" },
         { name: "ODBC databases", path: "/docs/odbc" },
+      ],
+      schema: [
+        techArticle({
+          headline: "Connect ODBC databases in Stroke",
+          description:
+            "How Stroke's built-in ODBC driver manager connects to IBM Db2, SAP HANA, Teradata, Vertica, Amazon Redshift, Databricks, Hive, Trino, and custom DSNs.",
+          path: "/docs/odbc",
+          keywords:
+            "ODBC database client, IBM Db2 GUI, SAP HANA client, Teradata GUI, Databricks ODBC, Trino client",
+        }),
+        ORGANIZATION,
       ],
     }),
   component: OdbcPage,

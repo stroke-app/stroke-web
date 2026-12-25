@@ -4,10 +4,57 @@ import { ArrowLeftIcon, CheckIcon } from "lucide-react";
 import { SmartDownloadButton } from "#/components/download-button";
 import { GuideBody } from "#/components/guide";
 import { GUTTER, PageShell, siteButton } from "#/components/page";
-import { GUIDES } from "#/lib/engine-guides";
-import { CATEGORY_LABEL, engineBySlug, ENGINES } from "#/lib/engines";
-import { faqPage, seo } from "#/lib/seo";
+import { type Guide, GUIDES } from "#/lib/engine-guides";
+import { CATEGORY_LABEL, type Engine, engineBySlug, ENGINES } from "#/lib/engines";
+import { faqPage, ORGANIZATION, seo, softwareApplication } from "#/lib/seo";
 import { cn } from "#/lib/utils";
+
+/** Builds a rich, factual guide for engines that don't have a hand-written entry in GUIDES yet. */
+function guideForEngine(e: Engine): Guide {
+  const custom = GUIDES[e.slug];
+  if (custom) return custom;
+  const odbc = e.via === "odbc";
+  return {
+    sections: [
+      {
+        title: `Native ${e.name} client for Mac, Windows and Linux`,
+        text: [
+          `Stroke connects to ${e.name} directly from macOS (Apple Silicon and Intel), Windows (.exe, .msi, Scoop), and Linux (AppImage, .deb, .rpm, Arch AUR) with no Java runtime and no Electron overhead.`,
+          odbc
+            ? `Stroke bundles the ODBC driver manager (unixODBC on macOS and Linux, the system manager on Windows), so you only install the vendor's ${e.name} ODBC driver.`
+            : `Passwords, API tokens, and keys stay in your operating system keychain, and query results never pass through Stroke's servers.`,
+        ],
+      },
+      {
+        title: `AI assistant, skills and MCP for ${e.name}`,
+        text: [
+          `Ask Stroke's built-in AI assistant about your ${e.name} schema in plain language, or turn on the local MCP server (http://127.0.0.1:4319/mcp) so Claude Code, Codex, and Cursor can inspect tables and run queries strictly within the access level you choose.`,
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: `Is there a free ${e.name} GUI client?`,
+        a: `Yes. Stroke is free and open source under Apache-2.0 with every ${e.name} feature unlocked — no trial, no license key, and no telemetry.`,
+      },
+      {
+        q: `Which operating systems does Stroke's ${e.name} client run on?`,
+        a: `Stroke runs natively on macOS (Apple Silicon and Intel), Windows (64-bit), and Linux (AppImage, .deb, .rpm, and Arch AUR).`,
+      },
+      {
+        q: `Do my ${e.name} credentials or data pass through Stroke's servers?`,
+        a: `No. Stroke connects directly from your machine to ${e.name}, keeps secrets in your OS keychain, and supports read-only mode so production stays protected.`,
+      },
+    ],
+    next: [
+      { label: "Download for Mac", href: "/download/macos" },
+      { label: "Download for Linux", href: "/download/linux" },
+      { label: "MCP for AI agents", href: "/docs/mcp" },
+      ...(odbc ? [{ label: "ODBC setup guide", href: "/docs/odbc" }] : []),
+      { label: "Compare database clients", href: "/compare" },
+    ],
+  };
+}
 
 export const Route = createFileRoute("/databases/$engine")({
   loader: ({ params }) => {
@@ -18,6 +65,7 @@ export const Route = createFileRoute("/databases/$engine")({
   head: ({ params }) => {
     const e = engineBySlug(params.engine);
     if (!e) return {};
+    const guide = guideForEngine(e);
     return seo({
       title: `${e.searchTitle} · Stroke`,
       description: e.summary,
@@ -27,15 +75,14 @@ export const Route = createFileRoute("/databases/$engine")({
         { name: e.name, path: `/databases/${e.slug}` },
       ],
       schema: [
-        {
-          "@type": "SoftwareApplication",
-          name: "Stroke",
-          applicationCategory: "DeveloperApplication",
-          operatingSystem: "macOS, Windows, Linux",
+        softwareApplication({
+          path: `/databases/${e.slug}`,
           description: e.summary,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        },
-        ...(GUIDES[e.slug] ? [faqPage(GUIDES[e.slug].faq)] : []),
+          featureList: e.highlights,
+          keywords: `${e.name} GUI, ${e.name} client, ${e.name} database viewer, ${e.name} Mac Linux Windows`,
+        }),
+        faqPage(guide.faq),
+        ORGANIZATION,
       ],
     });
   },
@@ -48,7 +95,7 @@ function EnginePage() {
   const others = ENGINES.filter((x) => x.slug !== e.slug && x.status !== "soon")
     .sort((a, b) => Number(b.category === e.category) - Number(a.category === e.category))
     .slice(0, 6);
-  const guide = GUIDES[e.slug];
+  const guide = guideForEngine(e);
   const highlights = [
     ...e.highlights,
     `Ask the built-in AI about your ${e.name} data in plain words; it reads the schema first and asks before anything destructive`,

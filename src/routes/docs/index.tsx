@@ -12,31 +12,40 @@ import {
   siteButton,
 } from "#/components/page";
 import { REPO_URL } from "#/components/site-chrome";
-import { seo } from "#/lib/seo";
+import { ORGANIZATION, seo, techArticle } from "#/lib/seo";
 
 export const Route = createFileRoute("/docs/")({
   head: () =>
     seo({
       title: "Stroke Documentation · Getting started",
       description:
-        "Download and install the Stroke database client, connect your first database, sign in for sync if you want it, and let your AI agents query it through the built-in MCP server.",
+        "Download and install the free open-source Stroke database client, connect PostgreSQL, Cloudflare D1, MySQL, SQLite and more, configure AI skills, and let AI agents query it through the built-in MCP server.",
       path: "/docs",
+      ogType: "article",
       breadcrumbs: [{ name: "Docs", path: "/docs" }],
       schema: [
+        techArticle({
+          headline: "Getting started with Stroke",
+          description:
+            "Install Stroke on macOS, Windows, or Linux, connect your first database, configure AI skills, and connect Claude Code or Cursor over MCP.",
+          path: "/docs",
+          keywords:
+            "Stroke docs, database client setup, PostgreSQL client setup, Cloudflare D1 client, MCP server, AI skills",
+        }),
         {
           "@type": "HowTo",
           name: "Get started with Stroke",
           description:
-            "Install the Stroke database client, connect a database, turn on sync, and let AI agents query it over MCP.",
+            "Install the free, open-source Stroke database client, connect a database, optionally turn on encrypted sync, and let AI agents query it over MCP.",
           totalTime: "PT2M",
           step: [
             {
               name: "Download and install",
-              text: "Download Stroke for macOS, Windows or Linux from stroke.click/download, or run curl -fsSL https://stroke.click/install.sh | sh (irm https://stroke.click/install.ps1 | iex on Windows). Open it and sign in with Google or GitHub; every feature is free for 30 days.",
+              text: "Download Stroke for macOS, Windows or Linux from stroke.click/download, or run curl -fsSL https://stroke.click/install.sh | sh (irm https://stroke.click/install.ps1 | iex on Windows). Every feature is free and open source under Apache-2.0 with no account required.",
             },
             {
               name: "Connect your first database",
-              text: "Choose New connection, pick an engine, and paste a connection string or fill in the host, port and credentials. Stroke connects straight from your computer.",
+              text: "Choose New connection, pick an engine, and paste a connection string or sign in to your cloud provider. Stroke connects straight from your computer.",
             },
             {
               name: "Sign in for sync and backups (optional)",
@@ -48,6 +57,7 @@ export const Route = createFileRoute("/docs/")({
             },
           ].map((st, i) => ({ "@type": "HowToStep", position: i + 1, ...st })),
         },
+        ORGANIZATION,
       ],
     }),
   component: DocsPage,
@@ -93,8 +103,12 @@ const STEPS: Step[] = [
           encrypted), schedule backups to Stroke Cloud, and share query results as links.
         </p>
         <div className="mt-5">
-          <Link to="/signup" className={siteButton({ variant: "secondary", size: "sm" })}>
-            Create a free account
+          <Link
+            to="/login"
+            rel="nofollow"
+            className={siteButton({ variant: "secondary", size: "sm" })}
+          >
+            Sign in for free sync
             <ArrowRightIcon className="size-3.5" />
           </Link>
         </div>
@@ -169,6 +183,8 @@ function DocsPage() {
         <div className="max-w-[42rem]">
           <NextLinks>
             <Link to="/docs/mcp">MCP for agents →</Link>
+            <Link to="/docs/skills">AI skills →</Link>
+            <Link to="/docs/sdk">Studio SDK docs →</Link>
             <Link to="/features">All features →</Link>
             <Link to="/roadmap">Roadmap →</Link>
             <Link to="/changelog">Changelog →</Link>

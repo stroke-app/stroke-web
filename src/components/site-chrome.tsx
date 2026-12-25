@@ -368,6 +368,7 @@ export function SiteHeader() {
             </Link>
             <Link
               to={user ? "/app" : "/login"}
+              rel={user ? undefined : "nofollow"}
               onMouseEnter={scheduleClose}
               className="flex h-9 items-center rounded-full px-3 text-[15px] text-soft transition-colors duration-150 hover:text-foreground"
             >
@@ -440,7 +441,11 @@ export function SiteHeader() {
               <Link to="/pricing" className={siteButton({ variant: "secondary" })}>
                 Pricing
               </Link>
-              <Link to={user ? "/app" : "/login"} className={siteButton({ variant: "secondary" })}>
+              <Link
+                to={user ? "/app" : "/login"}
+                rel={user ? undefined : "nofollow"}
+                className={siteButton({ variant: "secondary" })}
+              >
                 {user ? "Dashboard" : "Sign in"}
               </Link>
               <ThemeSwitch className="mt-2 self-start" />
