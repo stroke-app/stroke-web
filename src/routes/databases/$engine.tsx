@@ -2,9 +2,11 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeftIcon, CheckIcon } from "lucide-react";
 
 import { SmartDownloadButton } from "#/components/download-button";
+import { GuideBody } from "#/components/guide";
 import { GUTTER, PageShell, siteButton } from "#/components/page";
+import { GUIDES } from "#/lib/engine-guides";
 import { CATEGORY_LABEL, engineBySlug, ENGINES } from "#/lib/engines";
-import { seo } from "#/lib/seo";
+import { faqPage, seo } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/databases/$engine")({
@@ -33,6 +35,7 @@ export const Route = createFileRoute("/databases/$engine")({
           description: e.summary,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         },
+        ...(GUIDES[e.slug] ? [faqPage(GUIDES[e.slug].faq)] : []),
       ],
     });
   },
@@ -45,6 +48,7 @@ function EnginePage() {
   const others = ENGINES.filter((x) => x.slug !== e.slug && x.status !== "soon")
     .sort((a, b) => Number(b.category === e.category) - Number(a.category === e.category))
     .slice(0, 6);
+  const guide = GUIDES[e.slug];
   const highlights = [
     ...e.highlights,
     `Ask the built-in AI about your ${e.name} data in plain words; it reads the schema first and asks before anything destructive`,
@@ -77,7 +81,7 @@ function EnginePage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <SmartDownloadButton size="lg" variant="default" alternates={false} />
             <Link to="/pricing" className={siteButton({ variant: "secondary", size: "lg" })}>
-              See pricing
+              Free, and open source
             </Link>
           </div>
         </div>
@@ -115,7 +119,7 @@ function EnginePage() {
               Connect to {e.name}
             </h2>
             <p className="mt-4 text-[16px] leading-[1.6] text-muted-foreground">
-              Three ways in. Credentials stay in your OS keychain, never on our servers.
+              Credentials stay in your OS keychain, never on our servers.
             </p>
           </div>
           <ol className="space-y-4">
@@ -129,13 +133,15 @@ function EnginePage() {
         </div>
       </section>
 
+      {guide && <GuideBody guide={guide} asked={`Questions about ${e.name}`} />}
+
       {others.length > 0 && (
         <section aria-labelledby="also">
           <h2
             id="also"
             className={cn(
               GUTTER,
-              "pt-12 pb-6 text-[15px] font-medium tracking-normal text-muted-foreground",
+              "pt-24 pb-6 text-[15px] font-medium tracking-normal text-muted-foreground",
             )}
           >
             Also in Stroke

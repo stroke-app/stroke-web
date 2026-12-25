@@ -6,6 +6,7 @@ import { ENGINES } from "#/lib/engines";
 import { $getLatestRelease } from "#/lib/latest-release";
 import { SDK_PAGES, sdkDocPath } from "#/lib/sdk-docs";
 import { SITE_URL } from "#/lib/seo";
+import { TOPICS } from "#/lib/topics";
 
 /**
  * Public, indexable pages. Add new marketing pages here. `release: true`
@@ -29,6 +30,7 @@ const PAGES: {
   { path: "/skill", priority: "0.8", changefreq: "monthly" },
   { path: "/studio", priority: "0.8", changefreq: "monthly" },
   { path: "/features", priority: "0.8", changefreq: "monthly" },
+  ...TOPICS.map((t) => ({ path: `/features/${t.slug}`, priority: "0.8", changefreq: "monthly" })),
   { path: "/stroke-3", priority: "0.8", changefreq: "monthly" },
   { path: "/pricing", priority: "0.8", changefreq: "monthly" },
   { path: "/docs", priority: "0.7", changefreq: "monthly" },

@@ -14,10 +14,12 @@ import {
   siteButton,
   WRAP,
 } from "#/components/page";
+import { MEASURE, SPLIT, SplitHeading } from "#/components/rows";
 import { clip, shot as tileShot, TileGrid, type Media, type Tile } from "#/components/showcase";
 import { SHIPPED_ENGINES } from "#/lib/engines";
 import { MOBILE_REPO_URL } from "#/lib/mobile/links";
 import { seo } from "#/lib/seo";
+import { TOPICS } from "#/lib/topics";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/features")({
@@ -816,6 +818,27 @@ function FeaturesPage() {
           </p>
         </SectionIntro>
       </Section>
+      <section className={cn(GUTTER, SPLIT, "pt-10")}>
+        <SplitHeading>What people use it for</SplitHeading>
+        <ul className={cn(MEASURE, "space-y-6")}>
+          {TOPICS.map((t) => (
+            <li key={t.slug}>
+              <Link
+                to="/features/$slug"
+                params={{ slug: t.slug }}
+                className="group block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="text-[17px] font-medium group-hover:underline group-hover:underline-offset-4">
+                  {t.name}
+                </span>
+                <span className="mt-1 block text-[16px] leading-relaxed text-pretty text-muted-foreground">
+                  {t.lede}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </PageShell>
   );
 }

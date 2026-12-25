@@ -40,6 +40,7 @@ import { Route as CompareIndexRouteImport } from './routes/compare/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as SIdRouteImport } from './routes/s.$id'
 import { Route as IngestSplatRouteImport } from './routes/ingest/$'
+import { Route as FeaturesSlugRouteImport } from './routes/features_.$slug'
 import { Route as EIdRouteImport } from './routes/e.$id'
 import { Route as DownloadOsRouteImport } from './routes/download_.$os'
 import { Route as DocsOdbcRouteImport } from './routes/docs/odbc'
@@ -265,6 +266,11 @@ const SIdRoute = SIdRouteImport.update({
 const IngestSplatRoute = IngestSplatRouteImport.update({
   id: '/ingest/$',
   path: '/ingest/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesSlugRoute = FeaturesSlugRouteImport.update({
+  id: '/features_/$slug',
+  path: '/features/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EIdRoute = EIdRouteImport.update({
@@ -681,6 +687,7 @@ export interface FileRoutesByFullPath {
   '/docs/odbc': typeof DocsOdbcRoute
   '/download/$os': typeof DownloadOsRoute
   '/e/$id': typeof EIdRoute
+  '/features/$slug': typeof FeaturesSlugRoute
   '/ingest/$': typeof IngestSplatRoute
   '/s/$id': typeof SIdRoute
   '/blog/': typeof BlogIndexRoute
@@ -783,6 +790,7 @@ export interface FileRoutesByTo {
   '/docs/odbc': typeof DocsOdbcRoute
   '/download/$os': typeof DownloadOsRoute
   '/e/$id': typeof EIdRoute
+  '/features/$slug': typeof FeaturesSlugRoute
   '/ingest/$': typeof IngestSplatRoute
   '/s/$id': typeof SIdRoute
   '/blog': typeof BlogIndexRoute
@@ -890,6 +898,7 @@ export interface FileRoutesById {
   '/docs/odbc': typeof DocsOdbcRoute
   '/download_/$os': typeof DownloadOsRoute
   '/e/$id': typeof EIdRoute
+  '/features_/$slug': typeof FeaturesSlugRoute
   '/ingest/$': typeof IngestSplatRoute
   '/s/$id': typeof SIdRoute
   '/blog/': typeof BlogIndexRoute
@@ -996,6 +1005,7 @@ export interface FileRouteTypes {
     | '/docs/odbc'
     | '/download/$os'
     | '/e/$id'
+    | '/features/$slug'
     | '/ingest/$'
     | '/s/$id'
     | '/blog/'
@@ -1098,6 +1108,7 @@ export interface FileRouteTypes {
     | '/docs/odbc'
     | '/download/$os'
     | '/e/$id'
+    | '/features/$slug'
     | '/ingest/$'
     | '/s/$id'
     | '/blog'
@@ -1204,6 +1215,7 @@ export interface FileRouteTypes {
     | '/docs/odbc'
     | '/download_/$os'
     | '/e/$id'
+    | '/features_/$slug'
     | '/ingest/$'
     | '/s/$id'
     | '/blog/'
@@ -1308,6 +1320,7 @@ export interface RootRouteChildren {
   DocsOdbcRoute: typeof DocsOdbcRoute
   DownloadOsRoute: typeof DownloadOsRoute
   EIdRoute: typeof EIdRoute
+  FeaturesSlugRoute: typeof FeaturesSlugRoute
   IngestSplatRoute: typeof IngestSplatRoute
   SIdRoute: typeof SIdRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -1573,6 +1586,13 @@ declare module '@tanstack/react-router' {
       path: '/ingest/$'
       fullPath: '/ingest/$'
       preLoaderRoute: typeof IngestSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features_/$slug': {
+      id: '/features_/$slug'
+      path: '/features/$slug'
+      fullPath: '/features/$slug'
+      preLoaderRoute: typeof FeaturesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/e/$id': {
@@ -2244,6 +2264,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsOdbcRoute: DocsOdbcRoute,
   DownloadOsRoute: DownloadOsRoute,
   EIdRoute: EIdRoute,
+  FeaturesSlugRoute: FeaturesSlugRoute,
   IngestSplatRoute: IngestSplatRoute,
   SIdRoute: SIdRoute,
   BlogIndexRoute: BlogIndexRoute,

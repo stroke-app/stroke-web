@@ -2,16 +2,28 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 
 import { Doc, headingsOf } from "#/components/docs/doc";
-import { SDK_DOCS_HOME, SDK_PAGES, sdkDocPath, type SdkDoc } from "#/lib/sdk-docs";
+import { SDK_DOCS, SDK_DOCS_HOME, SDK_PAGES, type SdkDoc, sdkDocPath } from "#/lib/sdk-docs";
 import { seo } from "#/lib/seo";
+
+/** What the page is about to somebody who has not heard of the SDK. */
+function searchTitle(doc: SdkDoc) {
+  const group = SDK_DOCS.find((g) => g.pages.includes(doc))?.group;
+  if (group === "Frameworks") return `Add a database admin studio to ${doc.short ?? doc.title}`;
+  if (group === "Databases" && doc.slug !== "databases")
+    return `Embed a database studio for ${doc.title}`;
+  if (group === "ORMs") return `A database studio for ${doc.title}`;
+  return `${doc.title}: Studio SDK docs`;
+}
 
 /** The head of a page, the same for the first one and the rest. */
 export function sdkDocHead(doc: SdkDoc) {
   const path = sdkDocPath(doc.slug);
   return seo({
-    title:
-      doc.slug === SDK_DOCS_HOME ? "Studio SDK docs · Stroke" : `${doc.title} · Studio SDK docs`,
-    description: doc.description,
+    title: doc.slug === SDK_DOCS_HOME ? "Studio SDK docs · Stroke" : `${searchTitle(doc)} · Stroke`,
+    description:
+      doc.description.length < 90
+        ? `${doc.description} stroke-studio is a free, open source database studio you mount in your own app.`
+        : doc.description,
     path,
     breadcrumbs: [
       { name: "Docs", path: "/docs" },

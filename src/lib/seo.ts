@@ -20,7 +20,13 @@ export const ORGANIZATION = {
     width: 1024,
     height: 1024,
   },
-  sameAs: [REPO_URL],
+  description:
+    "Makers of Stroke, a free and open source database client for macOS, Windows and Linux.",
+  sameAs: [
+    REPO_URL,
+    "https://www.npmjs.com/package/strokedb",
+    "https://www.npmjs.com/package/stroke-studio",
+  ],
 };
 
 /**
@@ -33,7 +39,7 @@ export const SITE_IDENTITY = [
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
-    alternateName: ["Stroke database client", "stroke.click"],
+    alternateName: ["Stroke database client", "StrokeDB", "stroke.click"],
     url: `${SITE_URL}/`,
     publisher: { "@id": `${SITE_URL}/#organization` },
   },
@@ -69,9 +75,11 @@ export function softwareApplication({
   const url = osPage ? `${SITE_URL}${path}` : `${SITE_URL}/`;
   return {
     "@type": "SoftwareApplication",
+    disambiguatingDescription:
+      "Software for working with databases. Not a medical stroke registry or dataset.",
     "@id": `${url}#app`,
     name: SITE_NAME,
-    alternateName: ["Stroke database client", "Stroke DB", "Stroke DB client"],
+    alternateName: ["Stroke database client", "StrokeDB", "Stroke DB", "Stroke SQL client"],
     description,
     url,
     applicationCategory: "DeveloperApplication",

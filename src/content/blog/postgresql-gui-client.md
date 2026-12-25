@@ -24,6 +24,6 @@ psql is excellent, and you should know it. But some work is faster with a grid i
 
 Stroke connects with a URL, a `.env` line or fields, over SSL and SSH tunnels, and opens `psql` in a terminal tab already signed in when you want the shell. The AI agent reads your schema and writes Postgres, not generic SQL.
 
-See [Stroke for PostgreSQL](/databases/postgresql) for the full list, or compare clients:
+See [Stroke for PostgreSQL](/databases/postgresql) for the full list, or [compare the database clients of 2026](/blog/best-database-client-2026):
 
 {{compare}}

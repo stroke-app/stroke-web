@@ -1,5 +1,6 @@
 import { POSTS } from "#/lib/blog";
 import { COMPETITORS, STROKE_EXTRAS, STROKE_FACTS } from "#/lib/competitors";
+import { type Guide, GUIDES } from "#/lib/engine-guides";
 import { CATEGORY_LABEL, ODBC_ENGINES, SHIPPED_ENGINES } from "#/lib/engines";
 import { FAQ_ITEMS } from "#/lib/faq";
 import { MOBILE_REPO_URL } from "#/lib/mobile/links";
@@ -7,6 +8,7 @@ import { LICENSE_NAME } from "#/lib/pricing";
 import { SDK_PAGES } from "#/lib/sdk-docs";
 import { REPO_URL, SITE_URL } from "#/lib/seo";
 import { SKILL_INSTALL } from "#/lib/skill";
+import { TOPICS } from "#/lib/topics";
 
 /**
  * /llms.txt and /llms-full.txt, built from the same data as the pages, so
@@ -14,7 +16,7 @@ import { SKILL_INSTALL } from "#/lib/skill";
  * always what the site says now. Plain facts, no marketing.
  */
 
-const SUMMARY = `Stroke is a native desktop database client for macOS, Windows and Linux. It connects to ${SHIPPED_ENGINES.length} databases (${SHIPPED_ENGINES.map((e) => e.name).join(", ")}) in one app, with a data grid, a SQL editor, schema diagrams, charts, an AI agent and a built-in MCP server so AI agents such as Claude Code, Codex and Cursor can query the same databases at an access level the user sets. Connections run directly from the user's computer; credentials stay in the OS keychain and query results never pass through Stroke's servers. Stroke is free and open source under ${LICENSE_NAME}: every feature, no trial, no license key and no telemetry. An optional free account (Google or GitHub) adds end-to-end encrypted sync, scheduled backups to Stroke Cloud and shared links. The source is on GitHub.`;
+const SUMMARY = `Stroke (stroke.click, also called StrokeDB) is software for developers: a native desktop database client for macOS, Windows and Linux. It connects to ${SHIPPED_ENGINES.length} databases (${SHIPPED_ENGINES.map((e) => e.name).join(", ")}) in one app, with a data grid, a SQL editor, schema diagrams, charts, an AI agent and a built-in MCP server so AI agents such as Claude Code, Codex and Cursor can query the same databases at an access level the user sets. Connections run directly from the user's computer; credentials stay in the OS keychain and query results never pass through Stroke's servers. Stroke is free and open source under ${LICENSE_NAME}: every feature, no trial, no license key and no telemetry. An optional free account (Google or GitHub) adds end-to-end encrypted sync, scheduled backups to Stroke Cloud and shared links. The source is on GitHub.`;
 
 const INSTALL = `- macOS and Linux: \`curl -fsSL ${SITE_URL}/install.sh | sh\` (uses Homebrew on macOS and the AUR, apt or dnf on Linux when present)
 - Windows (PowerShell): \`irm ${SITE_URL}/install.ps1 | iex\` (uses Scoop when present)
@@ -67,6 +69,10 @@ ${SDK_PAGES.map((p) => `- [${p.title}](${link(`/docs/sdk/${p.slug}.md`)}): ${p.d
 - [Changelog](${link("/changelog")}): every release
 - [Roadmap](${link("/roadmap")})
 
+## What people use it for
+
+${TOPICS.map((t) => `- [${t.title}](${link(`/features/${t.slug}`)}): ${t.description}`).join("\n")}
+
 ## Databases
 
 ${SHIPPED_ENGINES.map((e) => `- [${e.searchTitle}](${link(`/databases/${e.slug}`)}): ${e.summary}`).join("\n")}
@@ -99,6 +105,15 @@ ${POSTS.map((p) => `- [${p.title}](${link(`/blog/${p.slug}`)}): ${p.description}
 `;
 }
 
+/** A guide as text: its sections, then its questions. */
+const guideText = (g: Guide) =>
+  [
+    ...g.sections.map(
+      (s) => `**${s.title}.** ${s.text.join(" ")}${s.code ? `\n\n\`\`\`\n${s.code}\n\`\`\`` : ""}`,
+    ),
+    ...g.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`),
+  ].join("\n\n");
+
 export function llmsFullTxt() {
   const byCategory = Object.entries(CATEGORY_LABEL)
     .map(([cat, label]) => {
@@ -107,7 +122,7 @@ export function llmsFullTxt() {
       return `### ${label}\n\n${list
         .map(
           (e) =>
-            `#### ${e.name}${e.status === "beta" ? " (beta)" : ""}\n\n${e.summary}\n\n${e.highlights.map((h) => `- ${h}`).join("\n")}\n\nConnect: ${e.connect.join(" ")}\n\nPage: ${link(`/databases/${e.slug}`)}`,
+            `#### ${e.name}${e.status === "beta" ? " (beta)" : ""}\n\n${e.summary}\n\n${e.highlights.map((h) => `- ${h}`).join("\n")}\n\nConnect: ${e.connect.join(" ")}${GUIDES[e.slug] ? `\n\n${guideText(GUIDES[e.slug])}` : ""}\n\nPage: ${link(`/databases/${e.slug}`)}`,
         )
         .join("\n\n")}`;
     })
@@ -155,6 +170,10 @@ ${STROKE_EXTRAS.map((x) => `- ${x}`).join("\n")}
 - Charts and dashboards from any query, in a tab or a window of their own
 - Backups, restores and imports (SQL dumps with encoding detection and a preview)
 - Read-only connections that refuse every write
+
+## Uses
+
+${TOPICS.map((t) => `### ${t.title}\n\n${t.lede}\n\n${guideText(t)}\n\nPage: ${link(`/features/${t.slug}`)}`).join("\n\n")}
 
 ## AI agents and MCP
 

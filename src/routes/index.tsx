@@ -21,15 +21,15 @@ export const Route = createFileRoute("/")({
     // Reviews and the latest release render on the server (SEO, and the hero
     // button shows its version without a flash).
     await Promise.all([
-      context.queryClient.ensureQueryData(approvedReviewsQueryOptions()),
-      // The download button renders without it; GitHub being slow or down
-      // must never fail the home page (the download routes do the same).
+      // The page renders without either of them, so the database or GitHub
+      // being slow or down must never fail it (the download routes do the same).
+      context.queryClient.ensureQueryData(approvedReviewsQueryOptions()).catch(() => null),
       context.queryClient.ensureQueryData(latestReleaseQueryOptions()).catch(() => null),
     ]);
   },
   head: () =>
     seo({
-      title: "Stroke: free, open source database client for you and your AI agents",
+      title: "Stroke database client: free, open source, for Mac, Windows, Linux",
       description: DESCRIPTION,
       path: "/",
       schema: [...SITE_IDENTITY, APP, faqPage(FAQ_ITEMS)],

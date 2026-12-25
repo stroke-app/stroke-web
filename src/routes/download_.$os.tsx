@@ -12,10 +12,12 @@ import {
   type Shot,
   WhatYouGet,
 } from "#/components/download-targets";
+import { GuideBody } from "#/components/guide";
 import { Eyebrow, NextLinks, PageShell, Section, SectionIntro } from "#/components/page";
+import { OS_GUIDES } from "#/lib/engine-guides";
 import { type LatestRelease, latestReleaseQueryOptions } from "#/lib/latest-release";
 import { DOWNLOAD_TARGETS, findAsset, type OS, usePlatform } from "#/lib/releases";
-import { ORGANIZATION, seo, softwareApplication } from "#/lib/seo";
+import { faqPage, ORGANIZATION, seo, softwareApplication } from "#/lib/seo";
 
 interface OsPage {
   /** The system's name, e.g. "macOS". */
@@ -50,9 +52,9 @@ const PAGES: Record<OS, OsPage> = {
   macos: {
     name: "macOS",
     short: "Mac",
-    title: "Download Stroke for Mac · Database client for macOS",
+    title: "Database client for Mac, free download · Stroke",
     description:
-      "Download Stroke for Mac on Apple Silicon or Intel, or install it with Homebrew. A native database client for PostgreSQL, MySQL, SQLite, ClickHouse, DuckDB, and more. Free to try.",
+      "Download Stroke for Mac on Apple Silicon or Intel, or install it with Homebrew. A native database client for PostgreSQL, MySQL, SQLite, MongoDB and more. Free.",
     lede: "The native database client for macOS, built for Apple Silicon and Intel. Free and open source.",
     buildsTitle: "One build for each Mac chip",
     intro:
@@ -89,9 +91,9 @@ const PAGES: Record<OS, OsPage> = {
   windows: {
     name: "Windows",
     short: "Windows",
-    title: "Download Stroke for Windows · Native database client",
+    title: "Database client for Windows, free download · Stroke",
     description:
-      "Download Stroke for Windows as an EXE or MSI installer, or install it with Scoop. A native database client for PostgreSQL, MySQL, SQL Server, SQLite, and more. Free to try.",
+      "Download Stroke for Windows as an EXE or MSI installer, or install it with Scoop. A native database client for PostgreSQL, MySQL, MongoDB, SQL Server and more. Free.",
     lede: "The native database client for Windows, as a regular installer or an MSI package. Free and open source.",
     buildsTitle: "An installer for every setup",
     intro:
@@ -133,9 +135,9 @@ const PAGES: Record<OS, OsPage> = {
   linux: {
     name: "Linux",
     short: "Linux",
-    title: "Download Stroke for Linux · Database client (AppImage, .deb, .rpm)",
+    title: "Database client for Linux: AppImage, .deb, .rpm · Stroke",
     description:
-      "Download Stroke for Linux as an AppImage, a .deb for Debian and Ubuntu, or an .rpm for Fedora and RHEL. A native database client for PostgreSQL, MySQL, SQLite, and more. Free to try.",
+      "Download Stroke for Linux as an AppImage, a .deb for Debian and Ubuntu, or an .rpm for Fedora and RHEL. A native database client for PostgreSQL, MySQL, SQLite, MongoDB and more. Free.",
     lede: "The native database client for Linux, as an AppImage, a .deb, or an .rpm. Free and open source.",
     buildsTitle: "A package for every distribution",
     intro:
@@ -215,6 +217,7 @@ export const Route = createFileRoute("/download_/$os")({
         { name: page.short, path },
       ],
       schema: [
+        faqPage(OS_GUIDES[params.os].faq),
         softwareApplication({
           path,
           description: `Stroke for ${page.name}: ${page.lede}`,
@@ -330,6 +333,8 @@ function OsDownloadPage() {
           </div>
         </div>
       </Section>
+
+      <GuideBody guide={OS_GUIDES[os]} asked={`Databases on ${page.name}`} />
 
       <Section inner="md:pb-28">
         <SectionIntro title="Free, every feature" link={{ to: "/pricing", label: "See pricing" }}>
