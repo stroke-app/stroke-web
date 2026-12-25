@@ -11,6 +11,7 @@ import {
   SectionIntro,
   siteButton,
 } from "#/components/page";
+import { PageLink } from "#/components/page-link";
 import { Code } from "#/components/sdk/code";
 import { LiveStudio } from "#/components/sdk/live-studio";
 import { ORGANIZATION, seo, SITE_URL } from "#/lib/seo";
@@ -96,9 +97,9 @@ function StudioLanding() {
             <a href="#run" className={siteButton({ size: "lg" })}>
               Open your database
             </a>
-            <Link to="/sdk" className={siteButton({ size: "lg", variant: "secondary" })}>
+            <PageLink to="/sdk" className={siteButton({ size: "lg", variant: "secondary" })}>
               Put it in your app
-            </Link>
+            </PageLink>
           </>
         }
         note="PostgreSQL, MySQL, MariaDB and SQLite. Free and open source."
@@ -164,9 +165,9 @@ function StudioLanding() {
             .
           </Lead>
           <Lead lead="In your app.">
-            <Link to="/sdk" className={LINK}>
+            <PageLink to="/sdk" className={LINK}>
               The SDK
-            </Link>{" "}
+            </PageLink>{" "}
             puts it on a route of your backend, behind your own sign-in.
           </Lead>
           <Lead lead="Shared from the desktop app.">

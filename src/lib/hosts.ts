@@ -17,6 +17,14 @@ const PAGES: Record<string, string> = {
 export const pageOf = (hostname: string): string | undefined =>
   Object.hasOwn(PAGES, hostname) ? PAGES[hostname] : undefined;
 
+const HOSTS = new Map(Object.entries(PAGES).map(([host, page]) => [page, host]));
+
+/** A page's own address, or null when it has none. Local builds keep their links local. */
+export function addressOf(path: string): string | null {
+  const host = import.meta.env.PROD ? HOSTS.get(path) : undefined;
+  return host ? `https://${host}/` : null;
+}
+
 /** What the address bar says, as the route it means. */
 export function toRoute({ url }: { url: URL }) {
   const page = pageOf(url.hostname);

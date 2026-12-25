@@ -10,6 +10,7 @@ import {
   SectionIntro,
   siteButton,
 } from "#/components/page";
+import { PageLink } from "#/components/page-link";
 import { seo } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
@@ -191,9 +192,9 @@ function Npx() {
       </p>
       <p className="text-[15px] leading-[1.55] text-pretty">
         It opens that project's database in Stroke, or in your browser at{" "}
-        <Link to="/studio" className="text-white underline underline-offset-4">
-          stroke.click/studio
-        </Link>
+        <PageLink to="/studio" className="text-white underline underline-offset-4">
+          studio.stroke.click
+        </PageLink>
         .
       </p>
     </div>

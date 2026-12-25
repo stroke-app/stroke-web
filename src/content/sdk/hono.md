@@ -1,4 +1,4 @@
-Tested with Hono 4 on Node.js. The same line works on Bun, Deno and Cloudflare Workers.
+Tested with Hono 5 on Node.js. The same line works on Bun, Deno and Cloudflare Workers.
 
 ## Set it up
 

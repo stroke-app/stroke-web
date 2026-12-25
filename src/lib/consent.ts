@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react";
 
+import { readSetting, writeSetting } from "./shared-setting";
+
 /**
  * Visitor's analytics-cookie decision. Stored in localStorage so it persists
  * across sessions; remembering the choice itself is a strictly-necessary use.
@@ -11,12 +13,12 @@ const listeners = new Set<() => void>();
 
 export function getConsent(): ConsentChoice | null {
   if (typeof window === "undefined") return null;
-  const v = window.localStorage.getItem(STORAGE_KEY);
+  const v = readSetting(STORAGE_KEY);
   return v === "accepted" || v === "declined" ? v : null;
 }
 
 export function setConsent(choice: ConsentChoice): void {
-  if (typeof window !== "undefined") window.localStorage.setItem(STORAGE_KEY, choice);
+  if (typeof window !== "undefined") writeSetting(STORAGE_KEY, choice);
   for (const l of listeners) l();
 }
 

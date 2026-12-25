@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { CopyButton } from "#/components/copy-command";
 import { DocsNav, NextLinks, PageBody, PageHeader, PageShell, SideNav } from "#/components/page";
+import { PageLink } from "#/components/page-link";
 import { Code } from "#/components/sdk/code";
 import { seo } from "#/lib/seo";
 
@@ -158,7 +159,7 @@ function McpPage() {
         <div className="max-w-[42rem]">
           <NextLinks>
             <Link to="/docs">← Getting started</Link>
-            <Link to="/skill">The skill for agents →</Link>
+            <PageLink to="/skill">The skill for agents →</PageLink>
             <Link to="/blog/$slug" params={{ slug: "give-ai-agents-database-access" }}>
               Giving an agent access safely →
             </Link>

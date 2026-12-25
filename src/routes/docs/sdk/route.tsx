@@ -3,6 +3,7 @@ import { ChevronDownIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { GUTTER, PageShell } from "#/components/page";
+import { PageLink } from "#/components/page-link";
 import { SDK_DOCS, SDK_DOCS_HOME, SDK_PAGES, sdkDocPath } from "#/lib/sdk-docs";
 import { cn } from "#/lib/utils";
 
@@ -45,16 +46,15 @@ function Menu() {
             { label: "Desktop app docs", to: "/docs" as const },
           ].map((l) => (
             <li key={l.to}>
-              <Link
+              <PageLink
                 to={l.to}
                 className={cn(
                   ITEM,
                   "text-muted-foreground hover:bg-ink/[0.04] hover:text-foreground",
                 )}
-                activeProps={{}}
               >
                 {l.label}
-              </Link>
+              </PageLink>
             </li>
           ))}
         </ul>

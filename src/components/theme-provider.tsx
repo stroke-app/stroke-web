@@ -2,6 +2,8 @@
 import { ScriptOnce } from "@tanstack/react-router";
 import { createContext, use, useEffect, useState } from "react";
 
+import { readSetting, writeSetting } from "#/lib/shared-setting";
+
 type Theme = "dark" | "light" | "system";
 
 type ThemeProviderProps = {
@@ -19,7 +21,7 @@ function getThemeScript(storageKey: string, defaultTheme: Theme) {
   const key = JSON.stringify(storageKey);
   const fallback = JSON.stringify(defaultTheme);
 
-  return `(function(){try{var t=localStorage.getItem(${key});if(t!=='light'&&t!=='dark'&&t!=='system'){t=${fallback}}var d=matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='system'?(d?'dark':'light'):t;var e=document.documentElement;e.classList.add(r);e.style.colorScheme=r}catch(e){}})();`;
+  return `(function(){try{var k=${key};var c=document.cookie.split('; ').find(function(x){return x.indexOf(k+'=')===0});var t=c?c.slice(k.length+1):localStorage.getItem(k);if(t!=='light'&&t!=='dark'&&t!=='system'){t=${fallback}}var d=matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='system'?(d?'dark':'light'):t;var e=document.documentElement;e.classList.add(r);e.style.colorScheme=r}catch(e){}})();`;
 }
 
 const ThemeProviderContext = createContext<ThemeProviderState>({
@@ -62,7 +64,9 @@ export function ThemeProvider({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(storageKey);
+    const stored = readSetting(storageKey);
+    // Chosen before the short addresses existed: carry it to them.
+    if (stored) writeSetting(storageKey, stored);
     // oxlint-disable-next-line react-hooks-js/set-state-in-effect
     setThemeState(
       stored === "light" || stored === "dark" || stored === "system" ? stored : defaultTheme,
@@ -85,7 +89,7 @@ export function ThemeProvider({
   }, [theme, mounted]);
 
   const setTheme = (next: Theme) => {
-    localStorage.setItem(storageKey, next);
+    writeSetting(storageKey, next);
     setThemeState(next);
   };
 
