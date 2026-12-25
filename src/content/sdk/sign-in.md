@@ -1,4 +1,4 @@
-The studio doesn't start until you say who gets in. Set one of `password`, `users` or `auth`.
+The studio doesn't start until you say who gets in. Set one of `password`, `users` or `auth`, or put a password in `STUDIO_PASSWORD`.
 
 ## One password
 
@@ -11,7 +11,7 @@ createStudio({
 
 It needs at least 8 characters. The page asks for it and keeps a signed cookie for a week. Changing the password signs everyone out.
 
-If the environment variable is missing, `createStudio` throws. A forgotten variable can't leave the studio open.
+If the variable is missing, `createStudio` throws, with the option and without it. A forgotten variable can't leave the studio open.
 
 ## People with names
 

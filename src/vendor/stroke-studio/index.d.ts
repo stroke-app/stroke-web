@@ -1,12 +1,12 @@
 /**
  * A database studio on a route of your own backend. `createStudio` makes one,
- * `createReference` makes pages that explain the database, and the entries next
- * to this one (`stroke-studio/next-js`, `stroke-studio/node` and so on) fit
- * their handler to a framework.
+ * and `createReference` makes pages that explain the database. The entries next
+ * to this one (`stroke-studio/next-js`, `stroke-studio/hono` and so on) each
+ * have a `studio()` that makes one and fits it to that framework, all at once.
  *
  * @module
  */
-import { Asker, AuthResult, CallName, Caller, Calls, Cell, Change, Column, CoreApi, CountResult, Dialect, Endpoint, EndpointCall, ErrorBody, Filter, FilterOp, ForeignKey, Handler, HookCall, HookResult, Index, Info, Look, Paint, Person, QueryEvent, QueryResult, ReferenceOptions, Result, RowsRequest, RowsResult, SchemaTable, Scope, Sort, Structure, Studio, StudioApi, StudioOptions, StudioPlugin, TableRef, ThemeName, Values, createReference, createStudio } from "./studio-8965c8fa.js";
+import { Asker, AuthResult, CallName, Caller, Calls, Cell, Change, Column, CoreApi, CountResult, Dialect, Endpoint, EndpointCall, ErrorBody, Filter, FilterOp, FindOptions, ForeignKey, Handler, HookCall, HookResult, Index, Info, Key, Look, Paint, Person, QueryEvent, QueryResult, ReferenceOptions, Result, RowsRequest, RowsResult, SchemaTable, Scope, Sort, Structure, Studio, StudioApi, StudioOptions, StudioPlugin, Table, TableRef, ThemeName, Values, Where, createReference, createStudio } from "./studio-781d471e.js";
 interface Step {
   sql: string;
   params?: unknown[];
@@ -62,5 +62,5 @@ export declare class StudioError extends Error {
   status: number;
   constructor(message: string, status?: number);
 }
-export declare const VERSION = "0.1.2";
-export { type Asker, type AuthResult, type CallName, type Caller, type Calls, type Cell, type Change, type Column, type CoreApi, type CountResult, type Dialect, type Driver, type Endpoint, type EndpointCall, type ErrorBody, type Filter, type FilterOp, type ForeignKey, type Handler, type HookCall, type HookResult, type Index, type Info, type Look, type Mode, type Paint, type Person, type QueryEvent, type QueryResult, type Raw, type ReferenceOptions, type Result, type RowsRequest, type RowsResult, type RunOptions, type SchemaTable, type Scope, type Sort, type Step, type Structure, type Studio, type StudioApi, type StudioOptions, type StudioPlugin, type TableRef, type ThemeName, type Values, createReference, createStudio };
+export declare const VERSION = "0.2.0";
+export { type Asker, type AuthResult, type CallName, type Caller, type Calls, type Cell, type Change, type Column, type CoreApi, type CountResult, type Dialect, type Driver, type Endpoint, type EndpointCall, type ErrorBody, type Filter, type FilterOp, type FindOptions, type ForeignKey, type Handler, type HookCall, type HookResult, type Index, type Info, type Key, type Look, type Mode, type Paint, type Person, type QueryEvent, type QueryResult, type Raw, type ReferenceOptions, type Result, type RowsRequest, type RowsResult, type RunOptions, type SchemaTable, type Scope, type Sort, type Step, type Structure, type Studio, type StudioApi, type StudioOptions, type StudioPlugin, type Table, type TableRef, type ThemeName, type Values, type Where, createReference, createStudio };

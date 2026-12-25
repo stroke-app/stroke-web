@@ -38,16 +38,27 @@ export const studio = createStudio({
 ```ts file="src/server.ts"
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
+import { studio as mount } from 'stroke-studio/hono'
 import { studio } from './studio.js'
 
 const app = new Hono()
 
-app.all('/studio/*', (c) => studio.handler(c.req.raw, c))
+app.all('/studio/*', mount(studio))
 
 serve({ fetch: app.fetch, port: 3000 })
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
+
+## In one file
+
+`studio()` takes the options too. Without any it reads `DATABASE_URL` and `STUDIO_PASSWORD`:
+
+```ts file="src/server.ts"
+import { studio } from 'stroke-studio/hono'
+
+app.all('/studio/*', studio())
+```
 
 ## Use your own sign-in
 
@@ -67,5 +78,4 @@ export const studio = createStudio({
 
 ## Good to know
 
-- Pass `c` as the second argument, or `auth` and `db` get no context.
 - On Workers, `db` can be a function of the context: `db: (c) => c.env.DB`.

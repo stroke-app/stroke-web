@@ -37,17 +37,27 @@ export const studio = createStudio({
 
 ```ts file="src/server.ts"
 import Fastify from 'fastify'
-import { toFastifyPlugin } from 'stroke-studio/fastify'
+import { studio as mount } from 'stroke-studio/fastify'
 import { studio } from './studio.js'
 
 const app = Fastify()
 
-app.register(toFastifyPlugin(studio), { prefix: '/studio' })
+app.register(mount(studio), { prefix: '/studio' })
 
 app.listen({ port: 3000 })
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
+
+## In one file
+
+`studio()` takes the options too. Without any it reads `DATABASE_URL` and `STUDIO_PASSWORD`:
+
+```ts file="src/server.ts"
+import { studio } from 'stroke-studio/fastify'
+
+app.register(studio(), { prefix: '/studio' })
+```
 
 ## Use your own sign-in
 

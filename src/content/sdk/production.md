@@ -37,6 +37,6 @@ Mount the route only where you want it:
 
 ```ts
 if (process.env.NODE_ENV !== 'production') {
-  app.use('/studio', toNodeHandler(studio))
+  app.use('/studio', mount(studio))
 }
 ```

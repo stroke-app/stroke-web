@@ -1,1 +1,1 @@
-function e(e){let t=t=>e.handler(t.request,t);return{loader:t,action:t}}export{e as toReactRouterHandler};
+import{made as e}from"./shared-65a9f198.js";function t(t){let{handler:n}=e(t),r=e=>n(e.request,e);return{loader:r,action:r}}const n=t;export{t as studio,n as toReactRouterHandler};

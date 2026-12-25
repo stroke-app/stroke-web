@@ -1,1 +1,1 @@
-function e(e){let t=t=>e.handler(t.request,t);return{GET:t,POST:t}}export{e as toEventHandlers};
+import{createStudio as e}from"./studio-4a0bab8e.js";const t=(t={})=>typeof t.handler==`function`?t:e(t);function n(e){let{handler:n}=t(e),r=e=>n(e.request,e);return{GET:r,POST:r}}export{t as made,n as toEventHandlers};

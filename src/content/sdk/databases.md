@@ -1,4 +1,4 @@
-`db` is one of three things: a client your app already has, a connection string, or a function that gets the framework's context and returns either.
+`db` is one of three things: a client your app already has, a connection string, or a function that gets the framework's context and returns either. Left out, it is the address in `DATABASE_URL`.
 
 ```ts
 createStudio({ db: pool, password })

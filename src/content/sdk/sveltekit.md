@@ -23,24 +23,17 @@ The command writes the files below and a password. Files that exist already are 
 
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
-```ts file="src/lib/server/studio.ts"
+```ts file="src/routes/studio/[...path]/+server.ts"
 import { DATABASE_URL, STUDIO_PASSWORD } from '$app/env/private'
 import pg from 'pg'
-import { createStudio } from 'stroke-studio'
+import { studio } from 'stroke-studio/svelte-kit'
 
-export const studio = createStudio({
+export const { GET, POST } = studio({
   db: new pg.Pool({ connectionString: DATABASE_URL!, max: 3 }),
   password: STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
   // write: true,
 })
-```
-
-```ts file="src/routes/studio/[...path]/+server.ts"
-import { toSvelteKitHandler } from 'stroke-studio/svelte-kit'
-import { studio } from '../../../lib/server/studio'
-
-export const { GET, POST } = toSvelteKitHandler(studio)
 ```
 
 ```ts file="src/env.ts"
@@ -58,8 +51,8 @@ The studio starts read-only. Set `write: true` to allow edits.
 
 The second argument of `auth` is the request event, so the session your hooks put on `locals` is there:
 
-```ts file="src/lib/server/studio.ts"
-export const studio = createStudio({
+```ts file="src/routes/studio/[...path]/+server.ts"
+export const { GET, POST } = studio({
   db: pool,
   auth: (request, event) => {
     const user = event.locals.user

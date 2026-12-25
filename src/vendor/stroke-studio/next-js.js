@@ -1,1 +1,1 @@
-function e(e){let t=(t,n)=>e.handler(t,n);return{GET:t,POST:t}}export{e as toNextJsHandler};
+import{made as e}from"./shared-65a9f198.js";function t(t){let{handler:n}=e(t),r=(e,t)=>n(e,t);return{GET:r,POST:r}}const n=t;export{t as studio,n as toNextJsHandler};

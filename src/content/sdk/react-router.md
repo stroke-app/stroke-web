@@ -36,10 +36,10 @@ export const studio = createStudio({
 ```
 
 ```ts file="app/routes/studio.$.ts"
-import { toReactRouterHandler } from 'stroke-studio/react-router'
+import { studio as mount } from 'stroke-studio/react-router'
 import { studio } from '../studio.server'
 
-const { loader, action } = toReactRouterHandler(studio)
+const { loader, action } = mount(studio)
 export { loader, action }
 ```
 

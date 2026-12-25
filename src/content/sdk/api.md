@@ -1,4 +1,53 @@
-`studio.api` has the studio's calls as functions, with their types.
+The studio reads and writes tables for your own code too, with the types and checks it has for people.
+
+```ts
+import { studio } from './studio' // made with createStudio()
+
+const orders = studio.table('orders')
+
+await orders.find({ where: { status: 'paid' }, sort: '-created_at', limit: 20 })
+await orders.get(42)
+await orders.count({ where: { total: { gte: 100 } } })
+await orders.create({ status: 'new', total: 12 })
+await orders.update(42, { status: 'shipped' })
+await orders.delete(42)
+```
+
+It skips HTTP and `auth`. Check who is asking before you call it for somebody.
+
+## One table
+
+| Function | What it gives back |
+| --- | --- |
+| `find({ where, search, sort, limit, offset })` | Rows as objects. 100 unless `limit` says otherwise, and 1,000 at most |
+| `get(key)` | The row, or `null` |
+| `count({ where, search })` | How many rows match |
+| `create(values)` | How many it added. Takes a list too, saved in one transaction |
+| `update(key, values)` | How many it changed. A row that is gone is an error |
+| `delete(key)` | How many it deleted |
+
+In `where`, a value has to match, a list means one of them and `null` is NULL. An object compares:
+
+```ts
+await orders.find({
+  where: {
+    status: ['paid', 'sent'],
+    total: { gte: 100, lt: 500 },
+    note: null,
+    email: { endsWith: '@example.com' },
+  },
+})
+```
+
+- A key of several columns is an object: `items.get({ order_id: 1, line: 2 })`.
+- Changing rows needs `write: true` on the studio, or as the last argument: `orders.delete(42, { write: true })`.
+- `studio.table<Order>('orders')` gives the rows a type of your own.
+- Where two schemas have a table of that name, say which: `studio.table('sales.orders')`.
+- Dates, decimals and integers too big for a number come as text, so nothing is rounded.
+
+## Every other call
+
+`studio.api` has what the page itself uses:
 
 ```ts
 const { tables } = await studio.api.schema()
@@ -12,10 +61,6 @@ const { columns, rows } = await studio.api.rows({
 })
 ```
 
-They skip HTTP and `auth`. Check who is asking before you call one for somebody.
-
-## Calls
-
 | Call | What it does |
 | --- | --- |
 | `info()` | The engine, the version, the name and what is allowed |
@@ -28,7 +73,7 @@ They skip HTTP and `auth`. Check who is asking before you call one for somebody.
 | `save({ changes, dry })` | Inserts, updates and deletes in one transaction |
 | `query({ sql, max })` | SQL, as in the console |
 
-Dates, decimals and big integers come as text, so nothing is rounded. `rows` is a list of lists, in the order of `columns`.
+`rows` is a list of lists, in the order of `columns`.
 
 ## Filters
 
@@ -53,7 +98,7 @@ await studio.api.save(
 
 ## Whom it is for
 
-The second argument of every call says whom it is for:
+The last argument of every function here says whom it is for:
 
 | | |
 | --- | --- |

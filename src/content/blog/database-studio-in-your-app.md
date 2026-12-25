@@ -19,25 +19,22 @@ Start your app and open `/studio`. You get the tables, search and filters, edits
 
 ## What it looks like in Next.js
 
-Two files. One makes the studio:
+One file:
 
 ```ts
-import pg from "pg";
-import { createStudio } from "stroke-studio";
+// app/studio/[[...path]]/route.ts
+import { studio } from "stroke-studio/next-js";
 
-export const studio = createStudio({
-  db: new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 }),
-  password: process.env.STUDIO_PASSWORD,
-});
+export const { GET, POST } = studio();
 ```
 
-The other puts it on a route:
+It reads `DATABASE_URL` and `STUDIO_PASSWORD`. To use the client and the sign-in your app has, pass them:
 
 ```ts
-import { toNextJsHandler } from "stroke-studio/next-js";
-import { studio } from "@/lib/studio";
-
-export const { GET, POST } = toNextJsHandler(studio);
+export const { GET, POST } = studio({
+  db: pool,
+  auth: (request) => isAdmin(request),
+});
 ```
 
 There are pages for [Hono](/docs/sdk/hono), [Express](/docs/sdk/express), [Fastify](/docs/sdk/fastify), [SvelteKit](/docs/sdk/sveltekit), [Nuxt](/docs/sdk/nuxt), [Astro](/docs/sdk/astro), [Bun](/docs/sdk/bun) and [Cloudflare Workers](/docs/sdk/cloudflare-workers).

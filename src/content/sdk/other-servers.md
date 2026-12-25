@@ -22,10 +22,10 @@ Deno.serve((request) => {
 
 ```ts file="server.ts"
 import { createServer } from 'node:http'
-import { toNodeHandler } from 'stroke-studio/node'
+import { studio as mount } from 'stroke-studio/node'
 import { studio } from './studio.js'
 
-const handle = toNodeHandler(studio)
+const handle = mount(studio)
 
 createServer((req, res) => {
   if (req.url?.startsWith('/studio')) return handle(req, res)
@@ -33,7 +33,7 @@ createServer((req, res) => {
 }).listen(3000)
 ```
 
-Anything built on `(req, res, next)`, such as Connect, takes `toNodeHandler(studio)` as middleware.
+Anything built on `(req, res, next)`, such as Connect, takes `mount(studio)` as middleware.
 
 ## H3
 

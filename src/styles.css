@@ -521,7 +521,8 @@ html:has(dialog.lightbox[open]) {
     text-decoration-thickness: from-font;
   }
   ::selection {
-    background-color: --alpha(var(--color-copper) / 25%);
+    background-color: var(--foreground);
+    color: var(--background);
   }
 }
 
