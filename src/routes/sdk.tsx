@@ -30,11 +30,15 @@ const SDK_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What is Database Reference (createReference)?",
-    a: "createReference generates read-only documentation for every table, column, index, and foreign key in your database — with copy-ready SQL, Drizzle, Prisma, Kysely, Node.js, and Python snippets, plus /llms.txt, /reference.md, /schema.sql, and a read-only /mcp server for coding agents.",
+    a: "createReference generates read-only documentation for every table, column, index, and foreign key in your database, with copy-ready SQL, Drizzle, Prisma, Kysely, Node.js, and Python snippets, plus /llms.txt, /reference.md, /schema.sql, and a read-only /mcp server for coding agents.",
   },
   {
     q: "Does stroke-studio work on Cloudflare Workers and Cloudflare D1?",
     a: "Yes. Pass db: (env) => env.DB for Cloudflare D1, this.ctx.storage for SQLite Durable Objects, or a Pool over Hyperdrive. Try the live read-only D1 studio at demo.stroke.click.",
+  },
+  {
+    q: "How do Claude Code, Codex and Cursor use it?",
+    a: "Every studio and reference answers with files an agent can read: /llms.txt, a Markdown and a JSON page for each table, and /schema.sql. It also runs an MCP server at /mcp that never writes. An agent signs in like a person does, and learns your real tables before it writes code. Set agents: false to turn all of it off.",
   },
 ];
 
