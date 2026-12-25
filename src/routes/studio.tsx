@@ -25,7 +25,7 @@ const Studio = lazy(() =>
 export const Route = createFileRoute("/studio")({
   head: () =>
     seo({
-      title: "Web database studio and CLI: npx strokedb · Stroke",
+      title: "Web database client: open a database in your browser · Stroke",
       description:
         "A database studio in your browser from one command. npx strokedb finds your project's PostgreSQL, MySQL, MariaDB or SQLite database and opens it: rows, edits, SQL and a diagram. Free and open source.",
       path: "/studio",

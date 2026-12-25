@@ -271,9 +271,9 @@ export const ENGINES: Engine[] = [
     color: "#699eca",
     category: "relational",
     status: "stable",
-    searchTitle: "PostgreSQL GUI client for Mac, Windows and Linux",
+    searchTitle: "Free PostgreSQL GUI for Mac, Windows and Linux",
     summary:
-      "A fast, native PostgreSQL client: browse, edit and query Postgres with an AI that knows your schema.",
+      "A free, native PostgreSQL client: browse and edit tables, write SQL, read EXPLAIN plans, draw the schema and back up, with an AI that knows your tables.",
     highlights: [
       ...RELATIONAL_BASE,
       "Row-level security, roles and grants, extensions, sequences and triggers in their own pages",
@@ -292,9 +292,9 @@ export const ENGINES: Engine[] = [
     color: "#4f9fd3",
     category: "relational",
     status: "stable",
-    searchTitle: "MySQL GUI client for Mac, Windows and Linux",
+    searchTitle: "Free MySQL GUI for Mac, Windows and Linux",
     summary:
-      "A native MySQL client with a schema-aware SQL editor, inline editing and an AI that writes MySQL, not Postgres.",
+      "A free MySQL client with a schema-aware SQL editor, inline editing, diagrams, backups and an AI that writes MySQL. An alternative to MySQL Workbench.",
     highlights: [
       ...RELATIONAL_BASE,
       "PlanetScale and TiDB Cloud connections with their own sign-in",
@@ -312,9 +312,9 @@ export const ENGINES: Engine[] = [
     color: "#c0765a",
     category: "relational",
     status: "stable",
-    searchTitle: "MariaDB GUI client",
+    searchTitle: "Free MariaDB GUI for Mac, Windows and Linux",
     summary:
-      "MariaDB with the same editor, grid and AI as MySQL, and its own client in the terminal tab.",
+      "A free MariaDB client for Mac, Windows and Linux: browse and edit tables, write SQL with completion, read query plans and draw the schema.",
     highlights: RELATIONAL_BASE,
     connect: ["Paste a mariadb:// or mysql:// URL", "Start mariadb:11 in Docker from ⌘K"],
   },
@@ -325,8 +325,9 @@ export const ENGINES: Engine[] = [
     color: "#44a8e0",
     category: "relational",
     status: "stable",
-    searchTitle: "SQLite browser and editor for Mac, Windows and Linux",
-    summary: "Open a .db file and browse, edit and query it, with no server and no setup.",
+    searchTitle: "Free SQLite browser and editor for Mac, Windows and Linux",
+    summary:
+      "Open a .db or .sqlite file, browse and edit its tables, run SQL and export the result. Free and open source, with no server and no setup.",
     highlights: [...RELATIONAL_BASE, "Drop a file on the window or paste its path"],
     connect: [
       "Paste a path to a .db, .sqlite or .sqlite3 file",
@@ -340,7 +341,7 @@ export const ENGINES: Engine[] = [
     color: "#e2574c",
     category: "relational",
     status: "stable",
-    searchTitle: "SQL Server client for Mac and Linux",
+    searchTitle: "Free SQL Server GUI for Mac, Linux and Windows",
     summary:
       "Microsoft SQL Server on any OS: browse, edit and query T-SQL, with sqlcmd in the terminal tab.",
     highlights: RELATIONAL_BASE,
@@ -438,9 +439,9 @@ export const ENGINES: Engine[] = [
     color: "#f38020",
     category: "relational",
     status: "stable",
-    searchTitle: "Cloudflare D1 GUI client",
+    searchTitle: "Cloudflare D1 GUI: browse and edit your database",
     summary:
-      "Sign in with Cloudflare and browse, edit and query every D1 database on your account.",
+      "Sign in with Cloudflare to browse, edit, query and back up every D1 database on your account, and open the local one from wrangler dev.",
     highlights: [
       "Create a D1 database from the app",
       "Switch between databases from the status bar",
@@ -454,7 +455,7 @@ export const ENGINES: Engine[] = [
     color: "#ff4438",
     category: "key-value",
     status: "stable",
-    searchTitle: "Redis GUI client for Mac, Windows and Linux",
+    searchTitle: "Free Redis GUI for Mac, Windows and Linux",
     summary:
       "A Redis keys table with staged edits, plus server overview, slow log, clients and pub/sub.",
     highlights: [
@@ -487,9 +488,9 @@ export const ENGINES: Engine[] = [
     color: "#47a248",
     category: "document",
     status: "stable",
-    searchTitle: "MongoDB GUI client for Mac, Windows and Linux",
+    searchTitle: "Free MongoDB GUI for Mac, Windows and Linux",
     summary:
-      "Browse collections, open and edit documents, and run queries, with mongosh in the terminal tab.",
+      "A free MongoDB client: browse and edit documents, build aggregation pipelines, manage indexes and read explain plans. Works with Atlas, on Mac, Windows and Linux.",
     highlights: ["A document browser with filtering and paging", "Edit and save documents as JSON"],
     connect: [
       "Paste a mongodb:// or mongodb+srv:// URL, Atlas included",

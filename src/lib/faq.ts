@@ -8,6 +8,10 @@ import { LICENSE_NAME } from "#/lib/pricing";
  */
 export const FAQ_ITEMS: { q: string; a: string }[] = [
   {
+    q: "What is Stroke?",
+    a: `Stroke is a database client: a desktop app for macOS, Windows and Linux to browse, edit and query databases such as PostgreSQL, MySQL, SQLite, MongoDB and Redis. It is also called StrokeDB. It is developer software, and has nothing to do with medical stroke registries or datasets.`,
+  },
+  {
     q: "How much does Stroke cost?",
     a: `Nothing. Stroke is free and open source under ${LICENSE_NAME}: every feature, no trial, no license key and no paid tier. If you want to help, you can sponsor it.`,
   },

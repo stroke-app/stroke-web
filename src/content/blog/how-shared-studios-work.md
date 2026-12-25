@@ -98,6 +98,8 @@ The relay can see when you share, for how long, and roughly how much data goes b
 
 ## Try it
 
+[Share a database with a link](/features/share-a-database) has the short version of all this.
+
 ```sh
 npx strokedb --share ./dev.db
 ```

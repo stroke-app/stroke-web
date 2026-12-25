@@ -460,6 +460,17 @@ type FooterLink = { label: string } & (
   | { href: string; to?: never; params?: never }
 );
 
+const engine = (label: string, slug: string): FooterLink => ({
+  label,
+  to: "/databases/$engine",
+  params: { engine: slug },
+});
+const topic = (label: string, slug: string): FooterLink => ({
+  label,
+  to: "/features/$slug",
+  params: { slug },
+});
+
 const FOOTER: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
@@ -469,8 +480,38 @@ const FOOTER: { title: string; links: FooterLink[] }[] = [
       { label: "Web studio", to: "/studio" },
       { label: "SDK", to: "/sdk" },
       { label: "MCP", to: "/docs/mcp" },
+      { label: "Agent skill", to: "/skill" },
       { label: "Themes", to: "/themes" },
       { label: "Pricing", to: "/pricing" },
+    ],
+  },
+  {
+    title: "Databases",
+    links: [
+      engine("MongoDB GUI", "mongodb"),
+      engine("PostgreSQL GUI", "postgresql"),
+      engine("MySQL GUI", "mysql"),
+      engine("MariaDB GUI", "mariadb"),
+      engine("SQLite browser", "sqlite"),
+      engine("Cloudflare D1", "cloudflare-d1"),
+      engine("SQL Server", "sql-server"),
+      engine("Redis GUI", "redis"),
+    ],
+  },
+  {
+    title: "Uses",
+    links: [
+      topic("Share a database", "share-a-database"),
+      topic("ER diagrams", "er-diagram"),
+      topic("AI database client", "ai-database-client"),
+      topic("Documentation", "database-documentation"),
+      topic("Integrations", "integrations"),
+      topic("For teams", "for-teams"),
+      {
+        label: "Best clients in 2026",
+        to: "/blog/$slug",
+        params: { slug: "best-database-client-2026" },
+      },
     ],
   },
   {
@@ -543,10 +584,10 @@ export function SiteFooter() {
           className={cn(
             FRAME,
             GUTTER,
-            "grid grid-cols-2 gap-x-6 gap-y-10 pt-12 pb-10 sm:grid-cols-4 md:grid-cols-[1.6fr_repeat(4,1fr)]",
+            "grid grid-cols-2 gap-x-6 gap-y-10 pt-12 pb-10 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(6,1fr)]",
           )}
         >
-          <div className="col-span-2 sm:col-span-4 md:col-span-1">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Link
               to="/"
               aria-label="Stroke home"

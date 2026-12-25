@@ -35,4 +35,6 @@ The Mac build is ad-hoc signed, so the first launch needs one step: run `xattr -
 
 ## How it compares
 
+[The best database clients in 2026](/blog/best-database-client-2026) goes through more of them.
+
 {{compare}}
