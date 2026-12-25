@@ -36,10 +36,10 @@ export const studio = createStudio({
 ```
 
 ```ts file="src/routes/studio/[...path].ts"
-import { toSolidStartHandler } from 'stroke-studio/solid-start'
+import { studio as mount } from 'stroke-studio/solid-start'
 import { studio } from '../../lib/studio'
 
-export const { GET, POST } = toSolidStartHandler(studio)
+export const { GET, POST } = mount(studio)
 ```
 
 ```ts file="src/routes/studio/index.ts"

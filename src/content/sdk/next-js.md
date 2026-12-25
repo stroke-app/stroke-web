@@ -17,17 +17,17 @@ bun add stroke-studio
 bunx stroke-studio init
 ```
 
-The command writes the files below and a password. Files that exist already are left alone. Start the app and open `/studio`.
+The command writes the file below and a password. A file that exists already is left alone. Start the app and open `/studio`.
 
-## The files
+## The file
 
 This is what `init` writes for a project with `pg`. The password goes to `.env.local`.
 
-```ts file="lib/studio.ts"
+```ts file="app/studio/[[...path]]/route.ts"
 import pg from 'pg'
-import { createStudio } from 'stroke-studio'
+import { studio } from 'stroke-studio/next-js'
 
-export const studio = createStudio({
+export const { GET, POST } = studio({
   db: new pg.Pool({ connectionString: process.env.DATABASE_URL!, max: 3 }),
   password: process.env.STUDIO_PASSWORD,
   // People can look and run SELECT. This lets them edit too:
@@ -35,21 +35,22 @@ export const studio = createStudio({
 })
 ```
 
-```ts file="app/studio/[[...path]]/route.ts"
-import { toNextJsHandler } from 'stroke-studio/next-js'
-import { studio } from '../../../lib/studio'
-
-export const { GET, POST } = toNextJsHandler(studio)
-```
-
 The studio starts read-only. Set `write: true` to allow edits.
+
+`db` and `password` can go. Without them the studio reads `DATABASE_URL` and `STUDIO_PASSWORD` itself, and the file is two lines:
+
+```ts file="app/studio/[[...path]]/route.ts"
+import { studio } from 'stroke-studio/next-js'
+
+export const { GET, POST } = studio()
+```
 
 ## Use your own sign-in
 
 The first argument of `auth` is the web `Request` and the second is the route context. Next.js puts no session on either, so read it from the request:
 
-```ts file="lib/studio.ts"
-export const studio = createStudio({
+```ts file="app/studio/[[...path]]/route.ts"
+export const { GET, POST } = studio({
   db: pool,
   auth: async (request) => {
     const session = await auth.api.getSession({ headers: request.headers })

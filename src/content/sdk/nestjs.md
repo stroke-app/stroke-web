@@ -37,13 +37,13 @@ export const studio = createStudio({
 
 ```ts file="src/main.ts"
 import { NestFactory } from '@nestjs/core'
-import { toNodeHandler } from 'stroke-studio/node'
+import { studio as mount } from 'stroke-studio/express'
 import { AppModule } from './app.module.js'
 import { studio } from './studio.js'
 
 const app = await NestFactory.create(AppModule)
 
-app.use('/studio', toNodeHandler(studio))
+app.use('/studio', mount(studio))
 
 await app.listen(3000)
 ```
@@ -71,7 +71,7 @@ export const studio = createStudio({
 Register the plugin in place of `app.use`:
 
 ```ts file="src/main.ts"
-import { toFastifyPlugin } from 'stroke-studio/fastify'
+import { studio as mount } from 'stroke-studio/fastify'
 
-await app.register(toFastifyPlugin(studio), { prefix: '/studio' })
+await app.register(mount(studio), { prefix: '/studio' })
 ```

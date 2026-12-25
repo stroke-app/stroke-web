@@ -25,8 +25,8 @@ bunx stroke-studio init
 
 `init` finds your framework and your database client, then:
 
-1. Writes a file with the studio in it.
-2. Writes the route, in frameworks that route by files. In the others it prints the line to add.
+1. Writes the studio, with your client in it.
+2. Puts it on a route, in frameworks that route by files. In the others it prints the line to add.
 3. Puts a generated password in your env file, if git ignores that file.
 
 It changes no code you wrote. To see what it would do first, run it with `--dry`.
@@ -35,36 +35,29 @@ It changes no code you wrote. To see what it would do first, run it with `--dry`
 
 Start your app, go to `/studio`, and sign in with the password from `STUDIO_PASSWORD` in your env file.
 
-The studio starts read-only. To let people edit, set `write`:
+The studio starts read-only. `write: true` lets people edit.
 
-```ts file="studio.ts"
-export const studio = createStudio({
+## Add it by hand
+
+It is one route. In Next.js that is one file:
+
+```ts file="app/studio/[[...path]]/route.ts"
+import { studio } from 'stroke-studio/next-js'
+
+export const { GET, POST } = studio()
+```
+
+It reads the address of the database from `DATABASE_URL` and the password from `STUDIO_PASSWORD`. To decide more, pass [options](/docs/sdk/options):
+
+```ts file="app/studio/[[...path]]/route.ts"
+export const { GET, POST } = studio({
   db: pool,
-  password: process.env.STUDIO_PASSWORD,
+  auth: (request) => isAdmin(request),
   write: true,
 })
 ```
 
-## Add it by hand
-
-It is two files. One makes the studio, the other puts it on a route. This is Next.js:
-
-```ts file="lib/studio.ts"
-import pg from 'pg'
-import { createStudio } from 'stroke-studio'
-
-export const studio = createStudio({
-  db: new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 }),
-  password: process.env.STUDIO_PASSWORD,
-})
-```
-
-```ts file="app/studio/[[...path]]/route.ts"
-import { toNextJsHandler } from 'stroke-studio/next-js'
-import { studio } from '@/lib/studio'
-
-export const { GET, POST } = toNextJsHandler(studio)
-```
+Every framework has an entry with the same `studio` in it: `stroke-studio/hono`, `stroke-studio/express`, `stroke-studio/svelte-kit` and [so on](/docs/sdk/next-js). For any other server, `createStudio` from `stroke-studio` takes the same options and gives back a `handler` from a web `Request` to a `Response`.
 
 There is no build step and there are no assets to copy.
 
@@ -72,5 +65,6 @@ There is no build step and there are no assets to copy.
 
 - **Your framework.** [Next.js](/docs/sdk/next-js), [SvelteKit](/docs/sdk/sveltekit), [Nuxt](/docs/sdk/nuxt), [Hono](/docs/sdk/hono), [Express](/docs/sdk/express) and [the others](/docs/sdk/other-servers), with every file to write.
 - **Your database.** [What to pass as `db`](/docs/sdk/databases) for each driver, host and ORM.
+- **Your own code.** [Read and write tables](/docs/sdk/api) with the same studio.
 - **Who gets in.** [Sign-in](/docs/sdk/sign-in) with a password, a list of people or your own session.
 - **Before you deploy.** [Production](/docs/sdk/production) has what to check.

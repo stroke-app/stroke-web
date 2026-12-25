@@ -49,72 +49,53 @@ const STUDIO = `const studio = createStudio({
   password: process.env.STUDIO_PASSWORD,
   write: true,
 })`;
-/** The studio in a file of its own, for frameworks that route by files. */
-const SHARED = `import { studio } from '@/lib/studio'`;
 const MOUNTS = [
   {
     name: "Next.js",
-    code: `// lib/studio.ts
-import { createStudio } from 'stroke-studio'
-import { pool } from '@/lib/db'
+    code: `// app/studio/[[...path]]/route.ts
+import { studio } from 'stroke-studio/next-js'
 
-export const studio = createStudio({
-  db: pool,
-  password: process.env.STUDIO_PASSWORD,
-  write: true,
-})
-
-// app/studio/[[...path]]/route.ts
-import { toNextJsHandler } from 'stroke-studio/next-js'
-${SHARED}
-
-export const { GET, POST } = toNextJsHandler(studio)`,
+// Reads DATABASE_URL and STUDIO_PASSWORD
+export const { GET, POST } = studio()`,
   },
   {
     name: "Hono",
     code: `import { Hono } from 'hono'
-import { createStudio } from 'stroke-studio'
-
-${STUDIO}
+import { studio } from 'stroke-studio/hono'
 
 const app = new Hono()
-app.all('/studio/*', (c) => studio.handler(c.req.raw, c))
+app.all('/studio/*', studio())
 
 export default app`,
   },
   {
     name: "Express",
     code: `import express from 'express'
-import { createStudio } from 'stroke-studio'
-import { toNodeHandler } from 'stroke-studio/node'
-
-${STUDIO}
+import { studio } from 'stroke-studio/express'
 
 const app = express()
-app.use('/studio', toNodeHandler(studio))
+app.use('/studio', studio())
 app.listen(3000)`,
   },
   {
     name: "Fastify",
     code: `import Fastify from 'fastify'
-import { createStudio } from 'stroke-studio'
-import { toFastifyPlugin } from 'stroke-studio/fastify'
-
-${STUDIO}
+import { studio } from 'stroke-studio/fastify'
 
 const app = Fastify()
-app.register(toFastifyPlugin(studio), { prefix: '/studio' })
+app.register(studio(), { prefix: '/studio' })
 app.listen({ port: 3000 })`,
   },
   {
     name: "SvelteKit",
     code: `// src/routes/studio/[...path]/+server.ts
-import { createStudio } from 'stroke-studio'
-import { toSvelteKitHandler } from 'stroke-studio/svelte-kit'
+import { DATABASE_URL, STUDIO_PASSWORD } from '$app/env/private'
+import { studio } from 'stroke-studio/svelte-kit'
 
-${STUDIO}
-
-export const { GET, POST } = toSvelteKitHandler(studio)`,
+export const { GET, POST } = studio({
+  db: DATABASE_URL,
+  password: STUDIO_PASSWORD,
+})`,
   },
   {
     name: "Nuxt",
@@ -133,13 +114,14 @@ export { default } from './[...path]'`,
   {
     name: "Astro",
     code: `// src/pages/studio/[...path].ts
-import { createStudio } from 'stroke-studio'
-import { toAstroHandler } from 'stroke-studio/astro'
-
-${STUDIO}
+import { getSecret } from 'astro:env/server'
+import { studio } from 'stroke-studio/astro'
 
 export const prerender = false
-export const { GET, POST } = toAstroHandler(studio)`,
+export const { GET, POST } = studio({
+  db: getSecret('DATABASE_URL'),
+  password: getSecret('STUDIO_PASSWORD'),
+})`,
   },
   {
     name: "Bun",
@@ -329,10 +311,10 @@ curl -H "Authorization: Bearer $DOCS_PASSWORD" \\
 /** From `npm run size` in sdk/ and the package's own tests. */
 const NUMBERS = [
   { n: "0", what: "dependencies. It uses the database driver you already have." },
-  { n: "22 KB", what: "of server code, gzipped. The page loads only when someone opens it." },
+  { n: "23 KB", what: "of server code, gzipped. The page loads only when someone opens it." },
   {
-    n: "80 KB",
-    what: "for the whole page over the wire, and 47 KB for its typefaces. The browser keeps both.",
+    n: "89 KB",
+    what: "for the page over the wire, and 47 KB for its typefaces. The SQL editor is 129 KB more, after the page is up.",
   },
 ];
 

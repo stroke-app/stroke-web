@@ -26,7 +26,7 @@ npx stroke-studio init
 
 ## What it writes
 
-A file with the studio, the route, and `STUDIO_PASSWORD` at the end of the env file. A file that exists already is kept as it is.
+The studio, the route, and `STUDIO_PASSWORD` at the end of the env file. In Next.js, SvelteKit and Astro the studio is in the route's own file. A file that exists already is kept as it is.
 
 If git would commit the env file, the command writes no password there and says so. Set `STUDIO_PASSWORD` yourself then, with at least 8 characters.
 

@@ -1,6 +1,6 @@
 A studio and a [reference](/docs/sdk/reference) both have an MCP server and plain files next to the page, so a coding agent can learn the database before it writes code for it.
 
-This page is about agents that read your database. For an agent that sets up the SDK, give it [the guide as text](https://stroke.click/sdk/llms.txt).
+This page is about agents that read your database. For an agent that sets up the SDK, give it [the guide as text](https://stroke.click/sdk/llms.txt). `AGENTS.md` in the package has the whole API on one page.
 
 ## Connect an agent
 

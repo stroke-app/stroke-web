@@ -38,12 +38,12 @@ export const studio = createStudio({
 ```ts file="src/server.ts"
 import Router from '@koa/router'
 import Koa from 'koa'
-import { toNodeHandler } from 'stroke-studio/node'
+import { studio as mount } from 'stroke-studio/node'
 import { studio } from './studio.js'
 
 const app = new Koa()
 const router = new Router()
-const handle = toNodeHandler(studio)
+const handle = mount(studio)
 
 router.all(['/studio', '/studio/{*path}'], async (ctx) => {
   ctx.respond = false

@@ -1,9 +1,9 @@
-Everything `createStudio` takes.
+Everything `createStudio` takes, and `studio` from the entry of a framework.
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `db` | | A client, a connection string, or a function that gets the context and returns one. See [Databases](/docs/sdk/databases) |
-| `password` | | One password for everyone |
+| `db` | `DATABASE_URL` | A client, a connection string, or a function that gets the context and returns one. See [Databases](/docs/sdk/databases) |
+| `password` | `STUDIO_PASSWORD` | One password for everyone |
 | `users` | | People: `{ name, password, write }` each |
 | `auth` | | A function that decides per request, or `false`. See [Sign-in](/docs/sdk/sign-in) |
 | `write` | `false` | Allows edits, imports and SQL that writes |
@@ -21,7 +21,11 @@ Everything `createStudio` takes.
 | `plugins` | `[]` | [Plugins](/docs/sdk/plugins) |
 | `onQuery` | | Called with every edit and console statement |
 
-One of `password`, `users` and `auth` is required.
+One of `password`, `users` and `auth` decides who gets in. With none of them it is the password in `STUDIO_PASSWORD`, and without that the studio doesn't start.
+
+The defaults come from the environment only when an option is left out. One that is there but `undefined` is an error, so a missing variable never opens anything. For `db` it takes the first of `DATABASE_URL`, `POSTGRES_URL`, `MYSQL_URL` and `TURSO_DATABASE_URL` that is set.
+
+SvelteKit and Astro keep `.env` out of `process.env`, so pass both there.
 
 ## All together
 
@@ -43,6 +47,7 @@ export const studio = createStudio({
 | --- | --- |
 | `studio.handler(request, context)` | Answers a web `Request` with a `Response` |
 | `studio.fetch` | The same function, for a default export |
+| `studio.table(name)` | [One table](/docs/sdk/api), with rows as objects |
 | `studio.api` | [The studio's calls](/docs/sdk/api) as typed functions |
 | `studio.call(name, body, by)` | One call by its name, for a socket or RPC |
 | `studio.close()` | Ends the connections the studio opened itself |

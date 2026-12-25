@@ -37,10 +37,10 @@ export const studio = createStudio({
 
 ```ts file="src/routes/studio/$.ts"
 import { createFileRoute } from '@tanstack/react-router'
-import { toTanStackStartHandler } from 'stroke-studio/tanstack-start'
+import { studio as mount } from 'stroke-studio/tanstack-start'
 import { studio } from '../../lib/studio'
 
-export const Route = createFileRoute('/studio/$')({ server: { handlers: toTanStackStartHandler(studio) } })
+export const Route = createFileRoute('/studio/$')({ server: { handlers: mount(studio) } })
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.

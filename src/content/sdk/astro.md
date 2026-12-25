@@ -17,31 +17,24 @@ bun add stroke-studio
 bunx stroke-studio init
 ```
 
-The command writes the files below and a password. Files that exist already are left alone. Start the app and open `/studio`.
+The command writes the file below and a password. A file that exists already is left alone. Start the app and open `/studio`.
 
-## The files
+## The file
 
 This is what `init` writes for a project with `pg`. The password goes to `.env`.
 
-```ts file="src/lib/studio.ts"
+```ts file="src/pages/studio/[...path].ts"
 import { getSecret } from 'astro:env/server'
 import pg from 'pg'
-import { createStudio } from 'stroke-studio'
+import { studio } from 'stroke-studio/astro'
 
-export const studio = createStudio({
+export const prerender = false
+export const { GET, POST } = studio({
   db: new pg.Pool({ connectionString: getSecret('DATABASE_URL')!, max: 3 }),
   password: getSecret('STUDIO_PASSWORD'),
   // People can look and run SELECT. This lets them edit too:
   // write: true,
 })
-```
-
-```ts file="src/pages/studio/[...path].ts"
-import { toAstroHandler } from 'stroke-studio/astro'
-import { studio } from '../../lib/studio'
-
-export const prerender = false
-export const { GET, POST } = toAstroHandler(studio)
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
@@ -50,8 +43,8 @@ The studio starts read-only. Set `write: true` to allow edits.
 
 The second argument of `auth` is Astro's API context, so the session your middleware put on `locals` is there:
 
-```ts file="src/lib/studio.ts"
-export const studio = createStudio({
+```ts file="src/pages/studio/[...path].ts"
+export const { GET, POST } = studio({
   db: pool,
   auth: (request, context) => {
     const user = context.locals.user

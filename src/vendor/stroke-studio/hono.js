@@ -1,0 +1,1 @@
+import{made as e}from"./shared-65a9f198.js";function t(t){let{handler:n}=e(t);return e=>n(e.req.raw,e)}export{t as studio};

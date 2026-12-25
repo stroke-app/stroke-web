@@ -37,17 +37,27 @@ export const studio = createStudio({
 
 ```ts file="src/server.ts"
 import express from 'express'
-import { toNodeHandler } from 'stroke-studio/node'
+import { studio as mount } from 'stroke-studio/express'
 import { studio } from './studio.js'
 
 const app = express()
 
-app.use('/studio', toNodeHandler(studio))
+app.use('/studio', mount(studio))
 
 app.listen(3000)
 ```
 
 The studio starts read-only. Set `write: true` to allow edits.
+
+## In one file
+
+`studio()` takes the options too. Without any it reads `DATABASE_URL` and `STUDIO_PASSWORD`:
+
+```ts file="src/server.ts"
+import { studio } from 'stroke-studio/express'
+
+app.use('/studio', studio())
+```
 
 ## Use your own sign-in
 

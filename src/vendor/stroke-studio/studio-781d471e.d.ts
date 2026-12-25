@@ -370,14 +370,17 @@ export interface StudioOptions<Context = any, Plugins extends readonly StudioPlu
    * from `pg`, `postgres`, `mysql2` or `mariadb`, a SQLite library, a D1
    * binding, Neon, PlanetScale, Drizzle, Prisma, TypeORM, Knex, Sequelize), or
    * a function that returns one, for example `(env) => env.DB` on Cloudflare.
+   * Left out, it is the address in `DATABASE_URL`, `POSTGRES_URL`, `MYSQL_URL`
+   * or `TURSO_DATABASE_URL`, whichever is set first.
    */
-  db: string | object | undefined | ((context: Context) => unknown);
+  db?: string | object | undefined | ((context: Context) => unknown);
   /**
    * Who gets in. Runs before every call. The second argument is what the
    * framework has: Hono's context, or the Node request with your session on it.
    * `false` turns the check off, for development or behind a proxy that signs
    * people in. Then whoever reaches the server gets in: a request made by hand
-   * can claim any host. One of `auth`, `password` and `users` is required.
+   * can claim any host. With none of `auth`, `password` and `users`, the
+   * password is `STUDIO_PASSWORD`, and without that the studio doesn't start.
    */
   auth?: false | ((request: Request, context: Context) => AuthResult | Promise<AuthResult>);
   /** Or one password for the studio, at least 8 characters. The page asks for it and keeps a signed cookie for a week. */
@@ -433,6 +436,46 @@ export interface ReferenceOptions<Context = any, Plugins extends readonly Studio
   data?: boolean;
 }
 export type Handler = (request: Request, context?: any) => Promise<Response>;
+type Plain = string | number | bigint | boolean | Date | null;
+/**
+ * Which rows. A value is what the column has to be, a list is one of them,
+ * `null` is NULL, and an object compares: `{ status: 'paid', total: { gte: 100 } }`.
+ */
+export type Where = {
+  [column: string]: Plain | readonly Plain[] | { [op in FilterOp]?: Plain | readonly Plain[] | true; };
+};
+export interface FindOptions {
+  where?: Where;
+  /** Text to look for in every column. */
+  search?: string;
+  /** A column, from low to high, or with a `-` in front from high to low: `'-created_at'`. Several in a list. */
+  sort?: string | readonly string[];
+  /** 100 by default, and 1,000 at most. For more, turn pages with `offset`. */
+  limit?: number;
+  offset?: number;
+}
+/** A key of one column as its value, and of several as an object. */
+export type Key = string | number | bigint | Values;
+/**
+ * ```ts
+ * const orders = studio.table('orders')
+ * await orders.find({ where: { status: 'paid' }, sort: '-created_at', limit: 20 })
+ * await orders.update(42, { status: 'shipped' })
+ * ```
+ *
+ * Dates, decimals and integers too big for a number come as text, so nothing is rounded.
+ */
+export interface Table<Row = Record<string, Cell>> {
+  find(options?: FindOptions, by?: Caller): Promise<Row[]>;
+  /** The row with this key, or `null`. */
+  get(key: Key, by?: Caller): Promise<Row | null>;
+  /** How many rows there are, counted and not estimated. */
+  count(options?: Pick<FindOptions, "where" | "search">, by?: Caller): Promise<number>;
+  /** Adds a row, or several in one transaction. Gives back how many. */
+  create(values: Values | readonly Values[], by?: Caller): Promise<number>;
+  update(key: Key, set: Values, by?: Caller): Promise<number>;
+  delete(key: Key, by?: Caller): Promise<number>;
+}
 /** The studio's calls, and those its plugins add, for the app's own code. */
 export type StudioApi<Plugins extends readonly StudioPlugin[] = readonly StudioPlugin[]> = CoreApi & PluginApi<Plugins>;
 export interface Studio<Plugins extends readonly StudioPlugin[] = readonly StudioPlugin[]> {
@@ -442,6 +485,11 @@ export interface Studio<Plugins extends readonly StudioPlugin[] = readonly Studi
   fetch: Handler;
   /** The studio's calls without HTTP, with their types: `studio.api.rows({ schema: 'public', table: 'users', limit: 10 })`. */
   api: StudioApi<Plugins>;
+  /**
+   * One table for the app's own code, with rows as objects:
+   * `await studio.table('orders').find({ where: { status: 'paid' }, sort: '-created_at' })`.
+   */
+  table<Row = Record<string, Cell>>(name: string): Table<Row>;
   /** One call by its name, for a page that reaches you over a socket or RPC (`mountStudio` in `stroke-studio/client`). */
   call(name: string, body?: unknown, by?: Caller): Promise<unknown>;
   /** Closes connections the studio opened itself. */
@@ -451,16 +499,16 @@ export interface Studio<Plugins extends readonly StudioPlugin[] = readonly Studi
  * A database studio on a route of your own backend.
  *
  * ```ts
- * import { Hono } from 'hono'
  * import { createStudio } from 'stroke-studio'
  *
- * const studio = createStudio({ db: process.env.DATABASE_URL, password: process.env.STUDIO_PASSWORD, write: true })
- *
- * const app = new Hono()
- * app.all('/studio/*', (c) => studio.handler(c.req.raw, c))
+ * export const studio = createStudio({ db: pool, password: process.env.STUDIO_PASSWORD, write: true })
  * ```
+ *
+ * Without options it opens `DATABASE_URL` and asks for `STUDIO_PASSWORD`.
+ * `studio.handler` takes a `Request` and gives a `Response`. For a framework,
+ * the entry with its name does the rest: `stroke-studio/next-js` and so on.
  */
-export declare function createStudio<Context = any, const Plugins extends readonly StudioPlugin[] = readonly StudioPlugin[]>(options: StudioOptions<Context, Plugins>): Studio<Plugins>;
+export declare function createStudio<Context = any, const Plugins extends readonly StudioPlugin[] = readonly StudioPlugin[]>(options?: StudioOptions<Context, Plugins>): Studio<Plugins>;
 /**
  * Pages that explain the database, on a route of their own: every table and
  * column with what it is for, how they are linked, and the code to use them.
@@ -471,5 +519,5 @@ export declare function createStudio<Context = any, const Plugins extends readon
  * app.all('/docs/*', (c) => docs.handler(c.req.raw, c))
  * ```
  */
-export declare function createReference<Context = any, const Plugins extends readonly StudioPlugin[] = readonly StudioPlugin[]>(options: ReferenceOptions<Context, Plugins>): Studio<Plugins>;
+export declare function createReference<Context = any, const Plugins extends readonly StudioPlugin[] = readonly StudioPlugin[]>(options?: ReferenceOptions<Context, Plugins>): Studio<Plugins>;
 export {};
