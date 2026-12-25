@@ -526,9 +526,9 @@ html:has(dialog.lightbox[open]) {
   }
 }
 
-/* Web studio (/studio): no strip kept for a page scrollbar, since the studio
-   fills the window and scrolls inside. */
-html:has(.studio-page.h-dvh) {
+/* Web studio (/studio) and sign-in: no strip kept for a page scrollbar, since
+   they fill the window. */
+html:has(.studio-page.h-dvh, .fills-window) {
   scrollbar-gutter: auto;
 }
 

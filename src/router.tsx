@@ -4,6 +4,7 @@ import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query
 
 import { DefaultCatchBoundary } from "#/components/default-catch-boundary";
 import { DefaultNotFound } from "#/components/default-not-found";
+import { toAddress, toRoute } from "#/lib/hosts";
 
 import { routeTree } from "./routeTree.gen";
 
@@ -19,6 +20,7 @@ export function getRouter() {
 
   const router = createRouter({
     routeTree,
+    rewrite: { input: toRoute, output: toAddress },
     context: { queryClient, user: null },
     defaultPreload: "intent",
     // react-query will handle data fetching & caching
