@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { CopyCommand, CopyLine } from "#/components/copy-command";
 import { Lead, LINK, PageHeader, PageShell, Section, SectionIntro } from "#/components/page";
+import { PageLink } from "#/components/page-link";
 import { seo, SITE_URL } from "#/lib/seo";
 import { SKILL_INSTALL } from "#/lib/skill";
 
@@ -70,13 +71,13 @@ function SkillPage() {
             The skill tells the agent to stay read-only, to ask before it shares a link, and to keep
             your connection string out of the chat. The tools are read-only too, unless you say
             otherwise. More on{" "}
-            <Link to="/studio" className={LINK}>
+            <PageLink to="/studio" className={LINK}>
               the web studio
-            </Link>
+            </PageLink>
             ,{" "}
-            <Link to="/sdk" className={LINK}>
+            <PageLink to="/sdk" className={LINK}>
               the SDK
-            </Link>{" "}
+            </PageLink>{" "}
             and{" "}
             <Link to="/docs/mcp" className={LINK}>
               MCP

@@ -15,6 +15,7 @@ import {
 import { useEffect, useId, useRef, useState } from "react";
 
 import { FRAME, GUTTER, siteButton } from "#/components/page";
+import { PageLink } from "#/components/page-link";
 import { SponsorLogos } from "#/components/sponsor-logos";
 import { StrokeIcon } from "#/components/stroke-icon";
 import { useTheme } from "#/components/theme-provider";
@@ -185,9 +186,9 @@ function MenuItem({
       {item.label}
     </a>
   ) : (
-    <Link to={item.to} {...shared}>
+    <PageLink to={item.to} {...shared}>
       {item.label}
-    </Link>
+    </PageLink>
   );
 }
 
@@ -582,9 +583,9 @@ export function SiteFooter() {
                         {l.label}
                       </a>
                     ) : (
-                      <Link to={l.to} params={l.params as never} className={FOOTER_LINK}>
+                      <PageLink to={l.to} params={l.params} className={FOOTER_LINK}>
                         {l.label}
-                      </Link>
+                      </PageLink>
                     )}
                   </li>
                 ))}

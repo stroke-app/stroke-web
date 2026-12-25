@@ -1,4 +1,4 @@
-Koa writes an answer of its own unless told not to. `ctx.respond = false` leaves it to the studio.
+Tested with Koa 3. Koa writes an answer of its own unless told not to. `ctx.respond = false` leaves it to the studio.
 
 ## Set it up
 

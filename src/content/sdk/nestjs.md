@@ -1,4 +1,4 @@
-The studio goes in `main.ts`, next to your other middleware.
+Tested with NestJS 12. The studio goes in `main.ts`, next to your other middleware.
 
 ## Set it up
 

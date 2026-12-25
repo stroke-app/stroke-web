@@ -1,4 +1,4 @@
-Elysia mounts any handler that takes a web `Request`.
+Tested with Elysia 1.4. Elysia mounts any handler that takes a web `Request`.
 
 ## Set it up
 

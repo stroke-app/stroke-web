@@ -1,4 +1,4 @@
-Tested with SvelteKit 3. The files below are for version 3.
+Tested with SvelteKit 3 and Svelte 5, the latest versions.
 
 ## Set it up
 
