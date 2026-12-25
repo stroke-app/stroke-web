@@ -1,5 +1,6 @@
 import handler from "@tanstack/react-start/server-entry";
 
+import { movedTo } from "#/lib/hosts";
 import { ROOM_RE, StudioRelay } from "#/lib/relay/studio-relay";
 
 export { StudioRelay };
@@ -37,6 +38,8 @@ export default {
       const stub = env.STUDIO_RELAY.get(env.STUDIO_RELAY.idFromName(m[1]));
       return stub.fetch(request);
     }
+    const moved = movedTo(request);
+    if (moved) return Response.redirect(moved, 302);
     const response = await (
       handler.fetch as (r: Request, e: unknown, c: ExecutionContext) => Promise<Response>
     )(request, env, ctx);

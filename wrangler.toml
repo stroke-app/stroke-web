@@ -7,7 +7,15 @@ compatibility_flags = ["nodejs_compat"]
 preview_urls = true
 
 # Official custom domain (zone already configured in Cloudflare)
-routes = [{ pattern = "stroke.click", custom_domain = true }]
+# The short ones each show one page (src/lib/hosts.ts).
+routes = [
+  { pattern = "stroke.click", custom_domain = true },
+  { pattern = "sdk.stroke.click", custom_domain = true },
+  { pattern = "studio.stroke.click", custom_domain = true },
+  { pattern = "themes.stroke.click", custom_domain = true },
+  { pattern = "skill.stroke.click", custom_domain = true },
+  { pattern = "mcp.stroke.click/", zone_name = "stroke.click" },
+]
 
 # Powers the free AI tier (/api/ai/*). The free neuron allocation is per ACCOUNT
 # and shared across all users, so src/lib/ai/free-tier.ts caps usage app-wide.

@@ -35,7 +35,7 @@ function AuthPage() {
   const { error } = Route.useSearch();
 
   return (
-    <div className={cn(SITE, "grid min-h-svh grid-cols-1 lg:grid-cols-2")}>
+    <div className={cn(SITE, "fills-window grid min-h-svh grid-cols-1 lg:grid-cols-2")}>
       {/* Left: the form, nothing else competing with it. */}
       <div className="flex min-h-svh flex-col px-6 py-6 md:px-10">
         <header className="flex items-center justify-between">
@@ -102,13 +102,14 @@ function AuthPage() {
         </main>
       </div>
 
-      {/* Right: what the account is for, beside a real screen. */}
-      <aside className="relative hidden overflow-hidden border-l border-border bg-card lg:flex lg:flex-col lg:justify-between lg:p-14">
+      {/* Right: what the account is for, beside a real screen. As high as the window and no higher:
+          the picture gives way, so the page has nothing to scroll. */}
+      <aside className="relative hidden overflow-hidden border-l border-border bg-card lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:justify-between lg:p-14">
         <div
           aria-hidden="true"
           className="dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_70%_30%,black,transparent)]"
         />
-        <div className="relative max-w-md">
+        <div className="relative max-w-md shrink-0">
           <p className="text-[22px] leading-[1.35] font-medium tracking-[-0.02em] text-balance">
             Every database you run, in one fast app.{" "}
             <span className="text-muted-foreground">
@@ -124,7 +125,7 @@ function AuthPage() {
             ))}
           </ul>
         </div>
-        <div className="keep-dark dark relative mt-12 -mr-14 -mb-14 overflow-hidden rounded-tl-xl shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_30px_80px_-20px_rgb(0_0_0/0.7)]">
+        <div className="keep-dark dark relative mt-12 -mr-14 -mb-14 min-h-0 overflow-hidden rounded-tl-xl shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_30px_80px_-20px_rgb(0_0_0/0.7)]">
           <img
             src="/shots/table.webp"
             alt=""
