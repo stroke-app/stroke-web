@@ -1,5 +1,6 @@
 import handler from "@tanstack/react-start/server-entry";
 
+import { moveSession } from "#/lib/auth/shared-session";
 import { MAIN_HOST, movedTo, pageOf } from "#/lib/hosts";
 import { ROOM_RE, StudioRelay } from "#/lib/relay/studio-relay";
 
@@ -66,10 +67,11 @@ export default {
       target.pathname = url.pathname.replace(/\/+$/, "");
       return Response.redirect(target.toString(), 301);
     }
+    const session = moveSession(request);
     const response = await (
       handler.fetch as (r: Request, e: unknown, c: ExecutionContext) => Promise<Response>
-    )(request, env, ctx);
+    )(session.request, env, ctx);
     const subdomainPage = url.pathname === "/" ? pageOf(url.hostname) : undefined;
-    return withResponseHeaders(response, subdomainPage);
+    return withResponseHeaders(session.finish(response), subdomainPage);
   },
 };

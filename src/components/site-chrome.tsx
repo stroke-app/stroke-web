@@ -20,6 +20,7 @@ import { SponsorLogos } from "#/components/sponsor-logos";
 import { StrokeIcon } from "#/components/stroke-icon";
 import { useTheme } from "#/components/theme-provider";
 import { useAuth } from "#/lib/auth/hooks";
+import { isHome } from "#/lib/hosts";
 import { MOBILE_REPO_URL } from "#/lib/mobile/links";
 import { REPO_URL } from "#/lib/seo";
 import { cn } from "#/lib/utils";
@@ -105,8 +106,7 @@ function ThemeSwitch({ className }: { className?: string }) {
  * the home page left you there.
  */
 function toTopOnHome(e: React.MouseEvent<HTMLAnchorElement>) {
-  if (window.location.pathname !== "/" || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)
-    return;
+  if (!isHome(window.location) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
   e.preventDefault();
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });

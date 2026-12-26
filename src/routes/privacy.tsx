@@ -178,8 +178,9 @@ function PrivacyPage() {
       >
         <p>
           A session cookie keeps you signed in. It's essential to the site and doesn't need consent.
-          Your theme choice in the dashboard and your cookie choice are remembered in your browser's
-          local storage, not in cookies.
+          Your theme, your cookie choice and the name others see in a shared studio are remembered
+          in cookies and in your browser's local storage. These cookies cover stroke.click and every
+          address under it, such as sdk.stroke.click, so you sign in and choose once.
         </p>
         <p>
           We use privacy-friendly product analytics (PostHog) on the website to learn which pages

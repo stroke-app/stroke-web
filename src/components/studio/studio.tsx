@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useRef } from "react";
 
+import { homeOf } from "#/lib/hosts";
 import { joinPresence } from "#/lib/relay/presence";
 import type { Session } from "#/lib/studio-bridge";
 import { transport } from "#/lib/studio-transport";
@@ -42,7 +43,7 @@ export function Studio({ session, onLeave }: { session: Session; onLeave: () => 
       session: shared ? session.relay : session.token.slice(0, 8),
       theme: document.documentElement.classList.contains("light") ? "light" : "dark",
       open: session.open,
-      home: "/",
+      home: homeOf(window.location),
       live: people?.live,
       links: [{ label: "Get the desktop app", href: "/download" }],
       leave: { label: "Close the studio", run: () => leave() },

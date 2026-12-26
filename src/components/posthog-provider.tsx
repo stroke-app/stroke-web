@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 
 import { CookieConsent } from "#/components/cookie-consent";
 import { env } from "#/env/client";
-import { getConsent } from "#/lib/consent";
+import { getConsent, setConsent } from "#/lib/consent";
 
 let initialized = false;
 
@@ -23,8 +23,11 @@ function initPostHog() {
     // visitor opts in via <CookieConsent />. capture() is a no-op meanwhile.
     opt_out_capturing_by_default: true,
   });
+  const choice = getConsent();
+  // Chosen before the choice was shared: carry it to the other addresses.
+  if (choice) setConsent(choice);
   // Honour a previously granted choice so returning visitors aren't re-asked.
-  if (getConsent() === "accepted") posthog.opt_in_capturing();
+  if (choice === "accepted") posthog.opt_in_capturing();
   initialized = true;
 }
 

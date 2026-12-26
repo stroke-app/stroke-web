@@ -25,6 +25,17 @@ export function addressOf(path: string): string | null {
   return host ? `https://${host}/` : null;
 }
 
+/**
+ * Whether this host's front page is the home page. On sdk.stroke.click "/" is
+ * the SDK's page, and home is on stroke.click.
+ */
+export const isHome = ({ hostname, pathname }: Location): boolean =>
+  pathname === "/" && !pageOf(hostname);
+
+/** The home page, for a plain link outside the router. */
+export const homeOf = ({ hostname }: Location): string =>
+  pageOf(hostname) ? `https://${MAIN_HOST}/` : "/";
+
 /** What the address bar says, as the route it means. */
 export function toRoute({ url }: { url: URL }) {
   const page = pageOf(url.hostname);
