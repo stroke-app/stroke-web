@@ -1,6 +1,7 @@
 import { applyAwarenessUpdate, Awareness, encodeAwarenessUpdate } from "y-protocols/awareness";
 import * as Y from "yjs";
 
+import { readSetting, writeSetting } from "#/lib/shared-setting";
 import type { Cursor, Live, Peer } from "#/vendor/stroke-studio/client";
 
 import { importKey, openSealed, seal, type Sealed } from "./relay-crypto";
@@ -64,7 +65,7 @@ const STALE_MS = 45_000;
 const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)]!;
 function identity() {
   try {
-    const saved = JSON.parse(localStorage.getItem("stroke-studio-me") ?? "null");
+    const saved = JSON.parse(readSetting("stroke-studio-me") ?? "null");
     if (typeof saved?.name === "string" && typeof saved.color === "string")
       return saved as { name: string; color: string };
   } catch {
@@ -72,7 +73,7 @@ function identity() {
   }
   const me = { name: pick(NAMES), color: pick(COLORS) };
   try {
-    localStorage.setItem("stroke-studio-me", JSON.stringify(me));
+    writeSetting("stroke-studio-me", JSON.stringify(me));
   } catch {
     // Kept for this visit.
   }

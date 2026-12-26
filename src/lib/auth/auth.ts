@@ -7,10 +7,12 @@ import { tanstackStartCookies } from "better-auth/tanstack-start";
 import DodoPayments from "dodopayments";
 
 import { env } from "#/env/server";
+import { COOKIE_PREFIX } from "#/lib/auth/shared-session";
 import { handleBillingEvent } from "#/lib/billing/service";
 import { db } from "#/lib/db";
 import * as schema from "#/lib/db/schema";
 import { requestGeo } from "#/lib/geo";
+import { MAIN_HOST } from "#/lib/hosts";
 import { createPlunkContact } from "#/lib/mail/client";
 import { recordSignIn } from "#/lib/signins";
 
@@ -40,6 +42,14 @@ const checkoutProducts: { productId: string; slug: string }[] = [];
 
 export const auth = betterAuth({
   baseURL: env.VITE_BASE_URL,
+  // One sign-in for stroke.click and every address under it.
+  advanced: {
+    cookiePrefix: COOKIE_PREFIX,
+    crossSubDomainCookies: {
+      enabled: new URL(env.VITE_BASE_URL).hostname === MAIN_HOST,
+      domain: MAIN_HOST,
+    },
+  },
   telemetry: {
     enabled: false,
   },
